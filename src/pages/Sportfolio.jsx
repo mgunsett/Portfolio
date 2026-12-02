@@ -1,6 +1,9 @@
 import PageWrapper from "../layouts/PageWrapper";
 import SeoHead from "../components/layout/SeoHead";
 import Hero from "../components/sportfolio/Hero";
+import HeroJerseys from "../components/sportfolio/HeroJerseys";
+import HeroSwitcher from "../components/sportfolio/HeroSwitcher";
+import { useHeroVariant } from "../hooks/useHeroVariant";
 import LandingPreview from "../components/sportfolio/LandingPreview";
 import PlayersShowcase from "../components/sportfolio/PlayersShowcase";
 import Partners from "../components/sportfolio/Partners";
@@ -23,6 +26,7 @@ import { BRAND, displayName } from "../config/brand";
  * nada por entender, solo elegir alcance.
  */
 const Sportfolio = () => {
+  const heroVariant = useHeroVariant();
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -30,7 +34,8 @@ const Sportfolio = () => {
         description={BRAND.claim}
         path="/sportfolio"
       />
-      <Hero />
+      {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
+      <HeroSwitcher current={heroVariant} />
       <LandingPreview />
       <PlayersShowcase />
       <Partners />

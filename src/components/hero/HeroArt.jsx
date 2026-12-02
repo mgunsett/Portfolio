@@ -61,7 +61,7 @@ export const HeroSideArt = ({ dark, style, side = "right", alt }) => (
 
 /** Image Hero mobile **/
 
-export const HeroMobileArt = ({ dark }) => (
+export const HeroMobileArt = ({ dark, src = fondoPortfolio }) => (
   <Box
     display={{ base: "block", md: "none" }}
     position="absolute"
@@ -74,7 +74,7 @@ export const HeroMobileArt = ({ dark }) => (
   >
     <Box
       as="img"
-      src={fondoPortfolio}
+      src={src}
       alt=""
       w="100%"
       h="100%"
