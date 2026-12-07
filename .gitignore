@@ -25,3 +25,7 @@ dist-ssr
 
 # Variables de entorno locales
 .env
+
+# Flujo de modelos (Claude Code)
+previews/
+.claude/backup-flujo-*/
