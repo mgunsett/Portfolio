@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { MotionBox } from "../../ui/Motion";
 import SectionShell from "./SectionShell";
-import { IMAGES, moduleById } from "./modules";
+import { moduleById } from "./modules";
 import { useLpTokens } from "./useLpTokens";
 
 
@@ -12,29 +12,31 @@ const PlainButton = chakra("button");
 /**
  * Opción A · Recorrido
  *
- * El mockup real queda como escenario y la sección se recorre como una visita
- * guiada: cada pestaña hace zoom sobre esa parte de la landing y apaga el
- * resto con un spotlight. Arranca sola (autoplay) cuando entra en pantalla y
- * se detiene apenas el usuario toma el control.
+ * Las capturas reales de la landing de Ronaldo Martínez se arman como una
+ * mesa de trabajo y la sección se recorre como una visita guiada: cada
+ * pestaña hace zoom sobre ese módulo y apaga el resto con un spotlight.
+ * Arranca sola (autoplay) cuando entra en pantalla y se detiene apenas el
+ * usuario toma el control.
  *
- * Regiones en fracciones de la imagen compuesta (1662 × 1071).
+ * Cajas en px de un lienzo de 1600 × 1000 (se pasan a fracciones).
  */
+const CANVAS = { w: 1600, h: 1000 };
 const STOPS = [
-  { id: "portada", box: { x: 0.235, y: 0.205, w: 0.535, h: 0.49 } },
-  { id: "resultados", box: { x: 0.006, y: 0.003, w: 0.22, h: 0.378 } },
-  { id: "estadisticas", box: { x: 0.031, y: 0.673, w: 0.331, h: 0.305 } },
-  { id: "highlights", box: { x: 0.607, y: 0.003, w: 0.342, h: 0.276 } },
-  { id: "mobile", box: { x: 0.662, y: 0.303, w: 0.338, h: 0.697 } },
+  { id: "portada", px: [40, 40, 960, 600] },
+  { id: "estadisticas", px: [1040, 40, 520, 234] },
+  { id: "videos", px: [1040, 300, 520, 205] },
+  { id: "clubes", px: [40, 680, 500, 279] },
+  { id: "galeria", px: [580, 680, 620, 264] },
+  { id: "mobile", px: [1300, 545, 200, 433], phone: true },
 ].map((s) => {
   const m = moduleById(s.id);
-  const { x, y, w, h } = s.box;
-  const scale = Math.min(0.84 / w, 0.84 / h);
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  return { ...s, ...m, scale, cx, cy };
+  const [px, py, pw, ph] = s.px;
+  const box = { x: px / CANVAS.w, y: py / CANVAS.h, w: pw / CANVAS.w, h: ph / CANVAS.h };
+  const scale = Math.min(0.84 / box.w, 0.84 / box.h);
+  return { ...s, ...m, box, scale, cx: box.x + box.w / 2, cy: box.y + box.h / 2 };
 });
 
-const EXTRAS = ["Galería de fotos", "Trayectoria", "Prensa", "Contacto directo"];
+const EXTRAS = ["Prensa", "Contacto directo", "Dominio propio", "Resultados actualizados"];
 const AUTOPLAY_MS = 4200;
 const ease = [0.22, 1, 0.36, 1];
 
@@ -57,7 +59,7 @@ const Stage = ({ active, onPick, reduced }) => {
       aria-label={stop ? `${stop.label}: ${stop.title}` : "Vista general de la landing"}
       position="relative"
       w="100%"
-      sx={{ aspectRatio: "1662 / 1071" }}
+      sx={{ aspectRatio: `${CANVAS.w} / ${CANVAS.h}` }}
       borderRadius={{ base: "xl", md: "2xl" }}
       bg="surface"
       border="1px solid"
@@ -91,20 +93,30 @@ const Stage = ({ active, onPick, reduced }) => {
       {/* Capa que se mueve: imagen + spotlights viajan juntos */}
       <MotionBox
         position="absolute"
-        inset="5%"
+        inset="2%"
         initial={false}
         animate={stageTransform(stop)}
         transition={{ duration, ease }}
         style={{ transformOrigin: "50% 50%" }}
       >
-        <Image
-          src={IMAGES.mockupComposite}
-          alt="Landing de Gonzalo Piovi en notebook y celular, con módulos de resultados, highlights y estadísticas"
-          w="100%"
-          h="100%"
-          objectFit="contain"
-          draggable={false}
-        />
+        {STOPS.map((s) => (
+          <Box
+            key={s.id}
+            position="absolute"
+            left={pct(s.box.x)}
+            top={pct(s.box.y)}
+            w={pct(s.box.w)}
+            h={pct(s.box.h)}
+            borderRadius={s.phone ? "14% / 6.5%" : "6px"}
+            overflow="hidden"
+            border={s.phone ? "3px solid" : "1px solid"}
+            borderColor={s.phone ? "green" : "whiteAlpha.200"}
+            boxShadow="0 18px 40px rgba(0,0,0,0.55)"
+            bg="#050B14"
+          >
+            <Image src={s.img} alt={s.alt} w="100%" h="100%" objectFit="cover" objectPosition="top" draggable={false} loading="lazy" />
+          </Box>
+        ))}
         {STOPS.map((s, i) => (
           <MotionBox
             key={s.id}
@@ -127,7 +139,7 @@ const Stage = ({ active, onPick, reduced }) => {
       </MotionBox>
 
       {/* Hotspots numerados en la vista general (atajo de mouse/touch; el teclado usa las pestañas) */}
-      <Box position="absolute" inset="5%" pointerEvents="none" aria-hidden="true">
+      <Box position="absolute" inset="2%" pointerEvents="none" aria-hidden="true">
         {STOPS.map((s, i) => (
           <MotionBox
             key={s.id}
@@ -340,7 +352,7 @@ const OptionA = () => {
   };
 
   return (
-    <SectionShell subtitle="Una sola página con todo lo que un club, un ojeador o un representante necesita ver de vos. Recorrela módulo por módulo.">
+    <SectionShell subtitle="Así es la landing de Ronaldo Martínez: todo lo que un club, un ojeador o un representante necesita ver, en una sola página. Recorrela módulo por módulo.">
       <Grid
         ref={wrapRef}
         mt={{ base: 10, md: 16 }}
@@ -367,7 +379,7 @@ const OptionA = () => {
             mb={3}
             display={{ base: "none", lg: "block" }}
           >
-            Recorrido · 5 paradas
+            Recorrido · 6 paradas
           </Text>
           <Box role="tablist" aria-label="Módulos de la landing" aria-orientation="vertical">
             {STOPS.map((s, i) => (

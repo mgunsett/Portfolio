@@ -2,7 +2,7 @@ import { Box, Button, Flex, Grid, GridItem, Image, Text } from "@chakra-ui/react
 import { useReducedMotion } from "framer-motion";
 import { MotionBox } from "../../ui/Motion";
 import SectionShell from "./SectionShell";
-import { ATTRIBUTES, CAREER, IMAGES, moduleById } from "./modules";
+import { ATTRIBUTES, CAREER, IMAGES, SEASON, moduleById } from "./modules";
 import { useLpTokens } from "./useLpTokens";
 
 /**
@@ -18,9 +18,9 @@ import { useLpTokens } from "./useLpTokens";
 const ease = [0.22, 1, 0.36, 1];
 
 const PINS = [
-  { n: 1, label: "Nombre e identidad", x: 0.6, y: 0.2, side: "right" },
-  { n: 2, label: "Dorsal, posición y club", x: 0.27, y: 0.7, side: "right" },
-  { n: 3, label: "Partidos en vivo", x: 0.86, y: 0.53, side: "left" },
+  { n: 1, label: "Nombre e identidad", x: 0.27, y: 0.31, side: "right" },
+  { n: 2, label: "Números de la temporada", x: 0.5, y: 0.62, side: "right" },
+  { n: 3, label: "Último y próximo partido", x: 0.82, y: 0.89, side: "left" },
 ];
 
 const BentoCard = ({ module, index, children, reduced, bodyFirst = false, ...props }) => (
@@ -86,7 +86,7 @@ const BentoCard = ({ module, index, children, reduced, bodyFirst = false, ...pro
 /** Portada con anotaciones tipo lámina técnica. */
 const CoverVisual = ({ reduced }) => (
   <Box position="relative" borderBottom="1px solid" borderColor="whiteAlpha.100">
-    <Image src={IMAGES.heroDesktop} alt={moduleById("portada").alt} w="100%" display="block" />
+    <Image src={IMAGES.hero} alt={moduleById("portada").alt} w="100%" display="block" sx={{ aspectRatio: "1440 / 900" }} />
     <Box position="absolute" inset={0} bgGradient="linear(to-t, surface, transparent 35%)" pointerEvents="none" />
     {PINS.map((p, i) => (
       <MotionBox
@@ -143,48 +143,48 @@ const CoverVisual = ({ reduced }) => (
   </Box>
 );
 
-const ResultsVisual = () => (
-  <Flex direction="column" flex="1" px={{ base: 5, md: 6 }} pb={{ base: 5, md: 6 }}>
-    <Box position="relative" flex="1" borderRadius="xl" overflow="hidden" border="1px solid" borderColor="whiteAlpha.100" minH={{ base: "170px", md: "180px" }} maxH="210px">
-      <Image
-        src={IMAGES.results}
-        alt={moduleById("resultados").alt}
-        w="100%"
-        h="100%"
-        position="absolute"
-        inset={0}
-        objectFit="cover"
-        objectPosition="50% 0%"
-        transition="transform 0.6s"
-        _groupHover={{ transform: "scale(1.04)" }}
-      />
-      <Flex
-        position="absolute"
-        top={3}
-        right={3}
-        align="center"
-        gap={1.5}
-        px={2}
-        py={0.5}
-        borderRadius="full"
-        bg="rgba(11,11,11,0.85)"
-        fontFamily="space"
-        fontSize="10px"
-        letterSpacing="0.15em"
-        color="beige"
-      >
-        <Box className="lp-c-live" w="6px" h="6px" borderRadius="full" bg="#3FBF7F" />
-        ACTUALIZADO
-      </Flex>
-    </Box>
-  </Flex>
-);
+/** Captura real de un módulo, con zoom suave al pasar el mouse. */
+const ShotVisual = ({ id, pos = "50% 0%", h = { base: "190px", md: "220px" } }) => {
+  const m = moduleById(id);
+  return (
+    <Flex direction="column" flex="1" px={{ base: 5, md: 6 }} pb={{ base: 5, md: 6 }}>
+      <Box flex="1" borderRadius="xl" overflow="hidden" border="1px solid" borderColor="whiteAlpha.100" minH={h} bg="#050B14" position="relative">
+        <Image
+          src={m.img}
+          alt={m.alt}
+          position="absolute"
+          inset={0}
+          w="100%"
+          h="100%"
+          objectFit="cover"
+          objectPosition={pos}
+          display="block"
+          loading="lazy"
+          transition="transform 0.6s"
+          _groupHover={{ transform: "scale(1.04)" }}
+        />
+      </Box>
+    </Flex>
+  );
+};
 
 const StatsVisual = ({ reduced }) => (
   <Box px={{ base: 5, md: 6 }} pb={{ base: 5, md: 6 }} mt="auto">
+    <Grid templateColumns="repeat(4, 1fr)" gap={2} mb={5}>
+      {SEASON.map((s) => (
+        <Box key={s.label} borderRadius="lg" bg="whiteAlpha.50" border="1px solid" borderColor="whiteAlpha.100" px={2} py={3} textAlign="center">
+          <Text fontWeight="800" fontSize={{ base: "xl", md: "2xl" }} color={s.label === "Goles" ? "yellow" : "beige"} lineHeight="1">
+            {s.value}
+          </Text>
+          <Text mt={1} fontFamily="space" fontSize="10px" letterSpacing="0.12em" textTransform="uppercase" color="whiteAlpha.600">
+            {s.label}
+          </Text>
+        </Box>
+      ))}
+    </Grid>
     <Box as="dl" display="grid" gap={3}>
       {ATTRIBUTES.map((a, i) => (
-        <Grid key={a.label} templateColumns="96px 1fr 28px" alignItems="center" gap={3}>
+        <Grid key={a.label} templateColumns="112px 1fr 28px" alignItems="center" gap={3}>
           <Text as="dt" fontFamily="space" fontSize="xs" color="whiteAlpha.700" textTransform="uppercase" letterSpacing="0.1em">
             {a.label}
           </Text>
@@ -210,61 +210,6 @@ const StatsVisual = ({ reduced }) => (
   </Box>
 );
 
-const HighlightsVisual = () => (
-  <Box px={{ base: 5, md: 6 }} pb={{ base: 5, md: 6 }} mt="auto">
-    <Box borderRadius="xl" overflow="hidden" border="1px solid" borderColor="whiteAlpha.100" h={{ base: "200px", md: "250px" }}>
-      <Image
-        src={IMAGES.highlights}
-        alt={moduleById("highlights").alt}
-        w="100%"
-        h="100%"
-        objectFit="cover"
-        objectPosition="50% 75%"
-        display="block"
-        transition="transform 0.6s"
-        _groupHover={{ transform: "scale(1.03)" }}
-      />
-    </Box>
-  </Box>
-);
-
-const GALLERY = [
-  { src: IMAGES.highlights, pos: "0% 50%", size: "auto 100%" },
-  { src: IMAGES.heroDesktop, pos: "47% 35%", size: "auto 150%" },
-  { src: IMAGES.highlights, pos: "100% 50%", size: "auto 100%" },
-  { src: IMAGES.heroMobile, pos: "50% 40%", size: "cover" },
-];
-
-const GalleryVisual = () => (
-  <Grid
-    templateColumns="1.3fr 1fr"
-    templateRows="96px 96px"
-    gap={2}
-    px={{ base: 5, md: 6 }}
-    pb={{ base: 5, md: 6 }}
-    mt="auto"
-    role="img"
-    aria-label="Galería de fotos del jugador en partidos y celebraciones"
-  >
-    {GALLERY.map((g, i) => (
-      <Box
-        key={i}
-        gridRow={i === 0 ? "span 2" : undefined}
-        display={i === 3 ? "none" : "block"}
-        borderRadius="lg"
-        bgImage={`url(${g.src})`}
-        bgPos={g.pos}
-        bgSize={g.size}
-        bgRepeat="no-repeat"
-        bgColor="#111826"
-        transition="transform 0.5s"
-        transitionDelay={`${i * 60}ms`}
-        _groupHover={{ transform: "scale(0.97)" }}
-      />
-    ))}
-  </Grid>
-);
-
 const CareerVisual = ({ reduced }) => (
   <Box px={{ base: 5, md: 6 }} pb={{ base: 5, md: 6 }} mt="auto" position="relative">
     <Box as="ol" listStyleType="none" position="relative" pl={6}>
@@ -283,7 +228,7 @@ const CareerVisual = ({ reduced }) => (
         style={{ transformOrigin: "top" }}
       />
       {CAREER.map((c, i) => (
-        <Flex as="li" key={c.club} align="baseline" justify="space-between" gap={3} py={1.5} position="relative">
+        <Flex as="li" key={c.club} align="baseline" justify="space-between" gap={3} py={1} position="relative">
           <Box
             position="absolute"
             left="-23px"
@@ -292,15 +237,15 @@ const CareerVisual = ({ reduced }) => (
             w="11px"
             h="11px"
             borderRadius="full"
-            bg={i === CAREER.length - 1 ? "yellow" : "surface"}
+            bg={i === 0 ? "yellow" : "surface"}
             border="1px solid"
             borderColor="yellow"
           />
           <Text fontWeight="bold" fontSize="sm" textTransform="uppercase">
             {c.club}
           </Text>
-          <Text fontFamily="space" fontSize="xs" color="whiteAlpha.600" textTransform="uppercase" letterSpacing="0.1em">
-            {c.stage}
+          <Text fontFamily="space" fontSize="xs" color="whiteAlpha.600" letterSpacing="0.05em" whiteSpace="nowrap">
+            {c.years} · <Box as="span" color="yellow">{c.goals} G</Box>
           </Text>
         </Flex>
       ))}
@@ -325,8 +270,8 @@ const MobileVisual = ({ reduced }) => (
       viewport={{ once: true }}
       transition={{ duration: 0.8, delay: 0.2, ease }}
     >
-      <Box borderTopRadius="24px" overflow="hidden" h={{ base: "240px", lg: "230px" }} position="relative">
-        <Image src={IMAGES.heroMobile} alt={moduleById("mobile").alt} w="100%" h="100%" objectFit="cover" objectPosition="top" />
+      <Box borderTopRadius="24px" overflow="hidden" h={{ base: "260px", lg: "300px" }} position="relative">
+        <Image src={IMAGES.mobileHero} alt={moduleById("mobile").alt} w="100%" h="100%" objectFit="cover" objectPosition="top" />
         <Box position="absolute" top="8px" left="50%" transform="translateX(-50%)" w="32%" h="14px" bg="black" borderRadius="full" />
       </Box>
     </MotionBox>
@@ -340,11 +285,11 @@ const OptionC = () => {
 
   return (
     <SectionShell
-      subtitle="Cada landing se arma con estos módulos. Todo con tu nombre, tus fotos y tus números, en un solo link para mandar a clubes y representantes."
+      subtitle="La landing de Ronaldo Martínez, desarmada. Cada jugador recibe estos módulos con su nombre, sus fotos y sus números, en un solo link para mandar a clubes y representantes."
       headerAside={
         <Flex align="flex-end" gap={4} mt={{ base: 8, lg: 0 }} flexShrink={0}>
           <Text fontWeight="800" fontSize={{ base: "6xl", md: "8xl" }} lineHeight="0.8" color={tokens.accent}>
-            07
+            08
           </Text>
           <Text fontFamily="space" fontSize="xs" letterSpacing="0.2em" textTransform="uppercase" color={tokens.muted} pb={1} lineHeight="1.6">
             módulos
@@ -367,38 +312,44 @@ const OptionC = () => {
         </GridItem>
 
         <GridItem colSpan={{ base: 1, md: 6, lg: 5 }} display="flex">
-          <BentoCard module={m("resultados")} index={1} reduced={reduced} w="100%">
-            <ResultsVisual />
-          </BentoCard>
-        </GridItem>
-
-        <GridItem colSpan={{ base: 1, md: 3, lg: 5 }} display="flex">
-          <BentoCard module={m("estadisticas")} index={2} reduced={reduced} w="100%">
+          <BentoCard module={m("estadisticas")} index={1} reduced={reduced} w="100%">
             <StatsVisual reduced={reduced} />
           </BentoCard>
         </GridItem>
 
-        <GridItem colSpan={{ base: 1, md: 3, lg: 7 }} display="flex">
-          <BentoCard module={m("highlights")} index={3} reduced={reduced} w="100%">
-            <HighlightsVisual />
+        <GridItem colSpan={{ base: 1, md: 6, lg: 5 }} display="flex">
+          <BentoCard module={m("videos")} index={2} reduced={reduced} w="100%">
+            <ShotVisual id="videos" pos="0% 0%" />
           </BentoCard>
         </GridItem>
 
         <GridItem colSpan={{ base: 1, md: 3, lg: 4 }} display="flex">
-          <BentoCard module={m("galeria")} index={4} reduced={reduced} w="100%">
-            <GalleryVisual />
-          </BentoCard>
-        </GridItem>
-
-        <GridItem colSpan={{ base: 1, md: 3, lg: 4 }} display="flex">
-          <BentoCard module={m("trayectoria")} index={5} reduced={reduced} w="100%">
+          <BentoCard module={m("clubes")} index={3} reduced={reduced} w="100%">
             <CareerVisual reduced={reduced} />
           </BentoCard>
         </GridItem>
 
-        <GridItem colSpan={{ base: 1, md: 6, lg: 4 }} display="flex">
-          <BentoCard module={m("mobile")} index={6} reduced={reduced} w="100%">
+        <GridItem colSpan={{ base: 1, md: 3, lg: 3 }} display="flex">
+          <BentoCard module={m("mobile")} index={4} reduced={reduced} w="100%">
             <MobileVisual reduced={reduced} />
+          </BentoCard>
+        </GridItem>
+
+        <GridItem colSpan={{ base: 1, md: 3, lg: 4 }} display="flex">
+          <BentoCard module={m("galeria")} index={5} reduced={reduced} w="100%">
+            <ShotVisual id="galeria" pos="0% 0%" />
+          </BentoCard>
+        </GridItem>
+
+        <GridItem colSpan={{ base: 1, md: 3, lg: 4 }} display="flex">
+          <BentoCard module={m("prensa")} index={6} reduced={reduced} w="100%">
+            <ShotVisual id="prensa" pos="0% 0%" />
+          </BentoCard>
+        </GridItem>
+
+        <GridItem colSpan={{ base: 1, md: 6, lg: 4 }} display="flex">
+          <BentoCard module={m("contacto")} index={7} reduced={reduced} w="100%">
+            <ShotVisual id="contacto" pos="0% 0%" />
           </BentoCard>
         </GridItem>
 

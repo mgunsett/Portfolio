@@ -11,9 +11,7 @@ import {
 } from "framer-motion";
 import { MotionBox } from "../../ui/Motion";
 import SectionShell from "./SectionShell";
-import { FakeLandingDesktop, FakeLandingMobile } from "./FakeLanding";
-import { DESKTOP_SECTIONS, DESKTOP_SCREEN_H, DESKTOP_W, MOBILE_SECTIONS, MOBILE_SCREEN_H, MOBILE_W } from "./fakeLandingLayout";
-import { moduleById } from "./modules";
+import { FULL, IMAGES, moduleById } from "./modules";
 import { useLpTokens } from "./useLpTokens";
 
 
@@ -30,18 +28,26 @@ const PlainButton = chakra("button");
  * Con prefers-reduced-motion no hay pin ni scroll ligado: los dispositivos
  * quedan quietos y la lista funciona como selector que salta de módulo.
  */
-const FEATURE_IDS = ["portada", "resultados", "estadisticas", "highlights", "galeria", "trayectoria"];
+const FEATURE_IDS = ["portada", "estadisticas", "clubes", "videos", "galeria", "prensa", "contacto"];
 const FEATURES = FEATURE_IDS.map(moduleById);
 
-const offsets = (sections) => sections.reduce((acc, s, i) => [...acc, i ? acc[i - 1] + sections[i - 1].h : 0], []);
-const D_OFF = offsets(DESKTOP_SECTIONS);
-const M_OFF = offsets(MOBILE_SECTIONS);
-const D_MAX = DESKTOP_SECTIONS.reduce((a, s) => a + s.h, 0) - DESKTOP_SCREEN_H;
-const M_MAX = MOBILE_SECTIONS.reduce((a, s) => a + s.h, 0) - MOBILE_SCREEN_H;
+const DESKTOP_W = FULL.desktop.w;
+const MOBILE_W = FULL.mobile.w;
+const DESKTOP_SCREEN_H = 800;
+const MOBILE_SCREEN_H = 844;
+const D_OFF = FEATURE_IDS.map((id) => FULL.desktop.offsets[id]);
+const M_OFF = FEATURE_IDS.map((id) => FULL.mobile.offsets[id]);
+const D_MAX = FULL.desktop.h - DESKTOP_SCREEN_H;
+const M_MAX = FULL.mobile.h - MOBILE_SCREEN_H;
 
 // Mapa por tramos desktop → mobile: cada módulo llega a la vez a las dos pantallas.
 const MAP_IN = [...D_OFF.filter((o) => o < D_MAX), D_MAX];
 const MAP_OUT = MAP_IN.map((o, i) => (i === MAP_IN.length - 1 ? M_MAX : Math.min(M_OFF[i], M_MAX)));
+
+/** Página completa real (captura) a su ancho de diseño. */
+const FullPage = ({ src, w, h }) => (
+  <Box as="img" src={src} alt="" w={`${w}px`} h={`${h}px`} maxW="none" display="block" draggable={false} loading="lazy" />
+);
 
 const HOLD = 0.05; // un respiro al principio y al final del pin
 
@@ -64,10 +70,10 @@ const Laptop = ({ y }) => {
   return (
     <Box>
       <Box bg="#151515" border="1px solid" borderColor="whiteAlpha.300" borderRadius="18px" p="1.4%" boxShadow="0 40px 90px rgba(0,0,0,0.55)">
-        <Box ref={ref} position="relative" overflow="hidden" borderRadius="6px" bg="#0A0E16" sx={{ aspectRatio: `${DESKTOP_W} / ${DESKTOP_SCREEN_H}` }}>
+        <Box ref={ref} position="relative" overflow="hidden" borderRadius="6px" bg="#050B14" sx={{ aspectRatio: `${DESKTOP_W} / ${DESKTOP_SCREEN_H}` }}>
           <Box position="absolute" top={0} left={0} style={{ transform: `scale(${w / DESKTOP_W || 0})`, transformOrigin: "0 0" }}>
             <MotionBox style={{ y: laptopY }}>
-              <FakeLandingDesktop aria-hidden="true" />
+              <FullPage src={IMAGES.fullDesktop} w={DESKTOP_W} h={FULL.desktop.h} />
             </MotionBox>
           </Box>
         </Box>
@@ -90,10 +96,10 @@ const Phone = ({ y, ...props }) => {
       boxShadow="0 30px 70px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.15)"
       {...props}
     >
-      <Box ref={ref} position="relative" overflow="hidden" borderRadius="27px" bg="#0A0E16" w="100%" sx={{ aspectRatio: `${MOBILE_W} / ${MOBILE_SCREEN_H}` }}>
+      <Box ref={ref} position="relative" overflow="hidden" borderRadius="27px" bg="#050B14" w="100%" sx={{ aspectRatio: `${MOBILE_W} / ${MOBILE_SCREEN_H}` }}>
         <Box position="absolute" top={0} left={0} style={{ transform: `scale(${w / MOBILE_W || 0})`, transformOrigin: "0 0" }}>
           <MotionBox style={{ y: phoneY }}>
-            <FakeLandingMobile aria-hidden="true" />
+            <FullPage src={IMAGES.fullMobile} w={MOBILE_W} h={FULL.mobile.h} />
           </MotionBox>
         </Box>
         {/* Isla del celular */}
@@ -232,7 +238,7 @@ const OptionB = () => {
   const feature = FEATURES[active];
 
   return (
-    <SectionShell subtitle="Scrolleá: así se recorre la landing de un jugador, en la compu y en el celular. Cada módulo se enciende cuando aparece.">
+    <SectionShell subtitle="Scrolleá: así se recorre la landing real de Ronaldo Martínez, en la compu y en el celular. Cada módulo se enciende cuando aparece.">
       <Box ref={trackRef} position="relative" h={reduced ? "auto" : { base: "320vh", lg: "340vh" }} mt={{ base: 4, lg: 6 }}>
         <Box
           position={reduced ? "relative" : "sticky"}

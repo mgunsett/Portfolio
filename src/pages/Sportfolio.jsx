@@ -8,6 +8,8 @@ import LandingPreview from "../components/sportfolio/LandingPreview";
 import LandingPreviewA from "../components/sportfolio/landing-preview/OptionA";
 import LandingPreviewB from "../components/sportfolio/landing-preview/OptionB";
 import LandingPreviewC from "../components/sportfolio/landing-preview/OptionC";
+import LandingPreviewD from "../components/sportfolio/landing-preview/OptionD";
+import LandingPreviewE from "../components/sportfolio/landing-preview/OptionE";
 import VariantSwitcher from "../components/sportfolio/VariantSwitcher";
 import { useHasParam, useSectionVariant } from "../hooks/useSectionVariant";
 import PlayersShowcase from "../components/sportfolio/PlayersShowcase";
@@ -30,12 +32,12 @@ import { BRAND, displayName } from "../config/brand";
  * últimos, pegados al contacto: cuando el visitante llega ahí ya no le queda
  * nada por entender, solo elegir alcance.
  */
-/** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c). */
-const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC };
+/** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c|d|e). */
+const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC, d: LandingPreviewD, e: LandingPreviewE };
 
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
-  const previewVariant = useSectionVariant("preview", ["a", "b", "c"]);
+  const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d", "e"]);
   const comparingPreview = useHasParam("preview");
   const Preview = LANDING_PREVIEWS[previewVariant];
   return (

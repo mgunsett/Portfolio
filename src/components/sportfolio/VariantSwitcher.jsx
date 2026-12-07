@@ -29,6 +29,8 @@ const ROWS = [
       { id: "a", label: "A · Recorrido", short: "A" },
       { id: "b", label: "B · En vivo", short: "B" },
       { id: "c", label: "C · Anatomía", short: "C" },
+      { id: "d", label: "D · Despiece", short: "D" },
+      { id: "e", label: "E · Vitrina", short: "E" },
     ],
   },
 ];
