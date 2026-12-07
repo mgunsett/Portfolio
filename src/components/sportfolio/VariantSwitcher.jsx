@@ -25,19 +25,29 @@ const ROWS = [
     label: "Sección 01",
     short: "01",
     options: [
-      { id: "original", label: "Original", short: "Orig." },
+      { id: "original", label: "Vitrina (publicada)", short: "Pub." },
       { id: "a", label: "A · Recorrido", short: "A" },
       { id: "b", label: "B · En vivo", short: "B" },
       { id: "c", label: "C · Anatomía", short: "C" },
       { id: "d", label: "D · Despiece", short: "D" },
-      { id: "e", label: "E · Vitrina", short: "E" },
+    ],
+  },
+  {
+    param: "destacados",
+    label: "Destacados",
+    short: "02",
+    options: [
+      { id: "original", label: "Original", short: "Orig." },
+      { id: "a", label: "A · Cartas", short: "A" },
+      { id: "b", label: "B · Pizarra", short: "B" },
+      { id: "c", label: "C · Pasillo", short: "C" },
     ],
   },
 ];
 
 const VariantSwitcher = () => {
   const [params, setParams] = useSearchParams();
-  if (!params.has("preview")) return null;
+  if (!params.has("preview") && !params.has("destacados")) return null;
 
   const choose = (param, id) =>
     setParams(

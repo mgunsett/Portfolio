@@ -9,10 +9,12 @@ import LandingPreviewA from "../components/sportfolio/landing-preview/OptionA";
 import LandingPreviewB from "../components/sportfolio/landing-preview/OptionB";
 import LandingPreviewC from "../components/sportfolio/landing-preview/OptionC";
 import LandingPreviewD from "../components/sportfolio/landing-preview/OptionD";
-import LandingPreviewE from "../components/sportfolio/landing-preview/OptionE";
 import VariantSwitcher from "../components/sportfolio/VariantSwitcher";
 import { useHasParam, useSectionVariant } from "../hooks/useSectionVariant";
 import PlayersShowcase from "../components/sportfolio/PlayersShowcase";
+import DestacadosA from "../components/sportfolio/destacados/OptionA";
+import DestacadosB from "../components/sportfolio/destacados/OptionB";
+import DestacadosC from "../components/sportfolio/destacados/OptionC";
 import Partners from "../components/sportfolio/Partners";
 import ServiceOffer from "../components/sportfolio/ServiceOffer";
 import MoreProjects from "../components/sportfolio/MoreProjects";
@@ -32,14 +34,20 @@ import { BRAND, displayName } from "../config/brand";
  * últimos, pegados al contacto: cuando el visitante llega ahí ya no le queda
  * nada por entender, solo elegir alcance.
  */
-/** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c|d|e). */
-const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC, d: LandingPreviewD, e: LandingPreviewE };
+/** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c|d (original = Vitrina publicada)). */
+const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC, d: LandingPreviewD };
+
+/** Opciones de "Destacados" (comparador temporal: ?destacados=original|a|b|c). */
+const DESTACADOS = { original: PlayersShowcase, a: DestacadosA, b: DestacadosB, c: DestacadosC };
 
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
-  const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d", "e"]);
+  const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d"]);
   const comparingPreview = useHasParam("preview");
   const Preview = LANDING_PREVIEWS[previewVariant];
+  const destacadosVariant = useSectionVariant("destacados", ["a", "b", "c"]);
+  const comparingDestacados = useHasParam("destacados");
+  const Destacados = DESTACADOS[destacadosVariant];
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -49,9 +57,9 @@ const Sportfolio = () => {
       />
       {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
       {/* Con ?preview= el comparador combinado (hero + sección 01) ocupa el lugar del HeroSwitcher */}
-      {comparingPreview ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
+      {comparingPreview || comparingDestacados ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
       <Preview />
-      <PlayersShowcase />
+      <Destacados />
       <Partners />
       <ServiceOffer />
       <MoreProjects number="04" />
