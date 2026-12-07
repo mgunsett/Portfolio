@@ -22,6 +22,10 @@ const theme = extendTheme({
     surface: "#111111",
     grey: "#686666",
     modalbg: "#faf4e5d8",
+    // Naranja de marca de LED Sports (isotipo del logo). Solo para su presencia.
+    ledOrange: "#F5A00F",
+    // Versión oscura para texto naranja sobre fondos claros (contraste AA).
+    ledOrangeDark: "#8A4F00",
   },
   fonts: {
     heading: '"Syne", sans-serif',

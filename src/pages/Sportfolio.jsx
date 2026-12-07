@@ -18,6 +18,9 @@ import DestacadosC from "../components/sportfolio/destacados/OptionC";
 import DestacadosD from "../components/sportfolio/destacados/OptionD";
 import DestacadosE from "../components/sportfolio/destacados/OptionE";
 import Partners from "../components/sportfolio/Partners";
+import PartnersA from "../components/sportfolio/partners/OptionA";
+import PartnersB from "../components/sportfolio/partners/OptionB";
+import PartnersC from "../components/sportfolio/partners/OptionC";
 import ServiceOffer from "../components/sportfolio/ServiceOffer";
 import MoreProjects from "../components/sportfolio/MoreProjects";
 import Plans from "../components/sportfolio/Plans";
@@ -42,6 +45,9 @@ const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: Land
 /** Opciones de "Destacados" (comparador temporal: ?destacados=original|a|b|c|d|e). */
 const DESTACADOS = { original: PlayersShowcase, a: DestacadosA, b: DestacadosB, c: DestacadosC, d: DestacadosD, e: DestacadosE };
 
+/** Opciones de "Partners" (comparador temporal: ?partners=original|a|b|c). */
+const PARTNERS = { original: Partners, a: PartnersA, b: PartnersB, c: PartnersC };
+
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
   const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d"]);
@@ -49,7 +55,11 @@ const Sportfolio = () => {
   const Preview = LANDING_PREVIEWS[previewVariant];
   const destacadosVariant = useSectionVariant("destacados", ["a", "b", "c", "d", "e"]);
   const comparingDestacados = useHasParam("destacados");
-  const Destacados = DESTACADOS[destacadosVariant];
+  // Elegida: D · Abanico. Sin parámetro se ve D; "?destacados=original" muestra la anterior.
+  const Destacados = comparingDestacados ? DESTACADOS[destacadosVariant] : DestacadosD;
+  const partnersVariant = useSectionVariant("partners", ["a", "b", "c"]);
+  const comparingPartners = useHasParam("partners");
+  const PartnersSection = PARTNERS[partnersVariant];
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -59,10 +69,10 @@ const Sportfolio = () => {
       />
       {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
       {/* Con ?preview= el comparador combinado (hero + sección 01) ocupa el lugar del HeroSwitcher */}
-      {comparingPreview || comparingDestacados ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
+      {comparingPreview || comparingDestacados || comparingPartners ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
       <Preview />
       <Destacados />
-      <Partners />
+      <PartnersSection />
       <ServiceOffer />
       <MoreProjects number="04" />
       <Plans number="05" />
