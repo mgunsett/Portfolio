@@ -15,6 +15,8 @@ import PlayersShowcase from "../components/sportfolio/PlayersShowcase";
 import DestacadosA from "../components/sportfolio/destacados/OptionA";
 import DestacadosB from "../components/sportfolio/destacados/OptionB";
 import DestacadosC from "../components/sportfolio/destacados/OptionC";
+import DestacadosD from "../components/sportfolio/destacados/OptionD";
+import DestacadosE from "../components/sportfolio/destacados/OptionE";
 import Partners from "../components/sportfolio/Partners";
 import ServiceOffer from "../components/sportfolio/ServiceOffer";
 import MoreProjects from "../components/sportfolio/MoreProjects";
@@ -37,15 +39,15 @@ import { BRAND, displayName } from "../config/brand";
 /** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c|d (original = Vitrina publicada)). */
 const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC, d: LandingPreviewD };
 
-/** Opciones de "Destacados" (comparador temporal: ?destacados=original|a|b|c). */
-const DESTACADOS = { original: PlayersShowcase, a: DestacadosA, b: DestacadosB, c: DestacadosC };
+/** Opciones de "Destacados" (comparador temporal: ?destacados=original|a|b|c|d|e). */
+const DESTACADOS = { original: PlayersShowcase, a: DestacadosA, b: DestacadosB, c: DestacadosC, d: DestacadosD, e: DestacadosE };
 
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
   const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d"]);
   const comparingPreview = useHasParam("preview");
   const Preview = LANDING_PREVIEWS[previewVariant];
-  const destacadosVariant = useSectionVariant("destacados", ["a", "b", "c"]);
+  const destacadosVariant = useSectionVariant("destacados", ["a", "b", "c", "d", "e"]);
   const comparingDestacados = useHasParam("destacados");
   const Destacados = DESTACADOS[destacadosVariant];
   return (

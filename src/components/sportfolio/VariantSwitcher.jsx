@@ -41,6 +41,8 @@ const ROWS = [
       { id: "a", label: "A · Cartas", short: "A" },
       { id: "b", label: "B · Pizarra", short: "B" },
       { id: "c", label: "C · Pasillo", short: "C" },
+      { id: "d", label: "D · Abanico", short: "D" },
+      { id: "e", label: "E · Taquillas", short: "E" },
     ],
   },
 ];
