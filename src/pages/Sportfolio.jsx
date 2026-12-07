@@ -5,6 +5,11 @@ import HeroJerseys from "../components/sportfolio/HeroJerseys";
 import HeroSwitcher from "../components/sportfolio/HeroSwitcher";
 import { useHeroVariant } from "../hooks/useHeroVariant";
 import LandingPreview from "../components/sportfolio/LandingPreview";
+import LandingPreviewA from "../components/sportfolio/landing-preview/OptionA";
+import LandingPreviewB from "../components/sportfolio/landing-preview/OptionB";
+import LandingPreviewC from "../components/sportfolio/landing-preview/OptionC";
+import VariantSwitcher from "../components/sportfolio/VariantSwitcher";
+import { useHasParam, useSectionVariant } from "../hooks/useSectionVariant";
 import PlayersShowcase from "../components/sportfolio/PlayersShowcase";
 import Partners from "../components/sportfolio/Partners";
 import ServiceOffer from "../components/sportfolio/ServiceOffer";
@@ -25,8 +30,14 @@ import { BRAND, displayName } from "../config/brand";
  * últimos, pegados al contacto: cuando el visitante llega ahí ya no le queda
  * nada por entender, solo elegir alcance.
  */
+/** Opciones de la sección 01 (comparador temporal: ?preview=original|a|b|c). */
+const LANDING_PREVIEWS = { original: LandingPreview, a: LandingPreviewA, b: LandingPreviewB, c: LandingPreviewC };
+
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
+  const previewVariant = useSectionVariant("preview", ["a", "b", "c"]);
+  const comparingPreview = useHasParam("preview");
+  const Preview = LANDING_PREVIEWS[previewVariant];
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -35,8 +46,9 @@ const Sportfolio = () => {
         path="/sportfolio"
       />
       {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
-      <HeroSwitcher current={heroVariant} />
-      <LandingPreview />
+      {/* Con ?preview= el comparador combinado (hero + sección 01) ocupa el lugar del HeroSwitcher */}
+      {comparingPreview ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
+      <Preview />
       <PlayersShowcase />
       <Partners />
       <ServiceOffer />
