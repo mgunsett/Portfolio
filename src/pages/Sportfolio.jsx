@@ -22,6 +22,9 @@ import PartnersA from "../components/sportfolio/partners/OptionA";
 import PartnersB from "../components/sportfolio/partners/OptionB";
 import PartnersC from "../components/sportfolio/partners/OptionC";
 import ServiceOffer from "../components/sportfolio/ServiceOffer";
+import ServicioA from "../components/sportfolio/servicio/OptionA";
+import ServicioB from "../components/sportfolio/servicio/OptionB";
+import ServicioC from "../components/sportfolio/servicio/OptionC";
 import MoreProjects from "../components/sportfolio/MoreProjects";
 import Plans from "../components/sportfolio/Plans";
 import Contacto from "../components/comunes/Contacto";
@@ -48,6 +51,9 @@ const DESTACADOS = { original: PlayersShowcase, a: DestacadosA, b: DestacadosB, 
 /** Opciones de "Partners" (comparador temporal: ?partners=original|a|b|c). */
 const PARTNERS = { original: Partners, a: PartnersA, b: PartnersB, c: PartnersC };
 
+/** Opciones de "03 · Desarrollo" (comparador temporal: ?servicio=original|a|b|c). */
+const SERVICIO = { original: ServiceOffer, a: ServicioA, b: ServicioB, c: ServicioC };
+
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
   const previewVariant = useSectionVariant("preview", ["a", "b", "c", "d"]);
@@ -61,6 +67,10 @@ const Sportfolio = () => {
   const comparingPartners = useHasParam("partners");
   // Elegida: C · Credencial. Sin parámetro se ve C; "?partners=original" muestra la anterior.
   const PartnersSection = comparingPartners ? PARTNERS[partnersVariant] : PartnersC;
+  const servicioVariant = useSectionVariant("servicio", ["a", "b", "c"]);
+  const comparingServicio = useHasParam("servicio");
+  // Sin parámetro se sigue viendo la original.
+  const ServicioSection = SERVICIO[servicioVariant];
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -70,11 +80,11 @@ const Sportfolio = () => {
       />
       {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
       {/* Con ?preview= el comparador combinado (hero + sección 01) ocupa el lugar del HeroSwitcher */}
-      {comparingPreview || comparingDestacados || comparingPartners ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
+      {comparingPreview || comparingDestacados || comparingPartners || comparingServicio ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
       <Preview />
       <Destacados />
       <PartnersSection />
-      <ServiceOffer />
+      <ServicioSection />
       <MoreProjects number="04" />
       <Plans number="05" />
       <Contacto variant="sportfolio" number="06" />
