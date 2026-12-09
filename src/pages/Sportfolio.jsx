@@ -69,8 +69,8 @@ const Sportfolio = () => {
   const PartnersSection = comparingPartners ? PARTNERS[partnersVariant] : PartnersC;
   const servicioVariant = useSectionVariant("servicio", ["a", "b", "c"]);
   const comparingServicio = useHasParam("servicio");
-  // Sin parámetro se sigue viendo la original.
-  const ServicioSection = SERVICIO[servicioVariant];
+  // Elegida: A · En obra. Sin parámetro se ve A; "?servicio=original" muestra la anterior.
+  const ServicioSection = comparingServicio ? SERVICIO[servicioVariant] : ServicioA;
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
