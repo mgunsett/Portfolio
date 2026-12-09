@@ -7,8 +7,8 @@ import PhoneFrame, { ISLAND_SAFE_TOP } from "../../mockups/PhoneFrame";
 /** Marco de la sección: mismo id (#casos), divisor y encabezado "02". */
 export const DestacadosShell = ({ subtitle, children, aside, maxW = "6xl", modal }) => (
   <Box id="casos" position="relative" overflowX="clip">
-    <SectionDivider mt={10} mb={12} />
-    <Box as="section" py={{ base: 16, md: 24 }} px={{ base: 6, md: 12, lg: 24 }}>
+    <SectionDivider mt={10} mb={2} />
+    <Box as="section" py={{ base: 16, md: 16 }} px={{ base: 6, md: 12, lg: 24 }}>
       <Box maxW={maxW} mx="auto">
         <MotionBox
           display={{ base: "block", lg: aside ? "flex" : "block" }}

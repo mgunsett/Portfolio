@@ -49,7 +49,7 @@ IDX.forEach((i) => {
   A_OUT.push(i, i);
 });
 
-const BUBBLE = ["Te presento la de", "Esta es la de", "Y esta, la de"];
+const BUBBLE = ["Te presento la de", "Esta es la de", "Y la del goleador, la de"];
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -205,9 +205,9 @@ const StageLayer = ({ c, index, a, deal }) => {
 
 /** Ficha del caso al frente (va sobre el mostrador donde se acoda el avatar). */
 const CaseInfo = ({ c, index, onOpen, compact }) => (
-  <Flex direction="column" h="100%" justify="flex-end" gap={compact ? 1.5 : 2.5}>
+  <Flex direction="column" h="100%" justify="flex-end" gap={compact ? 1.5 : 4}>
     <Text fontFamily="space" fontSize="xs" letterSpacing="0.15em" textTransform="uppercase" color="whiteAlpha.700" noOfLines={1}>
-      {compact ? `${c.info.club} · #${c.info.number}` : `${c.info.position} · ${c.info.club} · #${c.info.number}`}
+      {compact ? `${c.info.club} · #${c.info.number}` : `${c.info.position} #${c.info.number}`}
     </Text>
     <Box>
       <Text fontWeight="bold" fontSize={{ base: "sm", lg: "md" }} textTransform="uppercase" color="whiteAlpha.800" lineHeight="1">
@@ -222,7 +222,7 @@ const CaseInfo = ({ c, index, onOpen, compact }) => (
         ★ {c.tag}
       </Text>
     )}
-    <Flex align="center" gap={4} mt={compact ? 1 : 2}>
+    <Flex align="center" gap={4} mt={compact ? 1 : 16}>
       <Button
         onClick={() => onOpen(c)}
         minH="44px"
@@ -430,8 +430,8 @@ const OptionD = () => {
   const c = CASES[active];
 
   return (
-    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, hechas para LED Sports. Bajá y te las presento una por una." modal={modal}>
-      <Box ref={trackRef} data-dest-track="" position="relative" h={`${(N + 1) * 100}vh`} mt={{ base: 4, md: 6 }}>
+    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, hechas para LED Sports. " modal={modal}>
+      <Box ref={trackRef} data-dest-track="" position="relative" h={`${(N + 1) * 100}vh`} mt={{ base: 4, md: 2 }}>
         <Flex
           position="sticky"
           top={0}
@@ -472,7 +472,7 @@ const OptionD = () => {
                 transition={{ duration: 0.28, ease }}
                 sx={{ transformOrigin: "0% 100%" }}
               >
-                <Bubble text={`${BUBBLE[active] ?? "Esta es la de"} ${c.first}.`} />
+                <Bubble text={`${BUBBLE[active] ?? "Esta es la de"} ${c.firstShort}.`} />
               </MotionBox>
             }
           >

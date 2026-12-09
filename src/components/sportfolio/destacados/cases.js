@@ -6,16 +6,7 @@ import crestPlatense from "../../../assets/escudos/platense.webp";
 import crestCruzAzul from "../../../assets/escudos/cruz_azul.webp";
 import crestVelez from "../../../assets/escudos/velez.webp";
 
-/**
- * Lo que comparten las opciones de "Destacados": datos extra de cada caso
- * (recorte del jugador, colores del club, un sello real de su carrera) para las
- * opciones de "Destacados".
- *
- * Los recortes salen de los repos de cada landing (guido_mainero,
- * piovi_landingpage, ronald_martinez), igual que los escudos del club actual
- * (src/assets/escudos): Platense de guido_mainero, Cruz Azul de
- * piovi_landingpage y Vélez de ronald_martinez.
- */
+
 const EXTRAS = {
   guido_mainero: {
     cutout: guidoCut,
@@ -25,6 +16,7 @@ const EXTRAS = {
     glow: "#C9A27A",
     tag: "Campeón Apertura 2025",
     first: "Guido",
+    firstShort: "Guido",
     last: "Mainero",
     domain: "guidomainero.com",
     cutScale: 1,
@@ -36,6 +28,7 @@ const EXTRAS = {
     color: "#0E3F8C",
     glow: "#3D8BFF",
     tag: "Equipo ideal Liga MX 2024",
+    firstShort: "Gonza",
     first: "Gonzalo",
     last: "Piovi",
     domain: "gonzalopiovi.com",
@@ -45,9 +38,10 @@ const EXTRAS = {
     cutout: ronaldoCut,
     cutoutAlt: "Ronaldo Martínez festeja un gol con la camiseta de Vélez Sarsfield, señalando con el dedo",
     crest: crestVelez,
-    color: "#123E86",
+    color: "#9fbbe7",
     glow: "#4D93D6",
-    tag: "Goleador Clausura 2025",
+    tag: "Goleador Clausura 2025 y 2026",
+    firstShort: "Rony",
     first: "Ronaldo",
     last: "Martínez",
     domain: "ronaldomartinez.com",

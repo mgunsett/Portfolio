@@ -9,9 +9,9 @@ const PlainButton = chakra("button");
  * Marco de la sección: mismo id (#servicio) y divisor que la original. El
  * encabezado "03 · Desarrollo" lo arma cada opción, porque cambia de lugar.
  */
-export const ServicioShell = ({ children, py = { base: 16, md: 24 }, maxW = "6xl", ...rest }) => (
+export const ServicioShell = ({ children, py = { base: 16, md:2 }, maxW = "6xl", ...rest }) => (
   <Box id="servicio" position="relative" overflowX="clip">
-    <SectionDivider mt={10} mb={12} />
+    <SectionDivider mt={10} mb={28} />
     <Box as="section" py={py} px={{ base: 6, md: 12, lg: 24 }} {...rest}>
       <Box maxW={maxW} mx="auto">
         {children}
@@ -39,9 +39,13 @@ export const PlansButton = ({ children = "Ver planes →", ...props }) => {
       fontWeight="bold"
       letterSpacing="0.12em"
       textTransform="uppercase"
+      border="1px solid"
+      borderColor={t.accent}
+      borderRadius="md"
+      px={4}
       color={t.accent}
       transition="opacity 0.2s ease, transform 0.2s cubic-bezier(0.23, 1, 0.32, 1)"
-      _hover={{ opacity: 0.8 }}
+      _hover={{ opacity: 0.8 , transform: "scale(0.98)" , boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}
       _active={{ transform: "scale(0.97)" }}
       _focusVisible={{ outline: "2px solid", outlineColor: t.accent, outlineOffset: "4px", borderRadius: "md" }}
       {...props}

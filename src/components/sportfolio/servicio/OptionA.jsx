@@ -18,27 +18,10 @@ import { CASES } from "../destacados/cases";
 import { Bubble, PlansButton, ServicioShell } from "./shared";
 import { EASE, N_STEPS, STEPS, SUBTITLE, clamp01 } from "./steps";
 
-/*
- * A · En obra (animación de scroll)
- *
- * La sección se fija y, al bajar, Matías —sentado con la notebook— arma una
- * landing de verdad delante del visitante: el brief es un boceto en gris, el
- * diseño lo llena de color, el desarrollo "renderiza" la portada real de una
- * landing publicada y la publicación la pone en vivo con sus piezas para
- * redes. Cada paso tiene su tramo del scroll, con una pausa para leerlo.
- *
- * Con prefers-reduced-motion no hay pin: el avatar, los cuatro pasos en lista
- * y la landing terminada.
- */
 
 const PlainButton = chakra("button");
 const CASE = CASES.find((c) => c.slug === "ronaldo_martinez") ?? CASES[0];
 
-/*
- * Línea de tiempo del scroll (0 → 1 dentro del pin). `a` va de 0 a 3 (paso
- * activo, continuo): cada paso queda quieto un tramo y después pasa al
- * siguiente.
- */
 const A_IN = [0.16, 0.28, 0.42, 0.54, 0.68, 0.8];
 const A_OUT = [0, 1, 1, 2, 2, 3];
 /** Punto del scroll donde cada paso está quieto (para saltar desde el riel). */
@@ -494,7 +477,7 @@ const OptionA = () => {
         ))}
       </VisuallyHidden>
 
-      <Box ref={trackRef} data-servicio-track="" position="relative" h={`${(N_STEPS + 1) * 100}vh`} mt={{ base: 6, md: 8 }}>
+      <Box ref={trackRef} data-servicio-track="" position="relative" h={`${(N_STEPS + 1) * 100}vh`} mt={{ base: 6, md: 0 }}>
         <Flex
           position="sticky"
           top={0}
