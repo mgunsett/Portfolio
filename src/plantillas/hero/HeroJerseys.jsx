@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import { Box, Heading, Text, Stack, Flex, useColorMode } from "@chakra-ui/react";
-import { MotionBox } from "../ui/Motion";
-import { HeroMobileArt, HeroHalo } from "../hero/HeroArt";
+import { MotionBox } from "../../components/ui/Motion";
+import { HeroMobileArt, HeroHalo } from "../../components/hero/HeroArt";
 import { useHeroParallax } from "../../hooks/useHeroParallax";
-import { Eyebrow, HeroActions, HeroMetaStrip } from "../hero/HeroKit";
-import LockerStage from "../hero/LockerStage";
-import { ClubChips, FloatingClubCard, MobileJerseyStrip } from "../hero/ClubJerseysUI";
+import { Eyebrow, HeroActions, HeroMetaStrip } from "../../components/hero/HeroKit";
+import LockerStage from "../../components/hero/LockerStage";
+import { ClubChips, FloatingClubCard, MobileJerseyStrip } from "../../components/hero/ClubJerseysUI";
 import { useClubHover } from "../../hooks/useClubHover";
 import fondoVestuario from "../../assets/fondo_vestuario_vacio.webp";
 import { clubsWithPlayers } from "../../data/clubs";

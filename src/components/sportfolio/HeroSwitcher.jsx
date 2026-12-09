@@ -1,12 +1,12 @@
 import { Flex, Button, Text } from "@chakra-ui/react";
 import { useSearchParams } from "react-router-dom";
 
-/** Comparador de heros (temporal). Aparece solo con ?hero=original | 1 | 2 | 3 | a | b. */
+/** Comparador hero oficial vs. plantillas. Aparece solo con ?hero=<id>. */
 const OPTIONS = [
+  { id: "sello", label: "Sello (oficial)" },
   { id: "original", label: "Original" },
-  { id: "1", label: "1 · Firma" },
-  { id: "2", label: "2 · Sello" },
-  { id: "3", label: "3 · Póster" },
+  { id: "1", label: "Firma" },
+  { id: "3", label: "Póster" },
   { id: "a", label: "A" },
   { id: "b", label: "B" },
 ];
