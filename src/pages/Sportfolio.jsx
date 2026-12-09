@@ -2,6 +2,7 @@ import PageWrapper from "../layouts/PageWrapper";
 import SeoHead from "../components/layout/SeoHead";
 import Hero from "../components/sportfolio/Hero";
 import HeroJerseys from "../components/sportfolio/HeroJerseys";
+import HeroLogo from "../components/sportfolio/HeroLogo";
 import HeroSwitcher from "../components/sportfolio/HeroSwitcher";
 import { useHeroVariant } from "../hooks/useHeroVariant";
 import LandingPreview from "../components/sportfolio/LandingPreview";
@@ -34,7 +35,13 @@ const Sportfolio = () => {
         description={BRAND.claim}
         path="/sportfolio"
       />
-      {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
+      {heroVariant === "a" || heroVariant === "b" ? (
+        <HeroJerseys variant={heroVariant} />
+      ) : ["1", "2", "3"].includes(heroVariant) ? (
+        <HeroLogo variant={heroVariant} />
+      ) : (
+        <Hero />
+      )}
       <HeroSwitcher current={heroVariant} />
       <LandingPreview />
       <PlayersShowcase />
