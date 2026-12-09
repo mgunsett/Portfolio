@@ -38,9 +38,6 @@ import ContactoA from "../components/sportfolio/contacto/OptionA";
 import ContactoB from "../components/sportfolio/contacto/OptionB";
 import ContactoC from "../components/sportfolio/contacto/OptionC";
 import Footer from "../components/comunes/Footer";
-import FooterA from "../components/sportfolio/footer/OptionA";
-import FooterB from "../components/sportfolio/footer/OptionB";
-import FooterC from "../components/sportfolio/footer/OptionC";
 import { BRAND, displayName } from "../config/brand";
 
 /**
@@ -78,8 +75,6 @@ const ContactoOriginal = (props) => <Contacto variant="sportfolio" {...props} />
 /** Opciones de "06 · Contacto" (comparador temporal: ?contacto=original|a|b|c). */
 const CONTACTO = { original: ContactoOriginal, a: ContactoA, b: ContactoB, c: ContactoC };
 
-/** Opciones del footer, solo en Sportfolio (comparador temporal: ?footer=original|a|b|c). El Home sigue con el original. */
-const FOOTERS = { original: Footer, a: FooterA, b: FooterB, c: FooterC };
 
 const Sportfolio = () => {
   const heroVariant = useHeroVariant();
@@ -110,10 +105,6 @@ const Sportfolio = () => {
   const comparingContacto = useHasParam("contacto");
   // Elegida: B · Fichaje. Sin parámetro se ve B; "?contacto=original" muestra la anterior.
   const ContactoSection = comparingContacto ? CONTACTO[contactoVariant] : ContactoB;
-  const footerVariant = useSectionVariant("footer", ["a", "b", "c"]);
-  const comparingFooter = useHasParam("footer");
-  // Sin parámetro se ve el original (el mismo del Home).
-  const FooterSection = FOOTERS[footerVariant];
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
@@ -123,7 +114,7 @@ const Sportfolio = () => {
       />
       {heroVariant === "a" || heroVariant === "b" ? <HeroJerseys variant={heroVariant} /> : <Hero />}
       {/* Con ?preview= el comparador combinado (hero + sección 01) ocupa el lugar del HeroSwitcher */}
-      {comparingPreview || comparingDestacados || comparingPartners || comparingServicio || comparingProyectos || comparingPlanes || comparingContacto || comparingFooter ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
+      {comparingPreview || comparingDestacados || comparingPartners || comparingServicio || comparingProyectos || comparingPlanes || comparingContacto ? <VariantSwitcher /> : <HeroSwitcher current={heroVariant} />}
       <Preview />
       <Destacados />
       <PartnersSection />
@@ -131,7 +122,7 @@ const Sportfolio = () => {
       <MasProyectosSection number="04" />
       <PlanesSection number="05" />
       <ContactoSection number="06" />
-      <FooterSection />
+      <Footer />
     </PageWrapper>
   );
 };

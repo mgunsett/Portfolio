@@ -101,24 +101,13 @@ const ROWS = [
       { id: "c", label: "C · Mano a mano", short: "C" },
     ],
   },
-  {
-    param: "footer",
-    label: "Footer",
-    short: "Pie",
-    options: [
-      { id: "original", label: "Original", short: "Orig." },
-      { id: "a", label: "A · Túnel", short: "A" },
-      { id: "b", label: "B · Colofón", short: "B" },
-      { id: "c", label: "C · Línea de fondo", short: "C" },
-    ],
-  },
 ];
 
 const VariantSwitcher = () => {
   const [params, setParams] = useSearchParams();
-  // Plegable: con nueve filas tapa el final de la página (el footer).
+  // Plegable: con tantas filas tapa el final de la página (el footer).
   const [open, setOpen] = useState(true);
-  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes", "contacto", "footer"].some((p) => params.has(p))) return null;
+  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes", "contacto"].some((p) => params.has(p))) return null;
 
   const choose = (param, id) =>
     setParams(
