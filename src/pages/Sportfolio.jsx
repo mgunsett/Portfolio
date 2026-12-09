@@ -89,8 +89,8 @@ const Sportfolio = () => {
   const MasProyectosSection = comparingProyectos ? MAS_PROYECTOS[proyectosVariant] : MasProyectosB;
   const planesVariant = useSectionVariant("planes", ["a", "b", "c"]);
   const comparingPlanes = useHasParam("planes");
-  // Sin parámetro se ve la original; "?planes=a|b|c" muestra las opciones.
-  const PlanesSection = PLANES[planesVariant];
+  // Elegida: C · Mostrador. Sin parámetro se ve C; "?planes=original" muestra la anterior.
+  const PlanesSection = comparingPlanes ? PLANES[planesVariant] : PlanesC;
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
