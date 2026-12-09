@@ -1,11 +1,14 @@
 import { Flex, Button, Text } from "@chakra-ui/react";
 import { useSearchParams } from "react-router-dom";
 
-/** Comparador de heros (temporal). Aparece solo con ?hero=a | b | original. */
+/** Comparador hero oficial vs. plantillas. Aparece solo con ?hero=<id>. */
 const OPTIONS = [
+  { id: "sello", label: "Sello (oficial)" },
   { id: "original", label: "Original" },
-  { id: "a", label: "A · Vestuario vivo" },
-  { id: "b", label: "B · Foco" },
+  { id: "1", label: "Firma" },
+  { id: "3", label: "Póster" },
+  { id: "a", label: "A" },
+  { id: "b", label: "B" },
 ];
 
 const HeroSwitcher = ({ current }) => {
@@ -35,7 +38,7 @@ const HeroSwitcher = ({ current }) => {
       {OPTIONS.map((o) => (
         <Button
           key={o.id}
-          size="sm"
+          size={{ base: "xs", md: "sm" }}
           borderRadius="full"
           bg={current === o.id ? "yellow" : "transparent"}
           color={current === o.id ? "black" : "beige"}
