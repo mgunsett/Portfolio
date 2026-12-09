@@ -2,6 +2,9 @@ import { featuredPlayers } from "../../../data/players";
 import guidoCut from "../../../assets/destacados/guido.webp";
 import pioviCut from "../../../assets/destacados/piovi.webp";
 import ronaldoCut from "../../../assets/destacados/ronaldo.webp";
+import crestPlatense from "../../../assets/escudos/platense.webp";
+import crestCruzAzul from "../../../assets/escudos/cruz_azul.webp";
+import crestVelez from "../../../assets/escudos/velez.webp";
 
 /**
  * Lo que comparten las opciones de "Destacados": datos extra de cada caso
@@ -9,12 +12,15 @@ import ronaldoCut from "../../../assets/destacados/ronaldo.webp";
  * opciones de "Destacados".
  *
  * Los recortes salen de los repos de cada landing (guido_mainero,
- * piovi_landingpage, ronald_martinez).
+ * piovi_landingpage, ronald_martinez), igual que los escudos del club actual
+ * (src/assets/escudos): Platense de guido_mainero, Cruz Azul de
+ * piovi_landingpage y Vélez de ronald_martinez.
  */
 const EXTRAS = {
   guido_mainero: {
     cutout: guidoCut,
     cutoutAlt: "Guido Mainero conduciendo la pelota con la camiseta de Platense",
+    crest: crestPlatense,
     color: "#5A3A26",
     glow: "#C9A27A",
     tag: "Campeón Apertura 2025",
@@ -26,17 +32,19 @@ const EXTRAS = {
   gonzalo_piovi: {
     cutout: pioviCut,
     cutoutAlt: "Gonzalo Piovi con la camiseta celeste de Cruz Azul",
+    crest: crestCruzAzul,
     color: "#0E3F8C",
     glow: "#3D8BFF",
     tag: "Equipo ideal Liga MX 2024",
     first: "Gonzalo",
     last: "Piovi",
     domain: "gonzalopiovi.com",
-    cutScale: 0.72, // recorte de medio cuerpo
+    cutScale: 1,
   },
   ronaldo_martinez: {
     cutout: ronaldoCut,
     cutoutAlt: "Ronaldo Martínez festeja un gol con la camiseta de Vélez Sarsfield",
+    crest: crestVelez,
     color: "#123E86",
     glow: "#4D93D6",
     tag: "Goleador Clausura 2025",
