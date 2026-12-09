@@ -463,18 +463,17 @@ const OptionD = () => {
               </AnimatePresence>
             }
             bubble={
-              <AnimatePresence mode="wait" initial={false}>
-                <MotionBox
-                  key={c.slug}
-                  initial={{ opacity: 0, scale: 0.8, y: 8 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, y: -6 }}
-                  transition={{ duration: 0.28, ease }}
-                  sx={{ transformOrigin: "0% 100%" }}
-                >
-                  <Bubble text={`${BUBBLE[active] ?? "Esta es la de"} ${c.first}.`} />
-                </MotionBox>
-              </AnimatePresence>
+              // Sin AnimatePresence: con scroll rápido (0 → 1 → 2) el modo "wait"
+              // dejaba trabado el globo del caso anterior. Remontar por key alcanza.
+              <MotionBox
+                key={c.slug}
+                initial={{ opacity: 0, scale: 0.8, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.28, ease }}
+                sx={{ transformOrigin: "0% 100%" }}
+              >
+                <Bubble text={`${BUBBLE[active] ?? "Esta es la de"} ${c.first}.`} />
+              </MotionBox>
             }
           >
             <Box aria-live="polite" h="100%">

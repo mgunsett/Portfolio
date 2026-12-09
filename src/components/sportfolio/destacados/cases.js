@@ -43,7 +43,7 @@ const EXTRAS = {
   },
   ronaldo_martinez: {
     cutout: ronaldoCut,
-    cutoutAlt: "Ronaldo Martínez festeja un gol con la camiseta de Vélez Sarsfield",
+    cutoutAlt: "Ronaldo Martínez festeja un gol con la camiseta de Vélez Sarsfield, señalando con el dedo",
     crest: crestVelez,
     color: "#123E86",
     glow: "#4D93D6",
@@ -51,7 +51,7 @@ const EXTRAS = {
     first: "Ronaldo",
     last: "Martínez",
     domain: "ronaldomartinez.com",
-    cutScale: 0.86, // festejo con brazos abiertos: más ancho que alto
+    cutScale: 1, // cuerpo entero
   },
 };
 
