@@ -89,11 +89,22 @@ const ROWS = [
       { id: "c", label: "C · Mostrador", short: "C" },
     ],
   },
+  {
+    param: "contacto",
+    label: "Contacto",
+    short: "06",
+    options: [
+      { id: "original", label: "Original", short: "Orig." },
+      { id: "a", label: "A · Borrador", short: "A" },
+      { id: "b", label: "B · Fichaje", short: "B" },
+      { id: "c", label: "C · Mano a mano", short: "C" },
+    ],
+  },
 ];
 
 const VariantSwitcher = () => {
   const [params, setParams] = useSearchParams();
-  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes"].some((p) => params.has(p))) return null;
+  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes", "contacto"].some((p) => params.has(p))) return null;
 
   const choose = (param, id) =>
     setParams(
