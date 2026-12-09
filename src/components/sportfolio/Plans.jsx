@@ -26,68 +26,7 @@ import { paginaActual } from "../../lib/analytics";
 import { useVisibilidad } from "../../hooks/useVisibilidad";
 import WhatsAppButton from "../ui/WhatsAppButton";
 import ledHorizontal from "../../assets/led_horizontal.png";
-
-
-const PLANS = [
-  {
-    id: "basica",
-    name: "Landing Básica",
-    scope: null,
-    audience: "Para el jugador que todavía no tiene un sitio propio.",
-    inherits: null,
-    features: [
-      "Landing de una página con diseño exclusivo, sin plantillas",
-      "Perfil, estadísticas standard, posición y trayectoria por club",
-      "Galería de fotos y videos destacados",
-      "Optimizada para mobile y para compartir por WhatsApp",
-      "Contacto directo para clubes y representantes",
-      "Dominio propio y puesta en línea",
-    ],
-    featured: false,
-    withPartner: false,
-    ctaMessage:
-      "Hola Matías, me interesa la Landing Básica para un jugador. ¿Cómo seguimos?",
-  },
-  {
-    id: "pro",
-    name: "Landing Pro",
-    scope: "Resultados actualizados",
-    audience:
-      "Para el jugador en actividad que necesita mostrar su presente, no solo su historia.",
-    inherits: "Todo lo de la Landing Básica +",
-    features: [
-      "Resultados actualizados: último partido y próximo rival",
-      "Estadísticas de temporada y atributos del jugador",
-      "Sección de highlights en video",
-      "Actualización de datos durante la temporada",
-      "Posicionamiento en buscadores optimizado",
-    ],
-    featured: true,
-    badge: "Más elegida",
-    withPartner: true,
-    ctaMessage:
-      "Hola Matías, me interesa la Landing Pro con resultados actualizados. ¿Cómo seguimos?",
-  },
-  {
-    id: "premium",
-    name: "Web Premium",
-    scope: "Home principal + 2 páginas personalizadas",
-    audience:
-      "Para el jugador o el club que necesita un sitio completo, con secciones propias.",
-    inherits: "Todo lo de la Landing Pro +",
-    features: [
-      "Home principal + 2 páginas a medida (carrera, prensa, fundación…)",
-      "Sección de prensa y notas, con carga de novedades",
-      "Versión en inglés para el mercado externo",
-      "Optimización para buscadores (SEO) incluida",
-      "Estrategia de marca y lanzamiento junto a LED Sports",
-    ],
-    featured: false,
-    withPartner: true,
-    ctaMessage:
-      "Hola Matías, me interesa la Web Premium (home + 2 páginas). ¿Cómo seguimos?",
-  },
-];
+import { PLANS } from "./planes/plans";
 
 /**
  * Sello de la alianza.
