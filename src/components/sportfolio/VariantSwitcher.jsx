@@ -1,4 +1,5 @@
 import { Box, Button, Flex, Text } from "@chakra-ui/react";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 /**
@@ -100,11 +101,24 @@ const ROWS = [
       { id: "c", label: "C · Mano a mano", short: "C" },
     ],
   },
+  {
+    param: "footer",
+    label: "Footer",
+    short: "Pie",
+    options: [
+      { id: "original", label: "Original", short: "Orig." },
+      { id: "a", label: "A · Túnel", short: "A" },
+      { id: "b", label: "B · Colofón", short: "B" },
+      { id: "c", label: "C · Línea de fondo", short: "C" },
+    ],
+  },
 ];
 
 const VariantSwitcher = () => {
   const [params, setParams] = useSearchParams();
-  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes", "contacto"].some((p) => params.has(p))) return null;
+  // Plegable: con nueve filas tapa el final de la página (el footer).
+  const [open, setOpen] = useState(true);
+  if (!["preview", "destacados", "partners", "servicio", "proyectos", "planes", "contacto", "footer"].some((p) => params.has(p))) return null;
 
   const choose = (param, id) =>
     setParams(
@@ -132,7 +146,26 @@ const VariantSwitcher = () => {
       boxShadow="0 10px 30px rgba(0,0,0,0.5)"
       sx={{ backdropFilter: "blur(10px)" }}
     >
-      {ROWS.map((row) => {
+      <Flex justify="flex-end" mb={open ? 1 : 0}>
+        <Button
+          size="xs"
+          h="32px"
+          minW="44px"
+          px={3}
+          borderRadius="full"
+          bg="transparent"
+          color="whiteAlpha.800"
+          fontSize="10px"
+          letterSpacing="0.2em"
+          textTransform="uppercase"
+          _hover={{ bg: "whiteAlpha.200" }}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Ocultar ▾" : "Variantes ▴"}
+        </Button>
+      </Flex>
+      {open && ROWS.map((row) => {
         const current = params.get(row.param) || "original";
         return (
           <Flex key={row.param} align="center" gap={1} role="group" aria-label={`Variante de ${row.label}`}>
