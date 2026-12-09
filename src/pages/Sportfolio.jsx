@@ -102,8 +102,8 @@ const Sportfolio = () => {
   const PlanesSection = comparingPlanes ? PLANES[planesVariant] : PlanesC;
   const contactoVariant = useSectionVariant("contacto", ["a", "b", "c"]);
   const comparingContacto = useHasParam("contacto");
-  // Sin parámetro se ve la original; "?contacto=a|b|c" muestra las opciones.
-  const ContactoSection = CONTACTO[contactoVariant];
+  // Elegida: B · Fichaje. Sin parámetro se ve B; "?contacto=original" muestra la anterior.
+  const ContactoSection = comparingContacto ? CONTACTO[contactoVariant] : ContactoB;
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
       <SeoHead
