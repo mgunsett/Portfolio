@@ -68,14 +68,14 @@ export const Eyebrow = ({ children, ...props }) => {
 };
 
 /**
- * Sello de la alianza: chip oscuro en los dos modos (el logotipo de LED
+ * Sello "For LED Sports" (planes que se hacen para LED): chip oscuro en los dos modos (el logotipo de LED
  * Sports es blanco y desaparecería sobre el beige).
  */
 export const PartnerSeal = (props) => (
   <Link
     href={BRAND.partner.url}
     isExternal
-    aria-label={`En alianza con ${BRAND.partner.name}`}
+    aria-label={`For ${BRAND.partner.name}`}
     display="inline-flex"
     alignItems="center"
     gap={2.5}
@@ -92,7 +92,7 @@ export const PartnerSeal = (props) => (
     {...props}
   >
     <Text fontFamily="space" fontSize="9px" letterSpacing="0.18em" textTransform="uppercase" color="whiteAlpha.700" whiteSpace="nowrap">
-      En alianza con
+      For
     </Text>
     <Image loading="lazy" decoding="async" src={ledHorizontal} alt={BRAND.partner.name} h={{ base: "16px", md: "18px" }} objectFit="contain" />
   </Link>

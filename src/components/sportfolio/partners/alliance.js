@@ -35,10 +35,10 @@ export const SIDES = [
   },
 ];
 
-export const TAGLINE = "Dos enfoques distintos, un solo equipo.";
+export const TAGLINE = "LED Sports pone el contenido; SportFolio construye la web.";
 
 /** Lo que el plan Web Premium ya promete (ver Plans.jsx). */
-export const PLAN_NOTE = "La Web Premium incluye estrategia de marca y lanzamiento junto a LED Sports.";
+export const PLAN_NOTE = "La Landing Pro y la Web Premium se hacen para LED Sports. La Landing Básica está abierta a cualquier jugador, sea o no de LED.";
 
 /**
  * Casos que LED Sports presenta como trabajo conjunto en su página de

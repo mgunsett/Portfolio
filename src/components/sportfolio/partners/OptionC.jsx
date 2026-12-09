@@ -95,7 +95,7 @@ const Credential = ({ rotateX, rotateY, glare, foil }) => (
         <Text fontFamily="space" fontSize="9px" letterSpacing="0.22em" textTransform="uppercase" color="whiteAlpha.800" textAlign="right" lineHeight="1.4">
           Acreditación
           <br />
-          Alianza
+          SportFolio
         </Text>
       </Flex>
     </Box>
@@ -142,10 +142,10 @@ const Credential = ({ rotateX, rotateY, glare, foil }) => (
       ))}
     </Grid>
 
-    {/* Casos en conjunto */}
+    {/* Casos hechos para LED Sports */}
     <Box px={6} mt={4}>
       <Text fontFamily="space" fontSize="9px" letterSpacing="0.2em" textTransform="uppercase" opacity={0.75}>
-        Casos en conjunto
+        Casos para LED Sports
       </Text>
       <Flex wrap="wrap" gap={1.5} mt={2}>
         {JOINT_CASES.map((c) => (
@@ -217,19 +217,19 @@ const PartnersC = () => {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, ease }}
         >
-          <Eyebrow>En colaboración con</Eyebrow>
+          <Eyebrow>SportFolio for LED Sports</Eyebrow>
           <Heading id="partners-c-title" as="h2" mt={4} fontSize={{ base: "2xl", md: "4xl" }} fontWeight="700" textTransform="uppercase" lineHeight="1.12">
-            Una web no sale sola{" "}
+            Las webs de los jugadores{" "}
             <Box as="span" color={t.accent}>
-              a la cancha.
+              de LED Sports.
             </Box>
           </Heading>
           <Text mt={5} fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={t.muted} lineHeight="1.65" maxW="52ch">
             <Box as="span" fontWeight="600" color={t.accent === "yellow" ? "beige" : "black"}>
               {PARTNER.name}
             </Box>
-            , {PARTNER.role.toLowerCase()}, produce el contenido y cuida la marca personal del jugador. La web se diseña y se
-            construye acá, con ese material. Dos enfoques distintos, un solo equipo.
+            , {PARTNER.role.toLowerCase()}, representa a sus jugadores, produce su contenido y cuida su marca personal. SportFolio
+            diseña y desarrolla sus webs con ese material: cada landing de esta página se hizo para LED Sports.
           </Text>
 
           <Flex mt={6} align="flex-start" gap={3} p={4} borderRadius="xl" border="1px solid" borderColor={t.line} bg={t.panel} maxW="52ch">
@@ -271,7 +271,7 @@ const PartnersC = () => {
             sx={{ transformOrigin: "50% 0%" }}
           >
             <Lanyard />
-            <Box onPointerMove={onMove} onPointerLeave={onLeave} mt="10px" role="img" aria-label={`Credencial de la alianza: ${BRAND.person}, ${SIDES[0].role.toLowerCase()}, acreditado por ${PARTNER.name}. Casos en conjunto: ${JOINT_CASES.map((c) => c.name).join(", ")}.`}>
+            <Box onPointerMove={onMove} onPointerLeave={onLeave} mt="10px" role="img" aria-label={`Credencial de SportFolio: ${BRAND.person}, ${SIDES[0].role.toLowerCase()}, acreditado por ${PARTNER.name}. Casos para LED Sports: ${JOINT_CASES.map((c) => c.name).join(", ")}.`}>
               <Credential rotateX={reduce ? 0 : rotateX} rotateY={reduce ? 0 : rotateY} glare={glare} foil={foil} />
             </Box>
           </MotionBox>

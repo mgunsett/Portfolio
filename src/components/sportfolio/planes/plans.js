@@ -13,7 +13,7 @@ export const PLANS = [
     name: "Landing Básica",
     short: "Básica",
     scope: null,
-    audience: "Para el jugador que todavía no tiene un sitio propio.",
+    audience: "Para cualquier jugador que todavía no tiene un sitio propio, sea o no de LED Sports.",
     inherits: null,
     features: [
       "Landing de una página con diseño exclusivo, sin plantillas",
@@ -62,7 +62,7 @@ export const PLANS = [
       "Sección de prensa y notas, con carga de novedades",
       "Versión en inglés para el mercado externo",
       "Optimización para buscadores (SEO) incluida",
-      "Estrategia de marca y lanzamiento junto a LED Sports",
+      "Estrategia de marca y lanzamiento a cargo de LED Sports",
     ],
     featured: false,
     withPartner: true,
@@ -76,7 +76,7 @@ export const PLANES_SUBTITLE =
 
 export const FIRST_TALK = "Primera charla sin costo";
 
-export const PARTNER_NOTE = `Los planes Pro y Premium se producen junto a ${BRAND.partner.name}: contenido, estadísticas y material audiovisual del jugador.`;
+export const PARTNER_NOTE = `La Landing Pro y la Web Premium se hacen para ${BRAND.partner.name}, que aporta el contenido, las estadísticas y el material audiovisual del jugador. La Landing Básica es para cualquier jugador.`;
 
 /** Rótulo de la lista: el "todo lo del plan anterior +", o el genérico del primero. */
 export const listLabel = (plan) => plan.inherits ?? "Todo lo que incluye";

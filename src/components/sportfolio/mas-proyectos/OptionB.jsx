@@ -206,7 +206,7 @@ const OptionB = ({ number = "04" }) => {
       <Flex direction={{ base: "column", lg: "row" }} gap={{ base: 10, lg: 16 }} align="flex-start">
         {/* Panel: queda fijo mientras pasa el mural (desktop) */}
         <Box w={{ base: "100%", lg: "340px" }} flexShrink={0} position={{ base: "static", lg: "sticky" }} top={{ lg: "120px" }}>
-          <SectionHeader number={number} title="Más proyectos" subtitle="Todas las webs, colgadas en la pared. Bajá para recorrerla y tocá la que quieras ver por dentro." />
+          <SectionHeader number={number} title="Más proyectos" subtitle="Todas las webs hechas para LED Sports, colgadas en la pared. Bajá para recorrerla y tocá la que quieras ver por dentro." />
 
           <Box mt={{ base: 8, lg: 12 }}>
             <Eyebrow mb={2}>{reduced ? "Casos entregados" : "Ya viste"}</Eyebrow>

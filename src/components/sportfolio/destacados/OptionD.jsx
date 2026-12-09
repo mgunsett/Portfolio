@@ -366,7 +366,7 @@ const OptionD = () => {
 
   if (reduced) {
     return (
-      <DestacadosShell subtitle="Algunas de las landings más visitadas hoy. Tocá un caso para verlo completo." modal={modal}>
+      <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, hechas para LED Sports. Tocá un caso para verlo completo." modal={modal}>
         <StaticVersion onOpen={open} />
       </DestacadosShell>
     );
@@ -375,7 +375,7 @@ const OptionD = () => {
   const c = CASES[active];
 
   return (
-    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy. Bajá y te las presento una por una." modal={modal}>
+    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, hechas para LED Sports. Bajá y te las presento una por una." modal={modal}>
       <Box ref={trackRef} data-dest-track="" position="relative" h={`${(N + 1) * 100}vh`} mt={{ base: 4, md: 6 }}>
         <Flex
           position="sticky"
