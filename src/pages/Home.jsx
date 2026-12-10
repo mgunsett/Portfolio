@@ -1,6 +1,8 @@
 import PageWrapper from "../layouts/PageWrapper";
 import SeoHead from "../components/layout/SeoHead";
-import HeroPortfolio from "../components/home/HeroPortfolio";
+import HomeHero from "../components/home/hero";
+import HomeHeroSwitcher from "../components/home/hero/HomeHeroSwitcher";
+import { useHeroVariant } from "../hooks/useHeroVariant";
 import ProfessionalProfile from "../components/home/ProfessionalProfile";
 import Habilidades from "../components/home/Habilidades";
 import Portfolio from "../components/home/Portfolio";
@@ -16,6 +18,9 @@ import { BRAND, displayName } from "../config/brand";
  * explora entera en /sportfolio, a la que se llega desde el botón del Navbar.
  */
 const Home = () => {
+  // Hero oficial: el original. Con ?hero=a|b|c|original se comparan las opciones nuevas.
+  const heroVariant = useHeroVariant();
+
   return (
     <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
       <SeoHead
@@ -23,7 +28,8 @@ const Home = () => {
         description={BRAND.claimDev}
         path="/"
       />
-      <HeroPortfolio />
+      <HomeHero variant={heroVariant} />
+      <HomeHeroSwitcher current={heroVariant} />
       <ProfessionalProfile number="01" />
       <Habilidades number="02" />
       <Portfolio number="03" />
