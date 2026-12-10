@@ -1,22 +1,17 @@
-import { BRAND, mailtoLink } from "../../../config/brand";
+import { BRAND } from "../../../config/brand";
 
 /**
- * Textos de la sección en Sportfolio. Es copia literal de `COPY.sportfolio`
- * de comunes/Contacto.jsx (allí no se exporta y la original no se toca):
- * mismo texto, mismo asunto y mismo cuerpo de mail, así el `mailto` de las
- * opciones es idéntico al de la publicada.
+ * Texto de la sección en Sportfolio. Es copia literal de `COPY.sportfolio`
+ * de comunes/Contacto.jsx (allí no se exporta y la original no se toca).
  */
 export const COPY = {
   text: "¿Sos jugador, representante o club? Encontranos en cualquiera de nuestras vías de contacto.",
-  mailSubject: "Consulta por una landing page",
-  mailBody:
-    "Hola Matías,\n\nTe contacto porque vi tu portfolio. Soy (jugador / representante / club) y me gustaría consultarte por...",
 };
 
 /** El texto partido en sus dos frases: la pregunta y la invitación. */
 export const [QUESTION, INVITE] = COPY.text.split(/(?<=\?)\s+/);
 
-export const MAILTO = mailtoLink(COPY.mailSubject, COPY.mailBody);
+export const INSTAGRAM_DISPLAY = "@sportfolio.web";
 
 export const LINKEDIN_DISPLAY = BRAND.social.linkedin.replace("https://", "");
 

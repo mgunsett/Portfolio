@@ -100,7 +100,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://cainfara.vercel.app",
+    url: "https://cainfara.com",
     player: {
       name: "Cain Fara",
       position: "Defensor",
@@ -115,7 +115,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://ezequiel-piovi.netlify.app",
+    url: "https://kekipiovi.com",
     player: {
       name: "Ezequiel Piovi",
       position: "Centrocampista",
@@ -130,7 +130,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://polaco-fydriszewski.netlify.app",
+    url: "https://polacofydriszewski.com",
     player: {
       name: "Polaco Fydriszewski",
       position: "Delantero",
@@ -175,7 +175,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://luis-ramos.netlify.app",
+    url: "https://luisramos9.com",
     player: {
       name: "Luis Ramos",
       position: "Delantero",
@@ -190,7 +190,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://hector-fertoli.netlify.app",
+    url: "https://hectorfertoli.com",
     player: {
       name: "Hector Fertoli",
       position: "Mediocampista",
@@ -205,7 +205,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://ivan-colman.netlify.app",
+    url: "https://ivancolman.com",
     player: {
       name: "Ivan Colman",
       position: "Centrocampista",
@@ -220,7 +220,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://lisandro-alzugaray.netlify.app",
+    url: "https://lisandroalzugaray.com",
     player: {
       name: "Lisandro Alzugaray",
       position: "Delantero",
@@ -250,7 +250,7 @@ export const players = [
     tier: "more",
     status: "live",
     year: "2026",
-    url: "https://nicolas-silva.netlify.app",
+    url: "https://silvanicolas.com",
     player: {
       name: "Nicolas Silva",
       position: "Defensor",

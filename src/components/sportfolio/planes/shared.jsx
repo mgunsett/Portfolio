@@ -50,7 +50,7 @@ export const PlanesHeader = ({ number, subtitle = PLANES_SUBTITLE, aside = true,
 
 export const FirstTalk = (props) => (
   <Flex align="center" gap={2.5} flexShrink={0} pb={1} {...props}>
-    <Box w="7px" h="7px" borderRadius="full" bg="#3DDC84" boxShadow="0 0 0 4px rgba(61,220,132,0.18)" aria-hidden="true" />
+    👉
     <Text fontFamily="space" fontSize="xs" fontWeight="600" letterSpacing="0.2em" textTransform="uppercase">
       {FIRST_TALK}
     </Text>

@@ -5,17 +5,7 @@ import alpinaHome from "../assets/proyects/alpimaHome.webp";
 import balenza from "../assets/proyects/balenza.webp";
 import gonzaloPiovi from "../assets/proyects/gonzaloPiovi.webp";
 
-/**
- * Trabajos de la sección "Otros trabajos" (03).
- *
- * `category` es la bajada de dos o tres palabras que se lee en la card de la
- * grilla —lo que el proyecto ES, de un vistazo—. `title` sigue siendo la
- * descripción media y `description` la larga: ninguna de las dos entra en la
- * card, pero el modal y el SEO las siguen usando.
- *
- * `cover` es la captura desktop del sitio. La card la recorta a 16:10 anclada
- * arriba, así que lo que tiene que quedar bien es el hero de la landing.
- */
+
 export const projects = [
   {
     slug: "ledsports",

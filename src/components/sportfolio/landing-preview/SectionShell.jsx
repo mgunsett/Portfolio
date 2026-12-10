@@ -3,15 +3,11 @@ import { MotionBox } from "../../ui/Motion";
 import SectionDivider from "../../ui/SectionDivider";
 import SectionHeader from "../../ui/SectionHeader";
 
-/**
- * Marco común de las tres opciones: mismo divisor, mismo encabezado "01" y
- * mismo ancla #preview que la sección original, para que el resto de la
- * página (navbar, scroll a secciones) no note la diferencia.
- */
+
 const SectionShell = ({ subtitle, children, headerAside, maxW = "6xl", sectionProps }) => (
   <Box id="preview" position="relative">
     <SectionDivider mt={10} mb={12} />
-    <Box as="section" py={{ base: 16, md: 24 }} px={{ base: 6, md: 12, lg: 24 }} {...sectionProps}>
+    <Box as="section" pt={{ base: 16, md: 36 }} pb={{ base: 16, md: 36 }} px={{ base: 6, md: 12, lg: 24 }} {...sectionProps}>
       <Box maxW={maxW} mx="auto">
         <MotionBox
           display={{ base: "block", lg: headerAside ? "flex" : "block" }}
@@ -33,7 +29,7 @@ const SectionShell = ({ subtitle, children, headerAside, maxW = "6xl", sectionPr
                   una landing
                 </>
               }
-              subtitle={subtitle}
+              
             />
           </Box>
           {headerAside}

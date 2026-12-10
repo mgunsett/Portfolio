@@ -8,16 +8,16 @@
  */
 export const STEPS = [
   {
-    n: "01",
+    n: "1",
     id: "brief",
     title: "Brief",
     text: "Charla inicial con el jugador o su representante: objetivo, material disponible y a quién le habla la web.",
-    say: "Primero charlamos: ¿a quién le habla tu web?",
+    say: "Primera charla: ¿qué quieres lograr con tu web?",
     ask: "Quiero mi web. ¿Por dónde arrancamos?",
     checklist: ["Objetivo", "Material disponible", "A quién le habla"],
   },
   {
-    n: "02",
+    n: "2",
     id: "diseno",
     title: "Diseño",
     text: "Propuesta visual alineada a la identidad del jugador: colores, tipografías y estructura de la historia.",
@@ -25,26 +25,26 @@ export const STEPS = [
     ask: "¿Y cómo se va a ver?",
   },
   {
-    n: "03",
+    n: "3",
     id: "desarrollo",
     title: "Desarrollo",
     text: "Construcción a medida, con foco en velocidad de carga y experiencia en el celular.",
-    say: "La construyo a medida, pensada para el celu.",
+    say: "La construyo a medida, pensada para cualquuier dispositivo.",
     ask: "¿Va a andar bien en el celular?",
   },
   {
-    n: "04",
+    n: "4",
     id: "publicacion",
     title: "Publicación",
     text: "Salida en vivo, materiales listos para redes y seguimiento de las métricas de las primeras semanas.",
-    say: "¡Salió! Y con todo listo para tus redes.",
+    say: "¡Sale a la cancha! Y con todo listo para tus redes.",
     ask: "¿Y cuándo la vemos en vivo?",
   },
 ];
 
 export const N_STEPS = STEPS.length;
 
-export const SUBTITLE = "De la primera charla a la web publicada, en cuatro pasos claros.";
+export const SUBTITLE = "De la primera charla a la web publicada, en cuatro simples pasos.";
 
 /** Curva de salida fuerte, la misma que usan Abanico y Credencial. */
 export const EASE = [0.22, 1, 0.36, 1];

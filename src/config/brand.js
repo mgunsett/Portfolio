@@ -37,6 +37,8 @@ export const BRAND = {
 
   social: {
     instagram: "https://www.instagram.com/mgunsett/",
+    // Cuenta de la línea deportiva (la personal es la de arriba).
+    instagramService: "https://www.instagram.com/sportfolio.web/",
     threads: "https://www.threads.com/@mgunsett",
     github: "https://github.com/mgunsett",
     linkedin: "https://linkedin.com/in/matiasgunsett",

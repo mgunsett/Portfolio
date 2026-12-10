@@ -8,19 +8,6 @@ import { useMoreProjects } from "./useMoreProjects";
 import { countBy, domainOf, pad2 } from "./constants";
 import { Eyebrow, LiveCount, MasProyectosShell, PositionFilter } from "./shared";
 
-/*
- * B · Mural (animación de scroll)
- *
- * Todas las webs colgadas en una pared, como ventanas de navegador. Al bajar,
- * las columnas se desplazan a distinta velocidad (parallax) y el panel de la
- * izquierda —que queda fijo mientras pasa el mural— cuenta por qué caso vas:
- * la sensación de volumen es literal, el visitante recorre la pared entera.
- * No hay pin de sección (Destacados y Desarrollo ya lo usan): la página
- * scrollea normal y lo que se mueve es la pared.
- *
- * Con prefers-reduced-motion las columnas quedan quietas y el contador
- * muestra el total.
- */
 
 const PlainButton = chakra("button");
 
@@ -37,10 +24,7 @@ const DRIFT = {
   ],
 };
 
-/**
- * Reparte los casos en columnas por tramos contiguos (1-7 | 8-13): así el
- * orden del teclado (columna por columna) coincide con la numeración.
- */
+
 const toColumns = (list, n) => {
   const size = Math.ceil(list.length / n);
   return Array.from({ length: n }, (_, c) => list.slice(c * size, (c + 1) * size).map((p, k) => ({ p, i: c * size + k }))).filter(
@@ -206,10 +190,10 @@ const OptionB = ({ number = "04" }) => {
       <Flex direction={{ base: "column", lg: "row" }} gap={{ base: 10, lg: 16 }} align="flex-start">
         {/* Panel: queda fijo mientras pasa el mural (desktop) */}
         <Box w={{ base: "100%", lg: "340px" }} flexShrink={0} position={{ base: "static", lg: "sticky" }} top={{ lg: "120px" }}>
-          <SectionHeader number={number} title="Más proyectos" subtitle="Todas las webs hechas para LED Sports, colgadas en la pared. Bajá para recorrerla y tocá la que quieras ver por dentro." />
+          <SectionHeader number={number} title="Más proyectos"  />
 
           <Box mt={{ base: 8, lg: 12 }}>
-            <Eyebrow mb={2}>{reduced ? "Casos entregados" : "Ya viste"}</Eyebrow>
+            
             <Tally current={shown} total={visible.length} />
             {/* Barra de avance del recorrido */}
             {!reduced && (

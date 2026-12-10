@@ -13,7 +13,7 @@ export const PLANS = [
     name: "Landing Básica",
     short: "Básica",
     scope: null,
-    audience: "Para cualquier jugador que todavía no tiene un sitio propio, sea o no de LED Sports.",
+    audience: "Para cualquier jugador que todavía no tiene un sitio propio.",
     inherits: null,
     features: [
       "Landing de una página con diseño exclusivo, sin plantillas",
@@ -60,7 +60,7 @@ export const PLANS = [
     features: [
       "Home principal + 2 páginas a medida (carrera, prensa, fundación…)",
       "Sección de prensa y notas, con carga de novedades",
-      "Versión en inglés para el mercado externo",
+      "Versión en varios idiomas para el mercado externo",
       "Optimización para buscadores (SEO) incluida",
       "Estrategia de marca y lanzamiento a cargo de LED Sports",
     ],

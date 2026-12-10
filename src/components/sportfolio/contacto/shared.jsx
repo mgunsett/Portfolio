@@ -1,8 +1,7 @@
 import { Box, chakra } from "@chakra-ui/react";
 import SectionDivider from "../../ui/SectionDivider";
 import { BRAND } from "../../../config/brand";
-import { trackEmail, trackSocial } from "../../../lib/analytics";
-import { MAILTO } from "./constants";
+import { trackSocial } from "../../../lib/analytics";
 
 /**
  * Marco de la sección: mismo id (#contacto, lo usan el navbar y
@@ -21,12 +20,14 @@ export const ContactoShell = ({ children, maxW = "6xl", py = { base: 14, md: 24 
 
 const A = chakra("a");
 
-/** Link al mail con el mismo asunto/cuerpo y el mismo evento que la original. */
-export const MailLink = ({ onClick, children, ...props }) => (
+/** Instagram de Sportfolio (no el personal), con el evento de redes. */
+export const InstagramLink = ({ onClick, children, ...props }) => (
   <A
-    href={MAILTO}
+    href={BRAND.social.instagramService}
+    target="_blank"
+    rel="noopener noreferrer"
     onClick={(e) => {
-      trackEmail("contacto");
+      trackSocial({ red: "instagram", origen: "contacto" });
       onClick?.(e);
     }}
     {...props}

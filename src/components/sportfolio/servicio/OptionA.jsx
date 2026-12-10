@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import matiDesk from "../../../assets/mati_avatar2.webp";
+import matiDesk from "../../../assets/mati_avatar4.png";
 import { MotionBox, MotionImage } from "../../ui/Motion";
 import SectionHeader from "../../ui/SectionHeader";
 import PhoneFrame, { ISLAND_SAFE_TOP } from "../../mockups/PhoneFrame";
@@ -100,8 +100,8 @@ const BuildPhone = ({ a }) => {
       </MotionBox>
       {/* Sello "en vivo" dentro de la pantalla */}
       <MotionBox position="absolute" top="44px" right="10px" zIndex={3} style={{ opacity: liveOn }}>
-        <Flex align="center" gap="5px" px="8px" py="3px" borderRadius="full" bg="rgba(11,11,11,0.75)" sx={{ backdropFilter: "blur(6px)" }}>
-          <Box w="6px" h="6px" borderRadius="full" bg="#3DDC84" />
+        <Flex align="center" gap="5px" px="8px" py="3px" borderRadius="xl" bg="rgba(11,11,11,0.75)" sx={{ backdropFilter: "blur(6px)" }}>
+          <Box w="6px" h="6px" borderRadius="md" bg="#3DDC84" />
           <Text fontFamily="space" fontSize="9px" fontWeight="bold" color="beige" letterSpacing="0.1em" textTransform="uppercase">
             En vivo
           </Text>
@@ -243,8 +243,8 @@ const UrlPill = ({ a }) => {
   const y = useTransform(a, [2.35, 2.75], [10, 0]);
   return (
     <MotionBox position="absolute" bottom="calc(100% + 12px)" left="50%" style={{ opacity, y, x: "-50%" }} zIndex={4}>
-      <Flex align="center" gap={2} px={3} py={1.5} borderRadius="full" bg="beige" color="background" boxShadow="0 10px 24px rgba(0,0,0,0.3)" whiteSpace="nowrap">
-        <Box w="7px" h="7px" borderRadius="full" bg="#1E9E5A" />
+      <Flex align="center" gap={2} px={3} py={1.5} borderRadius="lg" bg="beige" color="background" boxShadow="0 10px 24px rgba(0,0,0,0.3)" whiteSpace="nowrap">
+        <Box w="5px" h="5px" borderRadius="md" bg="#1E9E5A" />
         <Text fontFamily="space" fontSize={{ base: "10px", xl: "12px" }} fontWeight="bold">
           {CASE.domain}
         </Text>
@@ -279,7 +279,7 @@ const Stage = ({ a, active, bubbleOn }) => {
         alt=""
         aria-hidden="true"
         position="absolute"
-        left={{ base: "-4%", xl: 0 }}
+        left={{ base: "-4%", md: "-16%", lg: "-16%" }}
         bottom={0}
         h={{ base: "calc(var(--H) * 0.64)", xl: "calc(var(--H) * 0.72)" }}
         w="auto"
@@ -292,7 +292,7 @@ const Stage = ({ a, active, bubbleOn }) => {
 
       {/* Globo: lo que dice en cada paso (desktop) */}
       {bubbleOn && (
-        <Box position="absolute" top="calc(var(--H) * 0.1)" left={0} w="calc(var(--H) * 0.42)" zIndex={5} aria-hidden="true">
+        <Box position="absolute" top="calc(var(--H) * 0.14)" left={0} w="calc(var(--H) * 0.42)" zIndex={5} aria-hidden="true">
           <AnimatePresence mode="wait" initial={false}>
             <MotionBox
               key={active}
@@ -351,6 +351,9 @@ const RailSegment = ({ step, index, a, intro, on, onClick, t }) => {
   return (
     <PlainButton
       onClick={onClick}
+      ml={index === 0 ? 0 : 4}
+      px={1.5}
+      py={1.5}
       flex="1"
       minH="44px"
       textAlign="left"
@@ -377,7 +380,7 @@ const RailSegment = ({ step, index, a, intro, on, onClick, t }) => {
 const StepCopy = ({ step, stroke, t }) => (
   <Box>
     <Flex align={{ base: "center", xl: "flex-end" }} gap={{ base: 3, xl: 0 }} direction={{ base: "row", xl: "column" }} alignItems={{ base: "center", xl: "flex-start" }}>
-      <Text fontWeight="800" lineHeight="0.85" fontSize={{ base: "38px", xl: "120px" }} color="transparent" sx={{ WebkitTextStroke: `1.5px ${stroke}` }}>
+      <Text fontWeight="800" lineHeight="0.85" fontSize={{ base: "38px", xl: "110px" }} color={t.accent} sx={{ WebkitTextStroke: `1.5px ${stroke}` }}>
         {step.n}
       </Text>
       <Text fontWeight="800" textTransform="uppercase" fontSize={{ base: "xl", sm: "2xl", xl: "4xl" }} lineHeight="1.05" mt={{ base: 0, xl: 3 }}>
@@ -412,7 +415,7 @@ const StaticVersion = () => {
             </Box>
           </Flex>
         ))}
-        <PlansButton mt={4} />
+        <PlansButton />
       </Box>
       <Flex align="flex-end" justify="center" gap={2}>
         <Image src={matiDesk} alt="" aria-hidden="true" h={{ base: "220px", md: "300px" }} w="auto" />

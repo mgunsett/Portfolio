@@ -49,7 +49,7 @@ IDX.forEach((i) => {
   A_OUT.push(i, i);
 });
 
-const BUBBLE = ["Te presento la de", "Esta es la de", "Y la del goleador, la de"];
+const BUBBLE = ["Te presento la de", "Esta es la de", "Y la del goleador, "];
 
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -173,17 +173,17 @@ const StageLayer = ({ c, index, a, deal }) => {
           {c.last}
         </Text>
       </MotionBox>
-      {/* El recorte vive a la izquierda del abanico: nunca queda debajo de los celulares */}
+      {/* El recorte se centra en la aureola (42% del escenario): escala con cualquier ancho o zoom */}
       <MotionBox
         position="absolute"
-        left={{ base: "-20px", lg: "-16px" }}
-        right="var(--player-r)"
+        left={{ base: "50%", lg: "42%" }}
+        w={{ base: "calc(100% - 8px)", lg: "calc(84% - 32px)" }}
         bottom={0}
         h={{ base: `${78 * c.cutScale}%`, lg: `${88 * c.cutScale}%` }}
         display="flex"
         alignItems="flex-end"
         justifyContent="center"
-        style={{ opacity: vis, y: cutY }}
+        style={{ opacity: vis, y: cutY, x: "-50%" }}
         filter="drop-shadow(0 30px 40px rgba(0,0,0,0.5))"
         pointerEvents="none"
       >
@@ -430,7 +430,7 @@ const OptionD = () => {
   const c = CASES[active];
 
   return (
-    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, hechas para LED Sports. " modal={modal}>
+    <DestacadosShell subtitle="Algunas de las landings más visitadas hoy, for LED Sports. " modal={modal}>
       <Box ref={trackRef} data-dest-track="" position="relative" h={`${(N + 1) * 100}vh`} mt={{ base: 4, md: 2 }}>
         <Flex
           position="sticky"
@@ -518,7 +518,7 @@ const OptionD = () => {
             ))}
             <Box
               position="absolute"
-              right="var(--fan-r)"
+              right="5%"
               bottom={{ base: "2%", lg: "4%" }}
               w="var(--ph)"
               sx={{ aspectRatio: "9 / 19.5" }}

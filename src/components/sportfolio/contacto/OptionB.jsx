@@ -1,33 +1,27 @@
 import { Box, Flex, Grid, Heading, Icon, Text, chakra, useColorModeValue } from "@chakra-ui/react";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { MdArrowOutward, MdWhatsapp } from "react-icons/md";
 import { MotionBox } from "../../ui/Motion";
 import WhatsAppButton from "../../ui/WhatsAppButton";
 import { BRAND } from "../../../config/brand";
 import { FIRST_TALK } from "../planes/plans";
-import { EASE, INVITE, LINKEDIN_DISPLAY, QUESTION, NO_MOTION } from "./constants";
-import { ContactoShell, LinkedInLink, MailLink } from "./shared";
+import { EASE, INSTAGRAM_DISPLAY, INVITE, LINKEDIN_DISPLAY, QUESTION, NO_MOTION } from "./constants";
+import { ContactoShell, InstagramLink, LinkedInLink } from "./shared";
 
-/*
- * B · Fichaje
- *
- * El cierre de la página es el cierre de un pase: un contrato sobre la mesa.
- * Las vías de contacto son las cláusulas, Matías ya firmó (la firma se traza
- * sola cuando la hoja entra en pantalla y cae el sello de "Primera charla sin
- * costo") y queda libre el renglón del otro lado. Firmar es escribir por
- * WhatsApp: al pasar el mouse o llegar con el teclado, la firma del visitante
- * se empieza a dibujar sobre su línea.
- *
- * La hoja es papel en los dos modos (no cambia con el tema); lo que cambia es
- * el contraste del canto y la sombra contra la página.
- * Con prefers-reduced-motion: firma y sello ya puestos, sin trazos.
- */
 
 const INK = "background";
 const INK_MUTED = "blackAlpha.700";
 const PlainSpan = chakra("span");
 const MotionPath = motion.path;
+
+/* Ícono y color oficial de cada vía de contacto. */
+const CHANNEL = {
+  whatsapp: { icon: FaWhatsapp, color: "#25D366" },
+  instagram: { icon: FaInstagram, color: "#E4405F" },
+  linkedin: { icon: FaLinkedin, color: "#0A66C2" },
+};
 
 /* Firma de Matías: un trazo continuo + el corte de la t y el subrayado. */
 const SIGN_MATIAS = [
@@ -111,17 +105,17 @@ const Stamp = ({ show, delay = 0, ...props }) => {
 };
 
 /** Una cláusula: ordinal, canal y dato con puntos guía. Toda la fila es el link. */
-const Clause = ({ comp, ordinal, label, value, ...props }) => {
+const Clause = ({ comp, channel, ordinal, label, value, ...props }) => {
   const Comp = comp;
   return (
   <Box as="li" listStyleType="none">
     <Comp
       display="grid"
-      gridTemplateColumns={{ base: "1fr auto", md: "120px auto 1fr auto auto" }}
+      gridTemplateColumns={{ base: "1.75rem 1fr auto", md: "1.75rem auto 1fr auto auto" }}
       alignItems="baseline"
-      columnGap={{ base: 3, md: 4 }}
+      columnGap={3}
       rowGap={1}
-      py={{ base: 3.5, md: 4 }}
+      py={{ base: 3.5, md: 4, lg: "clamp(8px, 1.5vh, 16px)" }}
       minH="44px"
       borderBottom="1px solid"
       borderColor="blackAlpha.200"
@@ -132,17 +126,18 @@ const Clause = ({ comp, ordinal, label, value, ...props }) => {
       sx={NO_MOTION}
       {...props}
     >
-      <Text gridColumn={{ base: "1 / -1", md: "auto" }} fontFamily="space" fontSize="11px" fontWeight="700" letterSpacing="0.2em" textTransform="uppercase" color={INK_MUTED}>
-        Cláusula {ordinal}
+      <Text fontFamily="space" fontSize="11px" fontWeight="700" letterSpacing="0.2em" textTransform="uppercase" color={INK_MUTED}>
+        {ordinal}
       </Text>
-      <Text fontWeight="800" textTransform="uppercase" fontSize={{ base: "md", md: "lg" }}>
+      <Text fontWeight="800" textTransform="uppercase" fontSize={{ base: "md", md: "lg" }} whiteSpace="nowrap">
+        <Icon as={channel.icon} color={channel.color} boxSize="1.3em" mr={3} verticalAlign="-0.25em" aria-hidden="true" />
         {label}
       </Text>
       <Box display={{ base: "none", md: "block" }} borderBottom="2px dotted" borderColor="blackAlpha.300" transform="translateY(-4px)" aria-hidden="true" />
-      <Text gridColumn={{ base: "1 / 2", md: "auto" }} fontFamily="space" fontWeight="600" fontSize={{ base: "sm", md: "md" }} wordBreak="break-all">
+      <Text gridColumn={{ base: "1 / 3", md: "auto" }} fontFamily="space" fontWeight="600" fontSize={{ base: "sm", md: "md" }} wordBreak="break-all">
         {value}
       </Text>
-      <Icon className="arrow" as={MdArrowOutward} boxSize="18px" gridRow={{ base: "2", md: "auto" }} gridColumn={{ base: "2", md: "auto" }} transition="transform 0.2s ease" aria-hidden="true" />
+      <Icon className="arrow" as={MdArrowOutward} boxSize="18px" gridRow={{ base: "2", md: "auto" }} gridColumn={{ base: "3", md: "auto" }} transition="transform 0.2s ease" aria-hidden="true" />
     </Comp>
   </Box>
   );
@@ -159,7 +154,7 @@ const OptionB = ({ number = "06" }) => {
   const off = () => setIntent(false);
 
   return (
-    <ContactoShell maxW="5xl">
+    <ContactoShell maxW="5xl" py={{ base: 14, md: 24, lg: "clamp(24px, 5vh, 96px)" }} mt={{ base: 4, md: 12, lg: 20 }} mb={{ base: 10, md: 16, lg: 20}}>
       <Box position="relative">
         {/* Hoja de abajo, para que se lea como un juego de copias */}
         <Box
@@ -178,7 +173,7 @@ const OptionB = ({ number = "06" }) => {
           borderRadius="6px"
           boxShadow={paper.shadow}
           px={{ base: 5, md: 12, lg: 16 }}
-          py={{ base: 8, md: 12, lg: 14 }}
+          py={{ base: 8, md: 12, lg: "clamp(20px, 3.5vh, 56px)" }}
           initial={reduced ? false : { opacity: 0, y: 40, rotate: 0 }}
           whileInView={{ opacity: 1, y: 0, rotate: -0.6 }}
           viewport={{ once: true, amount: 0.35 }}
@@ -199,7 +194,7 @@ const OptionB = ({ number = "06" }) => {
           </Flex>
 
           {/* Encabezado */}
-          <Grid templateColumns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap={{ base: 4, md: 10, lg: 14 }} mt={{ base: 7, md: 10 }} alignItems="end">
+          <Grid templateColumns={{ base: "minmax(0, 1fr)", md: "auto minmax(0, 1fr)" }} gap={{ base: 4, md: 10, lg: 14 }} mt={{ base: 7, md: 10, lg: "clamp(14px, 2.6vh, 40px)" }} alignItems="end">
             <Box>
               <Text fontFamily="space" fontSize="11px" fontWeight="700" letterSpacing="0.22em" textTransform="uppercase" color="green" mb={2}>
                 Contrato de fichaje
@@ -215,16 +210,16 @@ const OptionB = ({ number = "06" }) => {
           </Grid>
 
           {/* Cláusulas */}
-          <Box as="ol" mt={{ base: 7, md: 10 }} pl={0} borderTop="1px solid" borderColor="blackAlpha.200" aria-label="Vías de contacto">
-            <Clause comp={WhatsAppButton} as={chakra.a} origen="contacto" ordinal="1.ª" label="WhatsApp" value={BRAND.whatsapp.display} />
-            <Clause comp={MailLink} ordinal="2.ª" label="Email" value={BRAND.email} />
-            <Clause comp={LinkedInLink} ordinal="3.ª" label="LinkedIn" value={LINKEDIN_DISPLAY} />
+          <Box as="ol" mt={{ base: 7, md: 10, lg: "clamp(14px, 2.6vh, 40px)" }} pl={0} borderTop="1px solid" borderColor="blackAlpha.200" aria-label="Vías de contacto">
+            <Clause comp={WhatsAppButton} as={chakra.a} origen="contacto" channel={CHANNEL.whatsapp} ordinal="1.ª" label="WhatsApp" value={BRAND.whatsapp.display} />
+            <Clause comp={InstagramLink} channel={CHANNEL.instagram} ordinal="2.ª" label="Instagram" value={INSTAGRAM_DISPLAY} />
+            <Clause comp={LinkedInLink} channel={CHANNEL.linkedin} ordinal="3.ª" label="LinkedIn" value={LINKEDIN_DISPLAY} />
           </Box>
 
           {/* Firmas */}
-          <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={{ base: 10, md: 14 }} mt={{ base: 10, md: 14 }} position="relative">
+          <Grid templateColumns={{ base: "1fr", md: "1fr 1fr" }} gap={{ base: 10, md: 14 }} mt={{ base: 10, md: 14, lg: "clamp(16px, 3vh, 56px)" }} position="relative">
             <Box position="relative">
-              <Box h={{ base: "64px", md: "80px" }} display="flex" alignItems="flex-end" px={2}>
+              <Box h={{ base: "64px", md: "80px", lg: "clamp(52px, 9vh, 80px)" }} display="flex" alignItems="flex-end" px={2}>
                 <Signature paths={SIGN_MATIAS} draw={signed} delay={0.1} maxW="240px" />
               </Box>
               <Box borderTop="1.5px solid" borderColor={INK} mt={1} />
@@ -252,7 +247,7 @@ const OptionB = ({ number = "06" }) => {
               _focusVisible={{ outline: "none" }}
               sx={{ "&:focus-visible .sign-cta": { outline: "3px solid", outlineColor: "green", outlineOffset: "3px" }, "&:active .sign-cta": { transform: "scale(0.97)" }, ...NO_MOTION }}
             >
-              <Box position="relative" h={{ base: "64px", md: "80px" }} display="flex" alignItems="flex-end" px={2}>
+              <Box position="relative" h={{ base: "64px", md: "80px", lg: "clamp(52px, 9vh, 80px)" }} display="flex" alignItems="flex-end" px={2}>
                 <Text
                   position="absolute"
                   left={2}
@@ -276,7 +271,7 @@ const OptionB = ({ number = "06" }) => {
               </Text>
               <PlainSpan
                 className="sign-cta"
-                mt={5}
+                mt={{ base: 5, lg: "clamp(10px, 2vh, 20px)" }}
                 display="flex"
                 alignItems="center"
                 justifyContent="center"

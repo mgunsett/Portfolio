@@ -11,7 +11,7 @@ export const FILTER_FROM = 5;
 /** Curva de salida fuerte (la misma familia que usan las otras secciones). */
 export const EASE_OUT = [0.23, 1, 0.32, 1];
 
-export const pad2 = (n) => String(n).padStart(2, "0");
+export const pad2 = (n) => String(n).padStart(1, "0");
 
 /** "https://miguel-rondelli.netlify.app/" → "miguel-rondelli.netlify.app" */
 export const domainOf = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");

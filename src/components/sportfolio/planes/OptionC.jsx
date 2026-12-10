@@ -8,49 +8,25 @@ import { Bubble } from "../servicio/shared";
 import { EASE, FEATURED_INDEX, PLANS, pad2, totalFeatures } from "./plans";
 import { Badge, CheckDot, FirstTalk, PartnerNote, PartnerSeal, PlanCta, PlanesHeader, PlanesShell } from "./shared";
 
-/*
- * C · Mostrador
- *
- * Matías está detrás del mostrador: asoma por encima del borde superior del
- * panel, apoya las manos en ese borde y con el índice señala hacia abajo, al
- * detalle del plan elegido. El globo al costado de la cabeza cambia con el
- * plan. Arranca en la Pro, la más elegida.
- *
- * Desktop: el panel tiene dos columnas, las pestañas en vertical a la
- * izquierda (↑/↓) y el detalle a la derecha, justo debajo del dedo.
- * Mobile / tablet: las pestañas van arriba (←/→) como un selector, Matías
- * abajo asomado sobre el panel y el dedo apunta al nombre del plan.
- *
- * Una sola TabList de Chakra (role="tablist") que cambia de lugar por grid.
- * Con prefers-reduced-motion no hay entrada ni transiciones.
- */
 
 /** Lo que dice Matías según el plan elegido (sale del "para quién es" de cada uno). */
 const SAYS = {
   basica: "¿Todavía no tenés sitio propio? Arrancá por acá.",
   pro: "La que más se elige: muestra tu presente, no solo tu historia.",
-  premium: "Para un sitio completo, con secciones propias y en inglés.",
+  premium: "Para un sitio completo, con secciones propias y en varios idiomas.",
 };
 
-/*
- * Geometría de mati_avatar_senala.webp (1027×791, medida sobre el alfa):
- * el torso se corta en y = 694 (87,7 %), que es la línea donde apoyan los
- * antebrazos; los dedos y el índice cuelgan por debajo hasta y ≈ 789. La
- * punta del índice está en x ≈ 766 (74,6 %) y la oreja derecha de la
- * imagen termina en x ≈ 692 (67 %).
- */
 const IMG_W = 1027;
 const IMG_H = 791;
 const EDGE = 694 / IMG_H;
+/* `w` es una expresión CSS: en desktop el avatar escala con el alto del viewport. */
 const geo = (w) => ({
-  w: `${w}px`,
-  h: (w * IMG_H) / IMG_W,
-  edge: `${((w * 694) / IMG_W).toFixed(2)}px`,
-  finger: (w * 766) / IMG_W,
-  ear: (w * 692) / IMG_W,
+  w,
+  edge: `calc(${w} * ${(694 / IMG_W).toFixed(4)})`,
+  ear: `calc(${w} * ${(692 / IMG_W).toFixed(4)})`,
 });
 /* Ancho del avatar por breakpoint y dónde arranca dentro del escenario. */
-const AV = { base: geo(230), md: geo(340), lg: geo(460) };
+const AV = { base: geo("230px"), md: geo("340px"), lg: geo("clamp(300px, 44vh, 460px)") };
 const AV_LEFT = { base: 14, md: 24, lg: 52 };
 /* Columna de las pestañas en desktop: el dedo cae sobre el arranque del detalle. */
 const TABS_COL = 300;
@@ -298,8 +274,8 @@ const OptionC = ({ number = "05" }) => {
   const plan = PLANS[index];
 
   return (
-    <PlanesShell>
-      <PlanesHeader number={number} aside={false} mb={{ base: 8, md: 10 }} />
+    <PlanesShell py={{ base: 16, md: 24, lg: "clamp(32px, 6vh, 96px)" }}>
+      <PlanesHeader number={number} aside={false} mb={{ base: 8, md: 10, lg: "clamp(16px, 3vh, 40px)" }} />
 
       <Tabs
         index={index}
@@ -319,8 +295,8 @@ const OptionC = ({ number = "05" }) => {
           zIndex={1}
           gap={{ base: 1, md: 2 }}
           p={{ base: 1.5, md: 2, lg: 0 }}
-          pt={{ lg: "72px" }}
-          pb={{ lg: 8 }}
+          pt={{ lg: "clamp(40px, 7vh, 72px)" }}
+          pb={{ lg: "clamp(16px, 3vh, 32px)" }}
           pl={{ lg: 5 }}
           pr={{ lg: 5 }}
           mb={{ base: 4, lg: 0 }}
@@ -342,7 +318,7 @@ const OptionC = ({ number = "05" }) => {
           <SaysBubble
             plan={plan}
             position="absolute"
-            left={by((b) => `${Math.round(AV_LEFT[b] + AV[b].ear + 10)}px`)}
+            left={by((b) => `calc(${AV_LEFT[b] + 10}px + ${AV[b].ear})`)}
             right={{ base: 0, lg: "auto" }}
             top={{ base: "4px", md: "14px", lg: "88px" }}
             maxW={{ base: "none", md: "300px", lg: "320px" }}
@@ -369,8 +345,8 @@ const OptionC = ({ number = "05" }) => {
             <TabPanel
               key={p.id}
               px={{ base: 5, md: 8, lg: 10 }}
-              pt={{ base: "44px", md: "56px", lg: "72px" }}
-              pb={{ base: 6, md: 8, lg: 10 }}
+              pt={{ base: "44px", md: "56px", lg: "clamp(40px, 7vh, 72px)" }}
+              pb={{ base: 6, md: 8, lg: "clamp(20px, 3.5vh, 40px)" }}
               _focusVisible={{ outline: "2px solid", outlineColor: "green", outlineOffset: "-2px", borderRadius: "12px" }}
             >
               <PlanDetail plan={p} index={i} />
