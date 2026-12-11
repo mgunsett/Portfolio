@@ -1,11 +1,11 @@
 import VariantSwitcher from "../../ui/VariantSwitcher";
 
 const HABILIDADES_OPTIONS = [
-  { id: "original", label: "Original (oficial)" },
+  { id: "d", label: "D · Import (oficial)" },
+  { id: "original", label: "Original" },
   { id: "a", label: "A · Bento" },
   { id: "b", label: "B · Carril" },
   { id: "c", label: "C · Índice" },
-  { id: "d", label: "D · Import" },
   { id: "e", label: "E · Órbita" },
 ];
 

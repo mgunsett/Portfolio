@@ -14,9 +14,9 @@ const VARIANTS = {
   e: HabilidadesE,
 };
 
-/** "02 · Habilidades". Oficial: original. Con ?habilidades=a|b|c|d|e|original se comparan las opciones. */
+/** "02 · Habilidades". Oficial: D · Import (elegida). Con ?habilidades=original||b|c|d|e|original se comparan las opciones. */
 const HomeHabilidades = ({ variant, number = "02" }) => {
-  const Component = VARIANTS[variant] ?? Habilidades;
+  const Component = VARIANTS[variant] ?? HabilidadesD;
   return <Component number={number} />;
 };
 

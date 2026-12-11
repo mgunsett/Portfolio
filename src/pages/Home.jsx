@@ -24,9 +24,9 @@ import { BRAND, displayName } from "../config/brand";
 const Home = () => {
   // Hero oficial: C · Scroll. Con ?hero=c|original|a|b se comparan las opciones.
   const heroVariant = useHeroVariant();
-  // Perfil oficial: original. Con ?perfil=a|b|c|d|e|original se comparan las opciones.
+  // Perfil oficial: D · Terminal. Con ?perfil=a|b|c|d|e|original se comparan las opciones.
   const perfilVariant = useQueryVariant("perfil");
-  // Habilidades oficial: original. Con ?habilidades=a|b|c|d|e|original se comparan las opciones.
+  // Habilidades oficial: D · Import. Con ?habilidades=a|b|c|d|e|original se comparan las opciones.
   const habilidadesVariant = useQueryVariant("habilidades");
 
   return (
