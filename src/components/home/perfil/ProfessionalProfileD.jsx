@@ -13,8 +13,6 @@ import { scrollToSection } from "../../../utils/scrollToSection";
 
 const ChakraButton = chakra.button;
 
-/** Bajada corta a la izquierda; el párrafo completo sale con `cat bio.txt`. */
-const INTRO_SHORT = "Front-end developer especializado en presencia digital para el deporte profesional: sitios que trabajan como herramienta de difusión, negociación y marca personal.";
 const ChakraLabel = chakra.label;
 const ChakraInput = chakra.input;
 
@@ -373,10 +371,7 @@ const ProfessionalProfileD = ({ number = "01" }) => {
               <br />
               <Box as="span" color={accent}>{TITLE[1]}</Box>
             </Heading>
-            <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} lineHeight="1.7" color={muted} maxW="48ch" mb={8}>
-              {INTRO_SHORT}
-            </Text>
-            <Text fontFamily="space" fontSize="sm" color={muted}>
+            <Text fontFamily="space" fontSize={{ base: "sm", md: "md" }} color={muted}>
               Explorá el perfil desde la terminal: tocá una pestaña o escribí{" "}
               <Box as="kbd" fontFamily="mono" px={1.5} py={0.5} borderRadius="md" border="1px solid" borderColor={kbdBorder} fontSize="xs">
                 help
