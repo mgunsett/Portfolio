@@ -26,7 +26,7 @@ const Home = () => {
   const heroVariant = useHeroVariant();
   // Perfil oficial: original. Con ?perfil=a|b|c|d|e|original se comparan las opciones.
   const perfilVariant = useQueryVariant("perfil");
-  // Habilidades oficial: original. Con ?habilidades=a|b|c|original se comparan las opciones.
+  // Habilidades oficial: original. Con ?habilidades=a|b|c|d|e|original se comparan las opciones.
   const habilidadesVariant = useQueryVariant("habilidades");
 
   return (

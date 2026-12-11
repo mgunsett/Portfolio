@@ -5,6 +5,8 @@ const HABILIDADES_OPTIONS = [
   { id: "a", label: "A · Bento" },
   { id: "b", label: "B · Carril" },
   { id: "c", label: "C · Índice" },
+  { id: "d", label: "D · Import" },
+  { id: "e", label: "E · Órbita" },
 ];
 
 /** Comparador de variantes de Habilidades. Aparece solo con ?habilidades=<id>; se apila sobre los de hero/perfil. */
