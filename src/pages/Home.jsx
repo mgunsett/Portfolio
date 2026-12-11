@@ -5,7 +5,8 @@ import HomeHeroSwitcher from "../components/home/hero/HomeHeroSwitcher";
 import { useHeroVariant, useQueryVariant } from "../hooks/useHeroVariant";
 import HomeProfile from "../components/home/perfil";
 import PerfilSwitcher from "../components/home/perfil/PerfilSwitcher";
-import Habilidades from "../components/home/Habilidades";
+import HomeHabilidades from "../components/home/habilidades";
+import HabilidadesSwitcher from "../components/home/habilidades/HabilidadesSwitcher";
 import Portfolio from "../components/home/Portfolio";
 import Contacto from "../components/comunes/Contacto";
 import Footer from "../components/comunes/Footer";
@@ -23,6 +24,8 @@ const Home = () => {
   const heroVariant = useHeroVariant();
   // Perfil oficial: original. Con ?perfil=a|b|c|d|e|original se comparan las opciones.
   const perfilVariant = useQueryVariant("perfil");
+  // Habilidades oficial: original. Con ?habilidades=a|b|c|original se comparan las opciones.
+  const habilidadesVariant = useQueryVariant("habilidades");
 
   return (
     <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
@@ -35,7 +38,11 @@ const Home = () => {
       <HomeHeroSwitcher current={heroVariant} />
       <HomeProfile variant={perfilVariant} number="01" />
       <PerfilSwitcher current={perfilVariant} stacked={Boolean(heroVariant)} />
-      <Habilidades number="02" />
+      <HomeHabilidades variant={habilidadesVariant} number="02" />
+      <HabilidadesSwitcher
+        current={habilidadesVariant}
+        level={Number(Boolean(heroVariant)) + Number(Boolean(perfilVariant))}
+      />
       <Portfolio number="03" />
       <Contacto variant="portfolio" number="04" />
       <Footer />
