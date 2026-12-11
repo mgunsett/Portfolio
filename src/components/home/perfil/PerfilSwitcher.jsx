@@ -5,6 +5,8 @@ const PERFIL_OPTIONS = [
   { id: "a", label: "A · Manifiesto" },
   { id: "b", label: "B · Ficha" },
   { id: "c", label: "C · Recorrido" },
+  { id: "d", label: "D · Terminal" },
+  { id: "e", label: "E · Pizarra" },
 ];
 
 /** Comparador de variantes del Perfil. Aparece solo con ?perfil=<id>; si también hay ?hero=, se apila encima. */

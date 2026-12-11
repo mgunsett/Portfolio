@@ -21,7 +21,7 @@ import { BRAND, displayName } from "../config/brand";
 const Home = () => {
   // Hero oficial: C · Scroll. Con ?hero=c|original|a|b se comparan las opciones.
   const heroVariant = useHeroVariant();
-  // Perfil oficial: original. Con ?perfil=a|b|c|original se comparan las opciones.
+  // Perfil oficial: original. Con ?perfil=a|b|c|d|e|original se comparan las opciones.
   const perfilVariant = useQueryVariant("perfil");
 
   return (
