@@ -9,7 +9,9 @@ import PerfilSwitcher from "../components/home/perfil/PerfilSwitcher";
 // se resolvía al archivo Habilidades.jsx original en vez de a la carpeta de variantes.
 import HomeHabilidades from "../components/home/habilidades/index.jsx";
 import HabilidadesSwitcher from "../components/home/habilidades/HabilidadesSwitcher";
-import Portfolio from "../components/home/Portfolio";
+// Ruta explícita a index.jsx (Windows): la carpeta se llama proyectos-variantes para no chocar con Portfolio.jsx.
+import HomeProyectos from "../components/home/proyectos-variantes/index.jsx";
+import ProyectosSwitcher from "../components/home/proyectos-variantes/ProyectosSwitcher.jsx";
 import Contacto from "../components/comunes/Contacto";
 import Footer from "../components/comunes/Footer";
 import { BRAND, displayName } from "../config/brand";
@@ -28,6 +30,8 @@ const Home = () => {
   const perfilVariant = useQueryVariant("perfil");
   // Habilidades oficial: D · Import. Con ?habilidades=a|b|c|d|e|original se comparan las opciones.
   const habilidadesVariant = useQueryVariant("habilidades");
+  // Proyectos: el original mientras se comparan las opciones con ?proyectos=a|b|c|original.
+  const proyectosVariant = useQueryVariant("proyectos");
 
   return (
     <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
@@ -45,7 +49,11 @@ const Home = () => {
         current={habilidadesVariant}
         level={Number(Boolean(heroVariant)) + Number(Boolean(perfilVariant))}
       />
-      <Portfolio number="03" />
+      <HomeProyectos variant={proyectosVariant} number="03" />
+      <ProyectosSwitcher
+        current={proyectosVariant}
+        level={Number(Boolean(heroVariant)) + Number(Boolean(perfilVariant)) + Number(Boolean(habilidadesVariant))}
+      />
       <Contacto variant="portfolio" number="04" />
       <Footer />
     </PageWrapper>
