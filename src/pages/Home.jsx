@@ -5,7 +5,9 @@ import HomeHeroSwitcher from "../components/home/hero/HomeHeroSwitcher";
 import { useHeroVariant, useQueryVariant } from "../hooks/useHeroVariant";
 import HomeProfile from "../components/home/perfil";
 import PerfilSwitcher from "../components/home/perfil/PerfilSwitcher";
-import HomeHabilidades from "../components/home/habilidades";
+// Ruta explícita a index: en Windows (sin distinción de mayúsculas) "home/habilidades"
+// se resolvía al archivo Habilidades.jsx original en vez de a la carpeta de variantes.
+import HomeHabilidades from "../components/home/habilidades/index.jsx";
 import HabilidadesSwitcher from "../components/home/habilidades/HabilidadesSwitcher";
 import Portfolio from "../components/home/Portfolio";
 import Contacto from "../components/comunes/Contacto";
