@@ -3,11 +3,11 @@ import HeroPortfolioA from "./HeroPortfolioA";
 import HeroPortfolioB from "./HeroPortfolioB";
 import HeroPortfolioC from "./HeroPortfolioC";
 
-const VARIANTS = { a: HeroPortfolioA, b: HeroPortfolioB, c: HeroPortfolioC };
+const VARIANTS = { original: HeroPortfolio, a: HeroPortfolioA, b: HeroPortfolioB, c: HeroPortfolioC };
 
-/** Hero de la home según ?hero=. Sin parámetro (u "original"): el hero actual. */
+/** Hero de la home. Oficial: C · Scroll (elegido). Con ?hero=original|a|b se ven las otras opciones. */
 const HomeHero = ({ variant }) => {
-  const Component = VARIANTS[variant] ?? HeroPortfolio;
+  const Component = VARIANTS[variant] ?? HeroPortfolioC;
   return <Component />;
 };
 

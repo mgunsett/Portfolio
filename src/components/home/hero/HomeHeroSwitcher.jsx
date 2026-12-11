@@ -3,11 +3,11 @@ import { useSearchParams } from "react-router-dom";
 
 /** Comparador de variantes del Hero de la home. Aparece solo con ?hero=<id>. */
 const HOME_HERO_OPTIONS = [
+  { id: "c", label: "C · Scroll (oficial)" },
   { id: "original", label: "Original" },
   { id: "a", label: "A · Editorial" },
   { id: "b", label: "B · Código" },
-  { id: "c", label: "C · Scroll" },
-];
+  ];
 
 const HomeHeroSwitcher = ({ current }) => {
   const [, setParams] = useSearchParams();

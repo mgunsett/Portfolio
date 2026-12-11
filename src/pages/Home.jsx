@@ -18,7 +18,7 @@ import { BRAND, displayName } from "../config/brand";
  * explora entera en /sportfolio, a la que se llega desde el botón del Navbar.
  */
 const Home = () => {
-  // Hero oficial: el original. Con ?hero=a|b|c|original se comparan las opciones nuevas.
+  // Hero oficial: C · Scroll. Con ?hero=c|original|a|b se comparan las opciones.
   const heroVariant = useHeroVariant();
 
   return (
