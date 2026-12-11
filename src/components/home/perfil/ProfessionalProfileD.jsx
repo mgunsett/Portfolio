@@ -4,19 +4,17 @@ import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import { MotionBox } from "../../ui/Motion";
 import ledLogo from "../../../assets/led_horizontal.png";
 import avatarBust from "../../../assets/mati_avatar3.webp";
-import iconReact from "../../../assets/icono-react.webp";
-import iconVite from "../../../assets/icono-vite.webp";
-import iconChakra from "../../../assets/icono-chakra.webp";
-import iconNode from "../../../assets/icono-node.webp";
-import iconFirebase from "../../../assets/icono-firebase.webp";
-import iconPostgre from "../../../assets/icono-postgre.webp";
-import iconFigma from "../../../assets/icono-figma.webp";
 import {
-  ALLIANCE_SPLIT, ALLIANCE_TAGLINE, AUDIENCE, EASE, INTRO, PARTNER, PILLARS, ROLE, SPECIALTY, SPECIALTY_BRAND, STACK, TITLE,
+  ALLIANCE_SPLIT, ALLIANCE_TAGLINE, AUDIENCE, EASE, INTRO, PARTNER, ROLE, SPECIALTY, SPECIALTY_BRAND, TITLE,
 } from "./perfilContent";
-import { BRAND } from "../../../config/brand";
+import { BRAND, mailtoLink } from "../../../config/brand";
+import { STEPS } from "../../sportfolio/servicio/steps";
+import { scrollToSection } from "../../../utils/scrollToSection";
 
 const ChakraButton = chakra.button;
+
+/** Bajada corta a la izquierda; el párrafo completo sale con `cat bio.txt`. */
+const INTRO_SHORT = "Front-end developer especializado en presencia digital para el deporte profesional: sitios que trabajan como herramienta de difusión, negociación y marca personal.";
 const ChakraLabel = chakra.label;
 const ChakraInput = chakra.input;
 
@@ -24,7 +22,8 @@ const ChakraInput = chakra.input;
  * Opción D · "Terminal".
  *
  * El perfil como un objeto de código: una terminal con pestañas (whoami,
- * stack, cómo trabajo, alianza). Cada pestaña "tipea" su comando y después
+ * bio, proceso, alianza). El stack no va acá: vive en "02 · Habilidades", y el
+ * comando `stack` lleva a esa sección. Cada pestaña "tipea" su comando y después
  * imprime la salida. Además se puede escribir el comando a mano en el prompt
  * (help, whoami, stack…): es la interacción protagonista.
  *
@@ -33,28 +32,19 @@ const ChakraInput = chakra.input;
  * comando aparece completo y sin cascada.
  */
 
-const ICONS = {
-  React: iconReact,
-  Vite: iconVite,
-  "Chakra UI": iconChakra,
-  "Node.js": iconNode,
-  Firebase: iconFirebase,
-  PostgreSQL: iconPostgre,
-  Figma: iconFigma,
-};
-
 const TABS = [
   { id: "whoami", label: "whoami", cmd: "whoami" },
-  { id: "stack", label: "stack", cmd: "ls ./stack" },
-  { id: "como-trabajo", label: "cómo-trabajo", cmd: "cat como-trabajo.md" },
+  { id: "bio", label: "bio", cmd: "cat bio.txt" },
+  { id: "proceso", label: "proceso", cmd: "cat proceso.md" },
   { id: "alianza", label: "alianza", cmd: "cat alianza.json" },
 ];
 
 /** Acepta el comando completo, el nombre de la pestaña o un alias. */
 const ALIASES = {
-  whoami: "whoami", quien: "whoami", "quién": "whoami", perfil: "whoami",
-  stack: "stack", ls: "stack", "ls ./stack": "stack", "ls stack": "stack",
-  "como-trabajo": "como-trabajo", "cómo-trabajo": "como-trabajo", "cat como-trabajo.md": "como-trabajo", proceso: "como-trabajo",
+  whoami: "whoami", quien: "whoami", "quién": "whoami", perfil: "whoami", contacto: "whoami",
+  bio: "bio", "cat bio.txt": "bio", "sobre-mi": "bio", "sobre mí": "bio",
+  proceso: "proceso", "cat proceso.md": "proceso", "como-trabajo": "proceso", "cómo-trabajo": "proceso",
+  stack: "stack", ls: "stack", "ls ./stack": "stack", habilidades: "stack",
   alianza: "alianza", "cat alianza.json": "alianza", led: "alianza",
   help: "help", ayuda: "help", "?": "help",
 };
@@ -137,7 +127,16 @@ const WhoamiOut = ({ d }) => (
       ["especialidad", `${SPECIALTY} · ${SPECIALTY_BRAND}`],
       ["trabaja con", AUDIENCE.join(" · ")],
       ["junto a", PARTNER.name],
-      ["stack", `${STACK.slice(0, 3).join(" · ")} +${STACK.length - 3}`],
+      ["contacto", <Link key="m" href={mailtoLink()} color={T.str} textDecoration="underline" textUnderlineOffset="3px" _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "2px" }}>{BRAND.email}</Link>],
+      ["redes", SOCIALS.map(([label, href], j) => (
+        <Box as="span" key={label}>
+          {j > 0 && <Box as="span" color={T.dim}> · </Box>}
+          <Link href={href} target="_blank" rel="noopener noreferrer" color={T.text} _hover={{ color: T.str }} _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "2px" }}>
+            {label}
+            <VisuallyHidden> (se abre en una pestaña nueva)</VisuallyHidden>
+          </Link>
+        </Box>
+      ))],
     ].map(([k, v], i) => (
       <Out key={k} delay={d + 0.08 * (i + 1)}>
         <Row k={k}>{v}</Row>
@@ -146,43 +145,29 @@ const WhoamiOut = ({ d }) => (
   </Box>
 );
 
-const StackOut = ({ d }) => (
-  <Grid as="ul" listStyleType="none" templateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={{ base: 2, md: 3 }}>
-    {STACK.map((s, i) => (
-      <Out as="li" key={s} delay={d + 0.05 * i}>
-        <Flex
-          align="center"
-          gap={3}
-          px={3}
-          py={3}
-          borderRadius="lg"
-          border="1px solid"
-          borderColor={T.line}
-          bg="whiteAlpha.50"
-          transition="border-color 0.25s ease, transform 0.25s ease"
-          _hover={{ borderColor: "yellow", transform: "translateY(-2px)" }}
-        >
-          {ICONS[s] ? (
-            <Image src={ICONS[s]} alt="" h="28px" w="28px" objectFit="contain" loading="lazy" decoding="async" />
-          ) : (
-            <Flex aria-hidden="true" h="28px" w="28px" align="center" justify="center" fontFamily="mono" color={T.str} fontSize="sm">
-              {"{}"}
-            </Flex>
-          )}
-          <Text fontFamily="space" fontSize="sm" color={T.text} fontWeight="500">{s}</Text>
-        </Flex>
-      </Out>
-    ))}
-  </Grid>
+const SOCIALS = [
+  ["GitHub", BRAND.social.github],
+  ["LinkedIn", BRAND.social.linkedin],
+  ["Instagram", BRAND.social.instagram],
+];
+
+/** `cat bio.txt`: el párrafo completo del perfil (a la izquierda queda solo la bajada). */
+const BioOut = ({ d }) => (
+  <Out delay={d}>
+    <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={T.text} lineHeight="1.75" maxW="60ch">
+      {INTRO}
+    </Text>
+  </Out>
 );
 
+/** `cat proceso.md`: los 4 pasos de trabajo (mismos textos que /sportfolio). */
 const ProcessOut = ({ d }) => (
   <Box as="ol" listStyleType="none">
-    {PILLARS.map((p, i) => (
+    {STEPS.map((p, i) => (
       <Out as="li" key={p.id} delay={d + 0.08 * i} py={3} borderTop={i ? "1px dashed" : "none"} borderColor={T.line}>
         <Text fontFamily="mono" fontSize={{ base: "sm", md: "md" }} color={T.str} fontWeight="600">
           <Text as="span" color={T.dim} aria-hidden="true">## </Text>
-          0{i + 1} {p.title}
+          0{p.n} {p.title}
         </Text>
         <Text fontFamily="space" fontSize={{ base: "sm", md: "md" }} color={T.dim} lineHeight="1.6" mt={1}>
           {p.text}
@@ -190,6 +175,32 @@ const ProcessOut = ({ d }) => (
       </Out>
     ))}
   </Box>
+);
+
+/** `stack`: el stack ya está en la sección siguiente; la terminal lleva hasta ahí. */
+const StackOut = ({ d }) => (
+  <Out delay={d}>
+    <Text fontFamily="mono" fontSize={{ base: "sm", md: "md" }} color={T.text}>
+      El stack completo está en <J c={T.str}>02 · Habilidades</J>.
+    </Text>
+    <ChakraButton
+      type="button"
+      onClick={() => scrollToSection("habilidades")}
+      mt={4}
+      minH="44px"
+      px={4}
+      borderRadius="md"
+      border="1px solid"
+      borderColor="whiteAlpha.300"
+      fontFamily="mono"
+      fontSize="sm"
+      color="beige"
+      _hover={{ borderColor: "yellow", color: "yellow" }}
+      _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "3px" }}
+    >
+      cd ./habilidades ↓
+    </ChakraButton>
+  </Out>
 );
 
 const J = ({ children, c = T.text }) => <Text as="span" color={c}>{children}</Text>;
@@ -363,7 +374,7 @@ const ProfessionalProfileD = ({ number = "01" }) => {
               <Box as="span" color={accent}>{TITLE[1]}</Box>
             </Heading>
             <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} lineHeight="1.7" color={muted} maxW="48ch" mb={8}>
-              {INTRO}
+              {INTRO_SHORT}
             </Text>
             <Text fontFamily="space" fontSize="sm" color={muted}>
               Explorá el perfil desde la terminal: tocá una pestaña o escribí{" "}
@@ -479,8 +490,9 @@ const ProfessionalProfileD = ({ number = "01" }) => {
                 >
                   <TypedCommand text={view.cmd} reduce={reduce} />
                   {view.id === "whoami" && <WhoamiOut d={d} />}
+                  {view.id === "bio" && <BioOut d={d} />}
+                  {view.id === "proceso" && <ProcessOut d={d} />}
                   {view.id === "stack" && <StackOut d={d} />}
-                  {view.id === "como-trabajo" && <ProcessOut d={d} />}
                   {view.id === "alianza" && <AllianceOut d={d} />}
                   {view.id === "help" && <HelpOut d={d} onRun={(id) => run(id)} />}
                   {view.id === "error" && <ErrorOut d={d} cmd={view.cmd} />}
@@ -505,7 +517,7 @@ const ProfessionalProfileD = ({ number = "01" }) => {
                 ~ %
               </Text>
               <ChakraLabel htmlFor={`${uid}-input`} srOnly>
-                Escribí un comando (por ejemplo: help, whoami, stack)
+                Escribí un comando (por ejemplo: help, whoami, bio)
               </ChakraLabel>
               <ChakraInput
                 ref={inputRef}

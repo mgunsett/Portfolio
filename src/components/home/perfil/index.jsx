@@ -14,9 +14,9 @@ const VARIANTS = {
   e: ProfessionalProfileE,
 };
 
-/** "01 · Perfil Profesional". Oficial: el original. Con ?perfil=a|b|c|d|e se comparan las opciones. */
+/** "01 · Perfil Profesional". Oficial: D · Terminal (elegida). Con ?perfil=original||b|c|d|e se comparan las opciones. */
 const HomeProfile = ({ variant, number = "01" }) => {
-  const Component = VARIANTS[variant] ?? ProfessionalProfile;
+  const Component = VARIANTS[variant] ?? ProfessionalProfileD;
   return <Component number={number} />;
 };
 

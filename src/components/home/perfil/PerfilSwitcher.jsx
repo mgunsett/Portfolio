@@ -1,11 +1,11 @@
 import VariantSwitcher from "../../ui/VariantSwitcher";
 
 const PERFIL_OPTIONS = [
+  { id: "d", label: "D · Terminal (oficial)" },
   { id: "original", label: "Original" },
   { id: "a", label: "A · Manifiesto" },
   { id: "b", label: "B · Ficha" },
   { id: "c", label: "C · Recorrido" },
-  { id: "d", label: "D · Terminal" },
   { id: "e", label: "E · Pizarra" },
 ];
 
