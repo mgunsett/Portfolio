@@ -533,7 +533,7 @@ const ProfessionalProfileD = ({ number = "01" }) => {
                 fontFamily="mono"
                 fontSize={{ base: "16px", md: "sm" }}
                 color={T.text}
-                caretColor="var(--chakra-colors-yellow)"
+                sx={{ caretColor: "var(--chakra-colors-yellow)" }}
                 _placeholder={{ color: "whiteAlpha.600" }}
               />
               <ChakraButton
