@@ -12,7 +12,9 @@ import HabilidadesSwitcher from "../components/home/habilidades/HabilidadesSwitc
 // Ruta explícita a index.jsx (Windows): la carpeta se llama proyectos-variantes para no chocar con Portfolio.jsx.
 import HomeProyectos from "../components/home/proyectos-variantes/index.jsx";
 import ProyectosSwitcher from "../components/home/proyectos-variantes/ProyectosSwitcher.jsx";
-import Contacto from "../components/comunes/Contacto";
+// Ruta explícita a index.jsx (Windows): carpeta contacto-variantes, para no chocar con comunes/Contacto.jsx.
+import HomeContacto from "../components/home/contacto-variantes/index.jsx";
+import ContactoSwitcher from "../components/home/contacto-variantes/ContactoSwitcher.jsx";
 import Footer from "../components/comunes/Footer";
 import { BRAND, displayName } from "../config/brand";
 
@@ -32,6 +34,8 @@ const Home = () => {
   const habilidadesVariant = useQueryVariant("habilidades");
   // Proyectos oficial: B · Índice. Con ?proyectos=b|original|a|c se comparan las opciones.
   const proyectosVariant = useQueryVariant("proyectos");
+  // Contacto: original por ahora. Con ?contacto=a|b|c|original se comparan las opciones.
+  const contactoVariant = useQueryVariant("contacto");
 
   return (
     <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
@@ -54,7 +58,16 @@ const Home = () => {
         current={proyectosVariant}
         level={Number(Boolean(heroVariant)) + Number(Boolean(perfilVariant)) + Number(Boolean(habilidadesVariant))}
       />
-      <Contacto variant="portfolio" number="04" />
+      <HomeContacto variant={contactoVariant} number="04" />
+      <ContactoSwitcher
+        current={contactoVariant}
+        level={
+          Number(Boolean(heroVariant)) +
+          Number(Boolean(perfilVariant)) +
+          Number(Boolean(habilidadesVariant)) +
+          Number(Boolean(proyectosVariant))
+        }
+      />
       <Footer />
     </PageWrapper>
   );
