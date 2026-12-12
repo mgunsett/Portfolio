@@ -1,9 +1,9 @@
 import VariantSwitcher from "../../ui/VariantSwitcher";
 
 const PROYECTOS_OPTIONS = [
+  { id: "b", label: "B · Índice (oficial)" },
   { id: "original", label: "Original" },
   { id: "a", label: "A · Deploy" },
-  { id: "b", label: "B · Índice" },
   { id: "c", label: "C · Mazo" },
 ];
 

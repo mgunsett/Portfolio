@@ -13,7 +13,7 @@ const VARIANTS = {
 
 /** "03 · Proyectos". Sin parámetro: el original. Con ?proyectos=a|b|c|original se comparan las opciones. */
 const HomeProyectos = ({ variant, number = "03" }) => {
-  const Component = VARIANTS[variant] ?? Portfolio;
+  const Component = VARIANTS[variant] ?? ProyectosB;
   return <Component number={number} />;
 };
 

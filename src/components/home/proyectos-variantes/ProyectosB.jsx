@@ -179,7 +179,8 @@ const ProyectosB = ({ number = "03" }) => {
                         {/* Mobile: índice, categoría y año en una línea */}
                         <Flex gridArea="meta" display={{ base: "flex", lg: "none" }} gap={2} fontFamily="mono" fontSize="11px" color={on ? "yellow" : accent} minW={0}>
                           <Text as="span">{p.index}</Text>
-                          <Text as="span" noOfLines={1}>· {p.category} · {p.year}</Text>
+                          <Text as="span" noOfLines={1}>· {p.category}</Text>
+                          <Text as="span" flexShrink={0}>· {p.year}</Text>
                         </Flex>
 
                         <Text gridArea="idx" display={{ base: "none", lg: "block" }} fontFamily="mono" fontSize="sm" color={on ? "yellow" : accent}>
@@ -194,7 +195,7 @@ const ProyectosB = ({ number = "03" }) => {
                           textTransform="uppercase"
                           letterSpacing="-0.02em"
                           lineHeight="0.95"
-                          fontSize={{ base: "clamp(1.5rem, 7vw, 2.5rem)", md: "4xl", lg: "clamp(2.5rem, 3.9vw, 4rem)" }}
+                          fontSize={{ base: "clamp(1.5rem, 7vw, 2.5rem)", md: "4xl", lg: "clamp(2rem, 3.1vw, 3.5rem)" }}
                           transform={on && !reduce ? "translateX(16px)" : "none"}
                           transition="transform 0.5s cubic-bezier(0.22,1,0.36,1)"
                           noOfLines={{ base: 2, lg: 1 }}

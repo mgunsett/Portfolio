@@ -30,7 +30,7 @@ const Home = () => {
   const perfilVariant = useQueryVariant("perfil");
   // Habilidades oficial: D · Import. Con ?habilidades=a|b|c|d|e|original se comparan las opciones.
   const habilidadesVariant = useQueryVariant("habilidades");
-  // Proyectos: el original mientras se comparan las opciones con ?proyectos=a|b|c|original.
+  // Proyectos oficial: B · Índice. Con ?proyectos=b|original|a|c se comparan las opciones.
   const proyectosVariant = useQueryVariant("proyectos");
 
   return (
