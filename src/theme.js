@@ -17,7 +17,9 @@ const theme = extendTheme({
     green: "#2D5A47",
     yellow: "#E8D5A3",
     beige: "#f8f6f1",
-    claro: "#f8eedd",   
+    claro: "#f8eedd",
+    // Verde de marca aclarado: para texto/acentos verdes sobre fondo oscuro (AA).
+    greenSoft: "#7DB39A",
     background: "#0B0B0B",
     surface: "#111111",
     grey: "#686666",

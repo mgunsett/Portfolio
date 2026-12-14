@@ -1,10 +1,12 @@
 import ledsports from "../assets/proyects/ledsports.webp";
+import gonzaloPiovi from "../assets/proyects/gonzalopiovi.webp";
+import moonSports from "../assets/proyects/moonsports.webp";
+import guidoMainero from "../assets/proyects/guidomainero.webp";
+import luisRamos from "../assets/proyects/luisramos.webp";
+import ronaldoMartinez from "../assets/proyects/ronaldomartinez.webp";
 import vilanova from "../assets/proyects/vilanova.webp";
 import bereal from "../assets/proyects/bereal.webp";
-import alpinaHome from "../assets/proyects/alpimaHome.webp";
 import balenza from "../assets/proyects/balenza.webp";
-import gonzaloPiovi from "../assets/proyects/gonzaloPiovi.webp";
-
 
 export const projects = [
   {
@@ -27,10 +29,62 @@ export const projects = [
     title: "Portfolio Profesional de Gonzalo Piovi",
     year: "2026",
     description:
-      "Portfolio personal que muestra proyectos, habilidades y experiencia profesional en el ámbito deportivo.",
-    tech: ["React", "Chakra UI", "Framer Motion", "Vite", "React Router"],
+      "Sitio oficial del defensor central argentino de Cruz Azul: estadísticas, carrera, galería y contacto con representantes.",
+    tech: ["React", "Chakra UI", "Framer Motion", "GSAP", "Firebase", "Vite", "React Router"],
     cover: gonzaloPiovi,
     url: "https://gonzalopiovi.com/"
+  },
+  {
+    // TODO: año estimado (repo clonado superficial, solo se ve el último commit).
+    slug: "moon_sports_group",
+    name: "Moon Sports Group",
+    category: "Agencia de Representación",
+    title: "Agencia de Representación de Futbolistas",
+    year: "2026",
+    description:
+      "Sitio institucional de una agencia que representa futbolistas y técnicos en Sudamérica: contratos, transferencias, asesoría legal y gestión de imagen.",
+    tech: ["React", "Chakra UI", "Framer Motion", "GSAP", "Firebase", "Vite", "React Router"],
+    cover: moonSports,
+    url: "https://moonsports-group.com/"
+  },
+  {
+    // TODO: año estimado (repo clonado superficial, solo se ve el último commit).
+    slug: "guido_mainero",
+    name: "Guido Mainero",
+    category: "Sportfolio Profesional",
+    title: "Portfolio Profesional de Guido Mainero",
+    year: "2026",
+    description:
+      "Sitio personal del mediocampista profesional con estadísticas, videos, galería de fotos, prensa y contacto.",
+    tech: ["React", "Chakra UI", "Framer Motion", "GSAP", "Firebase", "Vite", "React Router"],
+    cover: guidoMainero,
+    url: "https://guidomainero.com/"
+  },
+  {
+    // TODO: año estimado (repo clonado superficial, solo se ve el último commit).
+    slug: "luis_ramos",
+    name: "Luis Ramos",
+    category: "Sportfolio Profesional",
+    title: "Portfolio Profesional de Luis Ramos",
+    year: "2026",
+    description:
+      "Sitio oficial del delantero con estadísticas, trayectoria, goles en video, fotos, prensa y contacto.",
+    tech: ["React", "Chakra UI", "Framer Motion", "GSAP", "Firebase", "Vite", "React Router"],
+    cover: luisRamos,
+    url: "https://luisramos9.com/"
+  },
+  {
+    // TODO: año estimado (repo clonado superficial, solo se ve el último commit).
+    slug: "ronaldo_martinez",
+    name: "Ronaldo Martínez",
+    category: "Sportfolio Profesional",
+    title: "Portfolio Profesional de Ronaldo Martínez",
+    year: "2026",
+    description:
+      "Sitio oficial del delantero paraguayo de Vélez Sarsfield con estadísticas, videos, prensa y contacto profesional.",
+    tech: ["React", "Chakra UI", "Framer Motion", "GSAP", "Firebase", "Vite", "React Router"],
+    cover: ronaldoMartinez,
+    url: "https://ronaldomartinez.com/"
   },
   {
     slug: "vilanova_sf",
@@ -68,17 +122,5 @@ export const projects = [
     tech: ["React"],
     cover: balenza,
     url: "https://balenzastudio.netlify.app/"
-  },
-   {
-    slug: "alphina_home",
-    name: "Alphina Home",
-    category: "Sitio Inmobiliario",
-    title: "Sitio Inmobiliaria de Lujo",
-    year: "2024",
-    description:
-      "DEMO Web servicios inmobiliarios con enfoque directo a la visualización de las propiedades en entornos naturales.",
-    tech: ["HTML", "Framer Motion", "CSS", "Bootstrap", "Sass", "JavaScript"],
-    cover: alpinaHome,
-    url: "https://mgunsett.github.io/proyecto-alpina-home/"
   },
 ];

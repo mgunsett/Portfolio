@@ -2,7 +2,8 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Home from "./pages/Home";
 import Sportfolio from "./pages/Sportfolio";
-import Navbar from "./components/layout/Navbar";
+// Navbar oficial: C · Isla (la misma barra en Portfolio y Sportfolio).
+import Navbar from "./components/layout/navbar-variantes/NavbarC.jsx";
 import ColorModeToggle from "./components/layout/ColorModeToggle";
 import { usePageTracking } from "./hooks/usePageTracking";
 import { ROUTES } from "./config/navigation";
