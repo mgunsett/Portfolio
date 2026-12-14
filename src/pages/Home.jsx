@@ -34,7 +34,7 @@ const Home = () => {
   const habilidadesVariant = useQueryVariant("habilidades");
   // Proyectos oficial: B · Índice. Con ?proyectos=b|original|a|c se comparan las opciones.
   const proyectosVariant = useQueryVariant("proyectos");
-  // Contacto: original por ahora. Con ?contacto=a|b|c|original se comparan las opciones.
+  // Contacto oficial: B · Cierre. Con ?contacto=b|original|a|c se comparan las opciones.
   const contactoVariant = useQueryVariant("contacto");
 
   return (

@@ -16,7 +16,7 @@ const VARIANTS = {
 
 /** "04 · Contacto". Sin parámetro: el original. Con ?contacto=a|b|c|original se comparan las opciones. */
 const HomeContacto = ({ variant, number = "04" }) => {
-  const Component = VARIANTS[variant] ?? ContactoOriginal;
+  const Component = VARIANTS[variant] ?? ContactoB;
   return <Component number={number} />;
 };
 

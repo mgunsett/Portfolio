@@ -1,9 +1,9 @@
 import VariantSwitcher from "../../ui/VariantSwitcher";
 
 const CONTACTO_OPTIONS = [
+  { id: "b", label: "B · Cierre (oficial)" },
   { id: "original", label: "Original" },
   { id: "a", label: "A · Request" },
-  { id: "b", label: "B · Cierre" },
   { id: "c", label: "C · Brief" },
 ];
 
