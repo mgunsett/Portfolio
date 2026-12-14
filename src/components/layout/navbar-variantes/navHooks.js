@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useSiteNav } from "../../../hooks/useSiteNav";
 import { scrollToSection } from "../../../utils/scrollToSection";
 
@@ -106,18 +106,10 @@ export const useHideOnScroll = (threshold = 120) => {
   return hidden;
 };
 
-/**
- * Destino del botón que cambia de página. Conserva solo ?nav= (para comparar
- * la misma variante en las dos rutas); los demás parámetros son de cada página.
- */
+/** Destino del botón que cambia de página (sin arrastrar los parámetros de la página actual). */
 export const useSwitchTarget = () => {
   const { switchTo } = useSiteNav();
-  const [params] = useSearchParams();
-  const nav = params.get("nav");
-  return {
-    ...switchTo,
-    to: { pathname: switchTo.to, search: nav ? `?nav=${nav}` : "" },
-  };
+  return { ...switchTo, to: { pathname: switchTo.to } };
 };
 
 const FOCUSABLE =

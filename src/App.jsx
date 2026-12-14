@@ -2,8 +2,8 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Home from "./pages/Home";
 import Sportfolio from "./pages/Sportfolio";
-// Ruta explícita a index.jsx (Windows): comparador de variantes del Navbar (?nav=a|b|c|original).
-import NavbarSelector from "./components/layout/navbar-variantes/index.jsx";
+// Navbar oficial: C · Isla (la misma barra en Portfolio y Sportfolio).
+import Navbar from "./components/layout/navbar-variantes/NavbarC.jsx";
 import ColorModeToggle from "./components/layout/ColorModeToggle";
 import { usePageTracking } from "./hooks/usePageTracking";
 import { ROUTES } from "./config/navigation";
@@ -18,7 +18,7 @@ const App = () => {
     <>
       {/* Fuera del AnimatePresence: la barra persiste entre páginas y solo
           cambia sus items y el destino del botón según la ruta. */}
-      <NavbarSelector />
+      <Navbar />
       <ColorModeToggle />
 
       <AnimatePresence mode="wait">
