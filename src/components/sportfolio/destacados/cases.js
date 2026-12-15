@@ -55,3 +55,8 @@ export const CASES = featuredPlayers
   .map((p) => ({ ...p, ...EXTRAS[p.slug], info: p.player }));
 
 export const pad2 = (n) => String(n).padStart(2, "0");
+
+export const N = CASES.length;
+export const IDX = CASES.map((_, i) => i);
+/** Curva de las transiciones de la sección. */
+export const ease = [0.22, 1, 0.36, 1];
