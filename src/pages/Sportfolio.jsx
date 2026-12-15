@@ -3,9 +3,10 @@ import SeoHead from "../components/layout/SeoHead";
 import Hero from "../components/sportfolio/Hero";
 import HeroSwitcher from "../components/sportfolio/HeroSwitcher";
 import HeroPlantilla, { esPlantillaHero } from "../plantillas/hero";
+// Destacados oficial: E · Vitrina (un solo teléfono premium; la pantalla cambia de caso).
+import Destacados from "../components/sportfolio/destacados/OptionE.jsx";
 import { useHeroVariant } from "../hooks/useHeroVariant";
 import LandingPreview from "../components/sportfolio/LandingPreview";
-import Destacados from "../components/sportfolio/destacados/OptionD";
 import Partners from "../components/sportfolio/partners/OptionC";
 import Servicio from "../components/sportfolio/servicio/OptionA";
 import MasProyectos from "../components/sportfolio/mas-proyectos/OptionB";
