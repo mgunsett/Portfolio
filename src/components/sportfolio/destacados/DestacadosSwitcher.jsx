@@ -6,6 +6,7 @@ const OPTIONS = [
   { id: "d", label: "D · Abanico (oficial)" },
   { id: "e", label: "E · Vitrina" },
   { id: "f", label: "F · Galería" },
+  { id: "g", label: "G · Encendido" },
 ];
 
 const DestacadosSwitcher = ({ current }) => {
