@@ -59,6 +59,7 @@ const Vitrina = ({ deal, active, pick }) => {
       w="var(--ph)"
       zIndex={5}
       style={{ opacity, y }}
+      willChange="transform, opacity"
       sx={{ perspective: "1600px" }}
     >
       {/* Luz del club detrás del teléfono */}
@@ -69,12 +70,14 @@ const Vitrina = ({ deal, active, pick }) => {
         top="8%"
         bottom="8%"
         borderRadius="50%"
-        filter="blur(48px)"
+        // Desktop: mancha desenfocada. Mobile: degradé radial (un blur grande es caro de pintar en el celular).
+        filter={{ base: "none", lg: "blur(48px)" }}
+        color={c.glow}
+        bgImage={{ base: "radial-gradient(closest-side, currentColor 0%, transparent 100%)", lg: "none" }}
+        bg={{ lg: c.glow }}
+        transition="color 0.6s ease, background-color 0.6s ease"
         opacity={0.55}
         pointerEvents="none"
-        initial={false}
-        animate={{ backgroundColor: c.glow }}
-        transition={{ duration: 0.6, ease }}
       />
       <ContactShadow bottom="-4%" left="10%" right="2%" />
 

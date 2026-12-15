@@ -17,7 +17,7 @@ import { useCaseModal } from "./useCaseModal";
 import { CASES, IDX, N, ease, pad2 } from "./cases";
 
 /*
- * Escenario común de la sección Destacados (opciones D, E y F): pin con scroll,
+ * Escenario común de la sección Destacados (opción E · Vitrina): pin con scroll,
  * pestañas, avatar acodado con su globo, ficha del caso, apellido gigante y
  * recorte del jugador. Cada opción solo aporta cómo se ven los celulares.
  */
@@ -97,6 +97,7 @@ export const StageLayer = ({ c, index, a, deal }) => {
         right={0}
         textAlign="center"
         style={{ opacity: vis, x: nameX }}
+        willChange="transform, opacity"
         aria-hidden="true"
         pointerEvents="none"
       >
@@ -132,7 +133,8 @@ export const StageLayer = ({ c, index, a, deal }) => {
         alignItems="flex-end"
         justifyContent="center"
         style={{ opacity: vis, y: cutY, x: "-50%" }}
-        filter="drop-shadow(0 30px 40px rgba(0,0,0,0.5))"
+        filter={{ base: "none", lg: "drop-shadow(0 30px 40px rgba(0,0,0,0.5))" }}
+        willChange="transform, opacity"
         pointerEvents="none"
       >
         <Image
@@ -348,7 +350,7 @@ export const Segment = ({ c, index, a, deal, on, onClick, t }) => {
  * `a` es el caso al frente (0 → N-1, continuo) y `deal` la entrada (0 → 1).
  * `pick(i)`: si el caso ya está al frente abre el modal, si no scrollea a él.
  */
-export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, avatarDeal = false, staticPhone }) => {
+export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }) => {
   const Phones = phones;
   const reduced = useReducedMotion();
   const t = useLpTokens();
@@ -359,15 +361,16 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, avatarDeal = 
   const { slot, aIn, aOut } = useMemo(() => timeline(p0), [p0]);
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
+  // En mobile el progreso sigue al scroll nativo tal cual: el resorte suma cuadros de
+  // trabajo después de cada gesto y se siente pesado en celulares de gama media.
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
+  const progress = compact ? scrollYProgress : smooth;
   const deal = useTransform(progress, [0.02, p0], [0, 1], { clamp: true });
   const a = useTransform(progress, aIn, aOut, { clamp: true });
   useMotionValueEvent(a, "change", (v) => setActive(Math.min(N - 1, Math.max(0, Math.round(v)))));
 
   const glowColor = useTransform(a, IDX, CASES.map((c) => c.color));
   const glow = useMotionTemplate`radial-gradient(closest-side at 42% 62%, ${glowColor} 0%, transparent 100%)`;
-  const avatarRotate = useTransform(deal, [0, 0.45, 1], [0, -4, 0]);
-  const avatarY = useTransform(deal, [0, 0.45, 1], [0, -6, 0]);
 
   const scrollToCase = (i) => {
     const el = trackRef.current;
@@ -402,7 +405,6 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, avatarDeal = 
           gap={{ base: 3, lg: 10 }}
         >
           <Podium
-            avatarStyle={avatarDeal ? { rotate: avatarRotate, y: avatarY } : undefined}
             badge={
               <AnimatePresence mode="popLayout" initial={false}>
                 <MotionImage
@@ -466,7 +468,20 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, avatarDeal = 
             h={{ base: "auto", lg: "min(80vh, 700px)" }}
             sx={stageVars}
           >
-            <MotionBox position="absolute" inset={{ base: "0 -24px", lg: "0 -40px 0 -40px" }} style={{ backgroundImage: glow }} opacity={0.9} pointerEvents="none" />
+            {compact ? (
+              // Mobile: el halo cambia de color por caso (con transición CSS), no en cada cuadro de scroll.
+              <Box
+                position="absolute"
+                inset="0 -24px"
+                color={c.color}
+                bgImage="radial-gradient(closest-side at 50% 62%, currentColor 0%, transparent 100%)"
+                transition="color 0.5s ease"
+                opacity={0.9}
+                pointerEvents="none"
+              />
+            ) : (
+              <MotionBox position="absolute" inset="0 -40px 0 -40px" style={{ backgroundImage: glow }} opacity={0.9} pointerEvents="none" />
+            )}
             {CASES.map((cs, i) => (
               <StageLayer key={cs.slug} c={cs} index={i} a={a} deal={deal} />
             ))}
