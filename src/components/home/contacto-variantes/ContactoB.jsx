@@ -4,6 +4,7 @@ import {
 } from "@chakra-ui/react";
 import { AnimatePresence, MotionConfig, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
+import { FaGithub, FaInstagram, FaLinkedinIn, FaThreads, FaWhatsapp } from "react-icons/fa6";
 import { MotionBox } from "../../ui/Motion";
 import WhatsAppButton from "../../ui/WhatsAppButton";
 import { BRAND, mailtoLink } from "../../../config/brand";
@@ -226,15 +227,24 @@ const Pill = ({ copied, children }) => (
 
 /* ---------- Índice de vías ---------- */
 
+const ICONS = {
+  whatsapp: FaWhatsapp,
+  linkedin: FaLinkedinIn,
+  github: FaGithub,
+  instagram: FaInstagram,
+  threads: FaThreads,
+};
+
 const CHANNELS = [
   { id: "whatsapp", label: "WhatsApp", handle: BRAND.whatsapp.display, note: "mensaje listo" },
   ...SOCIALS.map((s) => ({ id: s.red, label: s.label, handle: s.handle, href: s.href, note: null })),
 ];
 
-const ChannelRow = ({ ch, index, active, setActive, canHover, reduce, colors }) => {
+const ChannelRow = ({ ch, active, setActive, canHover, reduce, colors }) => {
   const on = active === ch.id;
   const dim = active !== null && !on && canHover;
   const isWa = ch.id === "whatsapp";
+  const Icon = ICONS[ch.id];
 
   const common = {
     position: "relative",
@@ -265,13 +275,13 @@ const ChannelRow = ({ ch, index, active, setActive, canHover, reduce, colors }) 
         py={{ base: 4, md: 5, lg: 6 }}
         px={{ base: 2, md: 4, lg: 6 }}
       >
-        <Flex gridArea="meta" display={{ base: "flex", md: "none" }} gap={2} fontFamily="mono" fontSize="11px" color={on ? "yellow" : colors.accent}>
-          <Text as="span">{index}</Text>
+        <Flex gridArea="meta" display={{ base: "flex", md: "none" }} align="center" gap={2} fontFamily="mono" fontSize="11px" color={on ? "yellow" : colors.accent}>
+          <Box as="span" display="inline-flex" fontSize="sm" aria-hidden="true">{Icon && <Icon />}</Box>
           <Text as="span" noOfLines={1}>· {ch.handle}</Text>
         </Flex>
-        <Text gridArea="idx" display={{ base: "none", md: "block" }} fontFamily="mono" fontSize="sm" color={on ? "yellow" : colors.accent}>
-          {index}
-        </Text>
+        <Flex gridArea="idx" display={{ base: "none", md: "flex" }} align="center" fontSize={{ md: "2xl", lg: "3xl" }} color={on ? "yellow" : colors.accent} transition="color 0.3s ease" aria-hidden="true">
+          {Icon && <Icon />}
+        </Flex>
         <Text
           as="span"
           gridArea="name"
@@ -385,11 +395,10 @@ const ContactoB = ({ number = "04" }) => {
               <Text as="span" color={colors.muted} display={{ base: "none", sm: "inline" }}>{String(CHANNELS.length).padStart(2, "0")} canales</Text>
             </Flex>
             <Box as="ul" listStyleType="none" m={0} p={0} borderBottom="1px solid" borderColor={colors.line} onPointerLeave={() => setActive(null)}>
-              {CHANNELS.map((ch, i) => (
+              {CHANNELS.map((ch) => (
                 <ChannelRow
                   key={ch.id}
                   ch={ch}
-                  index={String(i + 1).padStart(2, "0")}
                   active={active}
                   setActive={setActive}
                   canHover={canHover}

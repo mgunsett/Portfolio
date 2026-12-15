@@ -24,19 +24,7 @@ const setLink = (rel, href) => {
   tag.setAttribute("href", href);
 };
 
-/**
- * Meta tags, Open Graph y datos estructurados de la página activa.
- *
- * Cada página pasa su título, descripción y ruta; el resto sale de `brand.js`.
- * Sin dependencias extra: escribe directo en el head y se vuelve a ejecutar en
- * cada cambio de ruta, porque las páginas se montan y desmontan.
- *
- * Ojo con el alcance: esto corre en el cliente. Los scrapers de WhatsApp,
- * Facebook y LinkedIn no ejecutan JavaScript, así que la previsualización de
- * un link sale de lo que ya está escrito en `index.html`. Este componente
- * sirve para que la ruta interna (/sportfolio) tenga título y canonical
- * propios frente a Google, que sí renderiza.
- */
+
 const SeoHead = ({
   title,
   description = BRAND.claim,

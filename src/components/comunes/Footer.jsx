@@ -15,7 +15,7 @@ import { FaInstagram, FaThreads, FaGithub } from "react-icons/fa6";
 import { Link as RouterLink } from "react-router-dom";
 import { BRAND, displayName } from "../../config/brand";
 import ledHorizontal from "../../assets/led_horizontal.png";
-import matiAvatar3 from "../../assets/mati_avatar3.webp";
+import matiAvatar5 from "../../assets/mati_avatar5.webp";
 import { useSiteNav } from "../../hooks/useSiteNav";
 import { scrollToSection } from "../../utils/scrollToSection";
 import { trackSocial } from "../../lib/analytics";
@@ -105,7 +105,7 @@ const Footer = () => {
                 <Image
                     loading="lazy"
                     decoding="async"
-                    src={matiAvatar3}
+                    src={matiAvatar5}
                     alt=""
                     h="100%"
                     w="auto"
