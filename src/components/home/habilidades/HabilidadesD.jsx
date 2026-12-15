@@ -316,14 +316,6 @@ const RenderCard = ({ count, done, animate }) => {
       position="relative"
       overflow="hidden"
     >
-      <Box
-        position="absolute"
-        inset={0}
-        opacity={0.12}
-        bgImage="repeating-linear-gradient(115deg, transparent 0 38px, rgba(232,213,163,0.5) 38px 39px)"
-        pointerEvents="none"
-      />
-
       {/* Cabecera */}
       <Flex position="relative" justify="space-between" align="center" fontFamily="mono" fontSize="xs" mb={{ base: 4, lg: "2.2vh" }}>
         <Text as="span" color="yellow">{"<Stack />"}</Text>

@@ -10,18 +10,6 @@ import {
   ACTIONS, AVATAR_ALT, CLAIM, FIRST_NAME, LAST_NAME, SPECIALTY, SPECIALTY_BRAND, STACK, STATS,
 } from "./heroContent";
 
-/**
- * Opción C · "Zoom out".
- *
- * El hero arranca como una gran tarjeta verde a sangre con el retrato de
- * Matías y el nombre en grande. Al hacer scroll la escena queda fijada y la
- * tarjeta se contrae hasta ser un retrato enmarcado; el nombre se acomoda en
- * su columna, el stack corre detrás, las métricas cuentan hacia arriba y
- * aparecen los CTAs. Recién después sigue el resto de la página.
- *
- * Con prefers-reduced-motion no hay pin ni scroll-animation: se muestra
- * directamente el estado final.
- */
 
 const EASE = [0.22, 1, 0.36, 1];
 const MotionSpan = motion.span;
@@ -175,7 +163,7 @@ const HeroPortfolioC = () => {
             style={{ x: stackX, opacity: stackOpacity, translateY: isDesktop ? "-50%" : "0%" }}
             pointerEvents="none"
           >
-            {STACK.join(" · ")}
+            
           </MotionBox>
 
           {/* Tarjeta verde */}
@@ -185,14 +173,7 @@ const HeroPortfolioC = () => {
             inset={0}
             bgGradient="radial(circle at 28% 30%, #3E7660 0%, green 55%, #1E3F31 100%)"
             style={{ clipPath, WebkitClipPath: clipPath }}
-          >
-            <Box
-              position="absolute"
-              inset={0}
-              opacity={0.16}
-              bgImage="repeating-linear-gradient(115deg, transparent 0 38px, rgba(232,213,163,0.5) 38px 39px)"
-            />
-          </MotionBox>
+          />
 
           {/* Retrato */}
           <MotionBox
