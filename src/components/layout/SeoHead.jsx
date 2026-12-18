@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BRAND, displayName } from "../../config/brand";
+import { headTags } from "../../config/seo";
 
 /** Crea o actualiza un <meta> por name o property. */
 const setMeta = (attr, key, content) => {
@@ -24,68 +24,22 @@ const setLink = (rel, href) => {
   tag.setAttribute("href", href);
 };
 
-
-const SeoHead = ({
-  title,
-  description = BRAND.claim,
-  path = "/",
-  image = "/og-image.webp",
-  imageAlt = "Portfolio de Matías Gunsett, desarrollador Front-End React",
-}) => {
+/**
+ * Sincroniza el <head> con la ruta al navegar dentro de la SPA.
+ *
+ * Los textos salen de config/seo.js, la misma fuente con la que el build
+ * escribe el HTML estático de cada ruta: lo que ve Google al renderizar y lo
+ * que ven los scrapers de redes (que no ejecutan JS) es idéntico.
+ */
+const SeoHead = ({ path = "/" }) => {
   useEffect(() => {
-    const fullTitle = title ?? `${displayName()} | ${BRAND.role}`;
-    const url = `${BRAND.siteUrl}${path === "/" ? "" : path}`;
-    const ogImage = `${BRAND.siteUrl}${image}`;
+    const { title, canonical, meta, jsonLd } = headTags(path);
 
-    document.title = fullTitle;
+    document.title = title;
+    meta.forEach(([attr, key, content]) => setMeta(attr, key, content));
+    setLink("canonical", canonical);
 
-    setMeta("name", "description", description);
-    setMeta("name", "author", BRAND.person);
-    setMeta("name", "theme-color", "#0B0B0B");
-    setMeta("name", "robots", "index, follow, max-image-preview:large");
-
-    setMeta("property", "og:type", "website");
-    setMeta("property", "og:site_name", displayName());
-    setMeta("property", "og:title", fullTitle);
-    setMeta("property", "og:description", description);
-    setMeta("property", "og:url", url);
-    setMeta("property", "og:image", ogImage);
-    setMeta("property", "og:image:alt", imageAlt);
-    setMeta("property", "og:locale", "es_AR");
-
-    setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", fullTitle);
-    setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", ogImage);
-    setMeta("name", "twitter:image:alt", imageAlt);
-
-    setLink("canonical", url);
-
-    // Datos estructurados: la persona y el servicio que ofrece. Reescribe el
-    // <script> que ya viene en index.html en vez de sumar un segundo bloque.
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          name: BRAND.person,
-          url: BRAND.siteUrl,
-          jobTitle: BRAND.roleSecondary,
-          email: `mailto:${BRAND.email}`,
-          sameAs: Object.values(BRAND.social).filter(Boolean),
-        },
-        {
-          "@type": "ProfessionalService",
-          name: displayName(),
-          description,
-          url,
-          areaServed: "Argentina",
-          serviceType: BRAND.role,
-          provider: { "@type": "Person", name: BRAND.person },
-        },
-      ],
-    };
-
+    // Reescribe el <script> que ya viene en el HTML en vez de sumar un segundo.
     let script = document.head.querySelector('script[type="application/ld+json"]');
     if (!script) {
       script = document.createElement("script");
@@ -93,7 +47,7 @@ const SeoHead = ({
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(jsonLd);
-  }, [title, description, path, image, imageAlt]);
+  }, [path]);
 
   return null;
 };

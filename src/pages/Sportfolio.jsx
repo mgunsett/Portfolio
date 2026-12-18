@@ -13,18 +13,13 @@ import MasProyectos from "../components/sportfolio/mas-proyectos/OptionB";
 import Planes from "../components/sportfolio/planes/OptionC";
 import Contacto from "../components/sportfolio/contacto/OptionB";
 import Footer from "../components/comunes/Footer";
-import { BRAND, displayName } from "../config/brand";
 
 const Sportfolio = () => {
   // Hero oficial: Sello. Con ?hero=<id> se ven las plantillas guardadas.
   const heroVariant = useHeroVariant();
   return (
     <PageWrapper h1="Landing pages para futbolistas profesionales — SportFolio by Matías Gunsett">
-      <SeoHead
-        title={`${BRAND.role} | ${displayName()}`}
-        description={BRAND.claim}
-        path="/sportfolio"
-      />
+      <SeoHead path="/sportfolio" />
       {esPlantillaHero(heroVariant) ? <HeroPlantilla variant={heroVariant} /> : <Hero />}
       <HeroSwitcher current={heroVariant} />
       <LandingPreview />

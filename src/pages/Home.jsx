@@ -8,7 +8,6 @@ import HomeHabilidades from "../components/home/habilidades/HabilidadesD.jsx";
 import HomeProyectos from "../components/home/proyectos-variantes/ProyectosB.jsx";
 import HomeContacto from "../components/home/contacto-variantes/ContactoB.jsx";
 import Footer from "../components/comunes/Footer";
-import { BRAND, displayName } from "../config/brand";
 
 /**
  * Página principal: el portfolio personal de Matías como Front-End Developer.
@@ -23,11 +22,7 @@ import { BRAND, displayName } from "../config/brand";
  */
 const Home = () => (
   <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
-    <SeoHead
-      title={`${displayName()} | ${BRAND.roleSecondary}`}
-      description={BRAND.claimDev}
-      path="/"
-    />
+    <SeoHead path="/" />
     <HomeHero />
     <HomeProfile number="01" />
     <HomeHabilidades number="02" />

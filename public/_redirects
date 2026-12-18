@@ -1,1 +1,7 @@
+# Cada ruta tiene su HTML con su propio SEO y tarjeta para redes
+# (lo genera scripts/vite-plugin-seo.js). Van antes del comodín de la SPA.
+/sportfolio    /sportfolio.html    200
+/sportfolio/   /sportfolio.html    200
+
+# Cualquier otra ruta: la SPA (App redirige a la home las que no existen).
 /*    /index.html   200

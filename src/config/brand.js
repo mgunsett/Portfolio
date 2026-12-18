@@ -51,7 +51,7 @@ export const BRAND = {
     logo: null, // ruta en /public cuando esté disponible el logo autorizado
   },
 
-  siteUrl: "https://matiasgunsett.netlify.app",
+  siteUrl: "https://matiasgunsett.com",
 
   /**
    * Métricas del perfil profesional. Se editan acá, no en el componente.
