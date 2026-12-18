@@ -50,7 +50,7 @@ export const PAGES = {
     title: "SportFolio | Páginas web para futbolistas profesionales",
     description:
       "Landing pages y sitios web para jugadores de fútbol: perfil, estadísticas, trayectoria y videos en una web propia para clubes y representantes. Por Matías Gunsett y LED Sports.",
-    ogTitle: "SportFolio — La web profesional de cada futbolista",
+    ogTitle: "SportFolio — La web profesional para futbolistas",
     ogDescription:
       "Diseñamos la landing page de jugadores profesionales: trayectoria, estadísticas y highlights en un sitio propio, listo para clubes y representantes.",
     image: "/og/sportfolio.jpg",
