@@ -1,0 +1,22 @@
+# Hosting en Hostinger (Apache/LiteSpeed): acá no se lee public/_redirects,
+# que es solo de Netlify. Estas reglas hacen lo mismo.
+#
+# Cada ruta tiene su HTML con su propio SEO y tarjeta para redes
+# (lo genera scripts/vite-plugin-seo.js). WhatsApp, LinkedIn y X no ejecutan
+# JavaScript: si /sportfolio cae en index.html, muestran la OG del portfolio.
+
+Options -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # /sportfolio y /sportfolio/ → su HTML propio (la URL no cambia).
+  RewriteRule ^sportfolio/?$ sportfolio.html [L]
+
+  # Cualquier otra ruta que no sea un archivo real: la SPA.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
