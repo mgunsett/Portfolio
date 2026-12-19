@@ -61,14 +61,12 @@
          plano: oscurecido (o aclarado en modo claro), apenas desenfocado y con
          viñeta que lo funde con el fondo. El parche tapa su silla mientras
          Matías está sentado en la suya, en primer plano. */
-      .mpl-bg { --bgh: min(66svh, 136vw); position: absolute; left: var(--cx); bottom: 2svh; height: var(--bgh); aspect-ratio: 714 / 810;
-        translate: -50% 0; opacity: 0; pointer-events: none; will-change: opacity;
-        -webkit-mask-image: radial-gradient(farthest-side at 50% 50%, #000 38%, transparent 100%);
-        mask-image: radial-gradient(farthest-side at 50% 50%, #000 38%, transparent 100%); }
-      .mpl-room { position: absolute; inset: 0; transform-origin: 50% 42%; will-change: transform, filter;
-        filter: blur(var(--bgblur, 1px)) brightness(var(--bgdim)) saturate(.85); }
-      #mg-pl { --bgdim: .55; --bgop: .68; }
-      #mg-pl[data-theme="light"] { --bgdim: 1.06; --bgop: .34; }
+      .mpl-bg { --bgh: min(46svh, 100vw); position: absolute; left: var(--cx); bottom: 14svh; height: var(--bgh); aspect-ratio: 714 / 810;
+        translate: -50% 0; opacity: 0; pointer-events: none; will-change: opacity; }
+      .mpl-room { position: absolute; inset: 0; transform-origin: 50% 60%; will-change: transform;
+        filter: brightness(var(--bgdim)) saturate(.9) drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+      #mg-pl { --bgdim: .78; --bgop: .9; }
+      #mg-pl[data-theme="light"] { --bgdim: 1; --bgop: .8; }
       .mpl-room > img, .mpl-patch { position: absolute; display: block; }
       .mpl-room > img.mpl-base { inset: 0; width: 100%; height: 100%; }
       .mpl-patch { left: 45.518%; top: 35.679%; width: 34.034%; height: 50.864%; }
@@ -109,7 +107,7 @@
         #mg-pl { --cx: 66%; }
         .mpl-copy { left: 7vw; right: auto; top: 50%; translate: 0 -50%; width: min(36vw, 540px); }
         .mpl-phrase { font-size: clamp(36px, 3.9vw, 60px); }
-        .mpl-bg { --bgh: min(94vh, 64vw); bottom: 3vh; }
+        .mpl-bg { --bgh: min(72vh, 46vw); bottom: 13vh; }
         .mpl-pose[data-pose="0"] { --h: 68vh; --b: 8vh; }
         .mpl-pose[data-pose="1"] { --h: 76vh; --b: 8vh; }
         .mpl-pose[data-pose="2"], .mpl-pose[data-pose="3"] { --h: 84vh; left: 70%; }
@@ -166,19 +164,24 @@
         try { if (localStorage.getItem("chakra-ui-color-mode") === "light") root.dataset.theme = "light"; } catch (e) {}
         if (sport) root.querySelector(".mpl-eyebrow").textContent = "Sportfolio · Webs para futbolistas";
 
-        /* Una frase por pose; se sortea una de cada par en cada visita. */
-        var PHRASES = [
-          ["Cebando el <em>primer mate</em>…", "Precalentando antes de <em>salir a la cancha</em>…"],
-          ["Agua a <em>80°</em>. Ni un grado más.", "Acomodando los <em>píxeles</em>, uno por uno…"],
-          ["El primero es del cebador. <em>Reglas son reglas.</em>", "Chequeando que el CSS <em>no se haga el vivo</em>…"],
-          ["Listo. <em>¿Unos mates?</em>", "Pasá, que <em>está servido</em>."]
+        /* Una frase por escena: presentan el sitio al que está por entrar. */
+        var PHRASES = sport ? [
+          "Bienvenido a <em>Sportfolio</em>.",
+          "Webs profesionales para <em>futbolistas</em>.",
+          "Tu carrera, tus clubes y tus números, <em>en un solo lugar</em>.",
+          "Todo listo. <em>Salimos a la cancha.</em>"
+        ] : [
+          "Bienvenido a mi <em>portfolio</em>.",
+          "Desarrollo front-end con <em>React</em>, a medida.",
+          "Interfaces rápidas, cuidadas y <em>pensadas para convertir</em>.",
+          "Todo listo. <em>Pasá y conocé mi trabajo.</em>"
         ];
         /* Tiempos (ms). Escenas: 0 sentado en la silla gamer → 1 se levanta y ceba
            (el cuarto vuelve a mostrar la silla vacía) → 2 la cámara se acerca y toma
            → 3 te ofrece el mate. */
-        var T = { in0: [0, 700], x01: [1900, 2600], x12: [3900, 4600], x23: [5900, 6450], hold: 7700, reveal: 800 };
-        var CUTS = [250, 2100, 4100, 6100];
-        var MOUNT_BEFORE = 900; // React monta un poco antes de la revelación
+        var T = { in0: [0, 600], x01: [1620, 2220], x12: [3320, 3920], x23: [5020, 5490], hold: 6550, reveal: 720 };
+        var CUTS = [220, 1790, 3490, 5190];
+        var MOUNT_BEFORE = 800; // React monta un poco antes de la revelación
 
         var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
         var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
@@ -193,10 +196,10 @@
         var poses = qa(".mpl-pose"), bars = qa(".mpl-steps i"), ring = q(".mpl-ring");
         var imgs = qa("img[data-src]");
         var rail = q(".mpl-phrases");
-        var phrases = PHRASES.map(function (pair) {
+        var phrases = PHRASES.map(function (html) {
           var p = document.createElement("p");
           p.className = "mpl-phrase";
-          p.innerHTML = pair[Math.floor(Math.random() * pair.length)];
+          p.innerHTML = html;
           rail.appendChild(p);
           return p;
         });
@@ -246,9 +249,8 @@
            se desenfoca y se apaga un poco más, para dejar al plano medio adelante. */
         var BGOP = parseFloat(getComputedStyle(root).getPropertyValue("--bgop")) || .6;
         function backdrop(o, z, drift) {
-          bg.style.opacity = (o * mix(BGOP, BGOP * .8, z)).toFixed(3);
-          room.style.transform = "scale(" + (mix(1, 1.14, z) + drift).toFixed(4) + ")";
-          room.style.setProperty("--bgblur", mix(1, 4, z).toFixed(2) + "px");
+          bg.style.opacity = (o * mix(BGOP, BGOP * .6, z)).toFixed(3);
+          room.style.transform = "scale(" + (mix(.96, 1, o)).toFixed(4) + ")";
         }
         function story(t) {
           var e0 = outCubic(seg(t, T.in0[0], T.in0[1]));
