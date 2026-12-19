@@ -25,7 +25,7 @@
          "La ronda de mate": se muestra solo en la primera visita de cada sesión
          (sessionStorage), en / y en /sportfolio (el plugin de SEO copia este
          HTML a sportfolio.html). Va inline para aparecer antes que React.
-         El cuarto y las poses están en public/preloader/. Lógica: script al final del body. -->
+         El cuarto (fondo) y las poses están en public/preloader/. Lógica: script al final del body. -->
     <style>
       #mg-pl { --bg: #0B0B0B; --fg: #F5F0E6; --accent: #E8D5A3; --muted: rgba(245,240,230,.66);
         --line: rgba(245,240,230,.14); --glow: rgba(45,90,71,.55);
@@ -57,18 +57,21 @@
       .mpl-steps i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
       .mpl-copy { position: absolute; z-index: 3; left: 6vw; right: 6vw; top: 11svh; }
       .mpl-ring { position: absolute; inset: 0; z-index: 4; background: var(--accent); opacity: 0; pointer-events: none; }
-      /* El cuarto (diorama isométrico, 714×810). Todo lo de adentro se ubica en %
-         del cuarto, así el muñeco queda siempre en su silla a cualquier tamaño. */
-      .mpl-stage { --sh: min(50svh, 108vw); position: absolute; left: var(--cx); bottom: 8svh; height: var(--sh); aspect-ratio: 714 / 810;
-        translate: -50% 0; opacity: 0; will-change: transform, opacity; pointer-events: none; }
-      .mpl-room { position: absolute; inset: 0; will-change: transform, filter; }
+      /* Fondo: el cuarto de trabajo (diorama 714×810) detrás del avatar, en segundo
+         plano: oscurecido (o aclarado en modo claro), apenas desenfocado y con
+         viñeta que lo funde con el fondo. El parche tapa su silla mientras
+         Matías está sentado en la suya, en primer plano. */
+      .mpl-bg { --bgh: min(66svh, 136vw); position: absolute; left: var(--cx); bottom: 2svh; height: var(--bgh); aspect-ratio: 714 / 810;
+        translate: -50% 0; opacity: 0; pointer-events: none; will-change: opacity;
+        -webkit-mask-image: radial-gradient(farthest-side at 50% 50%, #000 38%, transparent 100%);
+        mask-image: radial-gradient(farthest-side at 50% 50%, #000 38%, transparent 100%); }
+      .mpl-room { position: absolute; inset: 0; transform-origin: 50% 42%; will-change: transform, filter;
+        filter: blur(var(--bgblur, 1px)) brightness(var(--bgdim)) saturate(.85); }
+      #mg-pl { --bgdim: .55; --bgop: .68; }
+      #mg-pl[data-theme="light"] { --bgdim: 1.06; --bgop: .34; }
       .mpl-room > img, .mpl-patch { position: absolute; display: block; }
       .mpl-room > img.mpl-base { inset: 0; width: 100%; height: 100%; }
       .mpl-patch { left: 45.518%; top: 35.679%; width: 34.034%; height: 50.864%; }
-      .mpl-glow { position: absolute; left: 50%; top: 50%; width: 165%; aspect-ratio: 1; translate: -50% -50%;
-        border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 62%); }
-      .mpl-floor { position: absolute; left: 51%; bottom: -1.5%; width: 86%; height: 9%; translate: -50% 0;
-        border-radius: 50%; background: radial-gradient(closest-side, var(--shadow), transparent); }
       /* Detalles vivos del cuarto: la lamparita del estante y el monitor. */
       .mpl-lamp { position: absolute; left: 55.7%; top: 10.6%; width: 16%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
         background: radial-gradient(closest-side, rgba(255,214,150,.55), rgba(255,190,110,.12) 55%, transparent);
@@ -78,22 +81,24 @@
         mix-blend-mode: screen; transform: skewY(-9deg); animation: mpl-screen 4.2s ease-in-out infinite; }
       @keyframes mpl-flicker { 0%, 100% { opacity: .85; } 46% { opacity: 1; } 52% { opacity: .7; } 58% { opacity: .95; } }
       @keyframes mpl-screen { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-      .mpl-actor { position: absolute; opacity: 0; will-change: transform, opacity; }
-      .mpl-actor[data-pose="0"] { --mx: 45.3%; --my: 32.3%; left: 36.134%; top: 32.593%; width: 40.784%; aspect-ratio: 520 / 823; }
-      .mpl-actor[data-pose="1"] { --mx: 62%; --my: 35%; left: 27.808%; top: 33.827%; height: 58.025%; aspect-ratio: 282 / 680; }
-      .mpl-actor[data-pose="1"]::before { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 120%; height: 6%;
-        translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); }
-      .mpl-actor img, .mpl-pose img { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%;
-        animation: mpl-breathe 2.6s ease-in-out infinite; }
-      .mpl-actor[data-pose="0"] img { animation-duration: 3.2s; }
-      .mpl-pose { position: absolute; left: var(--cx); bottom: 0; height: var(--h); aspect-ratio: var(--ar);
+      .mpl-glow { position: absolute; left: var(--cx); bottom: 6vh; width: min(92vh, 120vw); aspect-ratio: 1; translate: -50% 20%;
+        border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 62%); pointer-events: none; opacity: 0; }
+      .mpl-floor { position: absolute; left: var(--cx); bottom: 7vh; width: min(46vh, 70vw); height: 4.5vh; translate: -50% 50%;
+        border-radius: 50%; background: radial-gradient(closest-side, var(--shadow), transparent); pointer-events: none; opacity: 0; }
+      /* Avatar: centrado en su columna y grande, delante del cuarto. */
+      .mpl-pose { position: absolute; left: var(--cx); bottom: var(--b); height: var(--h); aspect-ratio: var(--ar);
         translate: -50% 0; opacity: 0; will-change: transform, opacity; pointer-events: none; }
-      .mpl-pose img { -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); }
+      .mpl-pose img { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; animation: mpl-breathe 2.6s ease-in-out infinite; }
+      .mpl-pose[data-pose="0"] img { animation-duration: 3.2s; }
+      .mpl-pose.is-bust img { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
       @keyframes mpl-breathe { 50% { transform: scale(1.012, 1.018); } }
-      .mpl-pose[data-pose="2"] { --mx: 26%; --my: 47%; --ar: 578/680; --h: min(66svh, 136vw); }
-      .mpl-pose[data-pose="3"] { --mx: 29%; --my: 47%; --ar: 577/680; --h: min(66svh, 136vw); }
+      .mpl-pose[data-pose="0"] { --mx: 45.3%; --my: 32.3%; --ar: 520/823; --h: min(58svh, 140vw); --b: 6svh; }
+      .mpl-pose[data-pose="1"] { --mx: 62%; --my: 35%; --ar: 282/680; --h: min(64svh, 200vw); --b: 6svh; }
+      .mpl-pose[data-pose="2"] { --mx: 26%; --my: 47%; --ar: 578/680; --h: min(66svh, 136vw); --b: 0px; }
+      .mpl-pose[data-pose="3"] { --mx: 29%; --my: 47%; --ar: 577/680; --h: min(66svh, 136vw); --b: 0px; }
       .mpl-steam { position: absolute; left: var(--mx); top: var(--my); width: 13%; aspect-ratio: 1 / 1.6; translate: -50% -100%; }
-      .mpl-actor[data-pose="0"] .mpl-steam { width: 17%; }
+      .mpl-pose[data-pose="0"] .mpl-steam { width: 12%; }
+      .mpl-pose[data-pose="0"] .mpl-steam path { stroke: rgba(150,146,138,.7); } /* se lee sobre la remera blanca */
       .mpl-steam path { fill: none; stroke: var(--steam); stroke-width: 3.2; stroke-linecap: round; opacity: 0;
         animation: mpl-steam 1.7s ease-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
       .mpl-steam path:nth-child(2) { animation-delay: .55s; }
@@ -101,14 +106,17 @@
       @keyframes mpl-steam { 0% { opacity: 0; transform: translateY(18%) scaleX(.7); } 30% { opacity: 1; }
         100% { opacity: 0; transform: translateY(-38%) scaleX(1.25); } }
       @media (min-width: 48em) {
-        #mg-pl { --cx: 67%; }
+        #mg-pl { --cx: 66%; }
         .mpl-copy { left: 7vw; right: auto; top: 50%; translate: 0 -50%; width: min(36vw, 540px); }
         .mpl-phrase { font-size: clamp(36px, 3.9vw, 60px); }
-        .mpl-stage { --sh: min(78vh, 46vw); bottom: 9vh; }
+        .mpl-bg { --bgh: min(94vh, 64vw); bottom: 3vh; }
+        .mpl-pose[data-pose="0"] { --h: 68vh; --b: 8vh; }
+        .mpl-pose[data-pose="1"] { --h: 76vh; --b: 8vh; }
         .mpl-pose[data-pose="2"], .mpl-pose[data-pose="3"] { --h: 84vh; left: 70%; }
+        .mpl-floor { bottom: 9vh; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .mpl-actor img, .mpl-pose img, .mpl-steam path, .mpl-lamp, .mpl-screen { animation: none; }
+        .mpl-pose img, .mpl-steam path, .mpl-lamp, .mpl-screen { animation: none; }
         .mpl-steam path { opacity: .6; }
       }
     </style>
@@ -118,21 +126,21 @@
     <div id="root"></div>
     <!-- Pantalla de carga: el script de abajo la arma o la quita (ver <head>). -->
     <div id="mg-pl" hidden role="status" aria-label="Cargando el sitio">
-      <div class="mpl-stage" aria-hidden="true">
-        <div class="mpl-glow"></div>
-        <div class="mpl-floor"></div>
+      <div class="mpl-bg" aria-hidden="true">
         <div class="mpl-room">
           <img class="mpl-base" data-src="/preloader/cuarto.webp" alt="" draggable="false" width="714" height="810" />
           <img class="mpl-patch" data-src="/preloader/cuarto-sin-silla.webp" alt="" draggable="false" width="243" height="412" />
           <div class="mpl-screen"></div>
           <div class="mpl-lamp"></div>
-          <div class="mpl-actor" data-pose="0"><img data-src="/preloader/sentado-gamer.webp" alt="" draggable="false" width="520" height="823" /><svg class="mpl-steam" viewBox="0 0 40 64"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
-          <div class="mpl-actor" data-pose="1"><img data-src="/preloader/cebando.webp" alt="" draggable="false" width="282" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
         </div>
       </div>
+      <div class="mpl-glow" aria-hidden="true"></div>
+      <div class="mpl-floor" aria-hidden="true"></div>
       <div class="mpl-ring" aria-hidden="true"></div>
-      <div class="mpl-pose" data-pose="2"><img data-src="/preloader/tomando.webp" alt="" draggable="false" width="578" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/></svg></div>
-      <div class="mpl-pose" data-pose="3"><img data-src="/preloader/ofrece.webp" alt="Matías te ofrece un mate" draggable="false" width="577" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
+      <div class="mpl-pose" data-pose="0"><img data-src="/preloader/sentado-gamer.webp" alt="" draggable="false" width="520" height="823" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
+      <div class="mpl-pose" data-pose="1"><img data-src="/preloader/cebando.webp" alt="" draggable="false" width="282" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
+      <div class="mpl-pose is-bust" data-pose="2"><img data-src="/preloader/tomando.webp" alt="" draggable="false" width="578" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/></svg></div>
+      <div class="mpl-pose is-bust" data-pose="3"><img data-src="/preloader/ofrece.webp" alt="Matías te ofrece un mate" draggable="false" width="577" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
       <div class="mpl-copy">
         <p class="mpl-eyebrow">Matías Gunsett · Front-End Dev</p>
         <div class="mpl-phrases" aria-live="polite"></div>
@@ -155,8 +163,7 @@
         } catch (e) { root.remove(); return; }
 
         var sport = location.pathname.indexOf("/sportfolio") === 0;
-        var light = false;
-        try { if (localStorage.getItem("chakra-ui-color-mode") === "light") { root.dataset.theme = "light"; light = true; } } catch (e) {}
+        try { if (localStorage.getItem("chakra-ui-color-mode") === "light") root.dataset.theme = "light"; } catch (e) {}
         if (sport) root.querySelector(".mpl-eyebrow").textContent = "Sportfolio · Webs para futbolistas";
 
         /* Una frase por pose; se sortea una de cada par en cada visita. */
@@ -182,8 +189,8 @@
         var q = function (s) { return root.querySelector(s); };
         var qa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
 
-        var stage = q(".mpl-stage"), room = q(".mpl-room"), patch = q(".mpl-patch"), floor = q(".mpl-floor"), glow = q(".mpl-glow");
-        var actors = qa(".mpl-actor"), poses = qa(".mpl-pose"), bars = qa(".mpl-steps i"), ring = q(".mpl-ring");
+        var bg = q(".mpl-bg"), room = q(".mpl-room"), patch = q(".mpl-patch"), floor = q(".mpl-floor"), glow = q(".mpl-glow");
+        var poses = qa(".mpl-pose"), bars = qa(".mpl-steps i"), ring = q(".mpl-ring");
         var imgs = qa("img[data-src]");
         var rail = q(".mpl-phrases");
         var phrases = PHRASES.map(function (pair) {
@@ -235,15 +242,13 @@
             bar.style.transform = "scaleX(" + seg(t, CUTS[i], i + 1 < CUTS.length ? CUTS[i + 1] : T.hold).toFixed(3) + ")";
           });
         }
-        /* Cámara: el cuarto se acerca a la cara de Matías (de pie), se desenfoca y
-           se oscurece, y en primer plano aparece el plano medio. */
-        function camera(z, drift) {
-          var blur = mix(0, 6, z), dim = mix(1, light ? .92 : .55, z);
-          room.style.transform = "scale(" + (mix(1, 1.75, z) + drift).toFixed(4) + ")";
-          room.style.filter = z > 0 ? "blur(" + blur.toFixed(2) + "px) brightness(" + dim.toFixed(3) + ")" : "none";
-          /* Viñeta: al acercarse, los bordes del cuarto se funden con el fondo. */
-          var vm = z > 0 ? "radial-gradient(farthest-side at 50% 42%, #000 " + mix(100, 30, z).toFixed(1) + "%, rgba(0,0,0," + mix(1, 0, z).toFixed(3) + ") " + mix(100, 82, z).toFixed(1) + "%)" : "none";
-          room.style.webkitMaskImage = vm; room.style.maskImage = vm;
+        /* Fondo: el cuarto acompaña a la cámara con un dolly sutil; al acercarse
+           se desenfoca y se apaga un poco más, para dejar al plano medio adelante. */
+        var BGOP = parseFloat(getComputedStyle(root).getPropertyValue("--bgop")) || .6;
+        function backdrop(o, z, drift) {
+          bg.style.opacity = (o * mix(BGOP, BGOP * .8, z)).toFixed(3);
+          room.style.transform = "scale(" + (mix(1, 1.14, z) + drift).toFixed(4) + ")";
+          room.style.setProperty("--bgblur", mix(1, 4, z).toFixed(2) + "px");
         }
         function story(t) {
           var e0 = outCubic(seg(t, T.in0[0], T.in0[1]));
@@ -251,27 +256,25 @@
           var x12 = inOut(seg(t, T.x12[0], T.x12[1]));
           var x23 = inOut(seg(t, T.x23[0], T.x23[1]));
           var lean = outCubic(seg(t, T.x23[0], T.hold + 300));
-          var drift = .06 * seg(t, T.x12[1], T.hold + 800);
-          /* Escena 1: entra el cuarto con él sentado. */
-          set(stage, e0, "translateY(" + mix(5, 0, e0).toFixed(2) + "%) scale(" + mix(.96, 1, e0).toFixed(4) + ")");
-          /* 0 → 1: se levanta. La silla vacía reaparece mientras él sale de ella hacia adelante. */
-          var up = seg(x01, 0, .7);
-          set(actors[0], 1 - up, "translate(" + (-7 * x01).toFixed(2) + "%," + (-5 * x01).toFixed(2) + "%) scale(" + (1 + .04 * x01).toFixed(4) + ")", "50% 100%");
-          patch.style.opacity = (1 - seg(x01, .1, .85)).toFixed(3);
-          var st = seg(x01, .25, 1);
-          set(actors[1], st * (1 - seg(x12, 0, .65)), "translate(" + mix(30, 0, outCubic(st)).toFixed(2) + "%," + mix(4, 0, st).toFixed(2) + "%) scale(" + mix(.9, 1, outCubic(st)).toFixed(4) + ")", "50% 100%");
-          /* 1 → 2: la cámara se acerca. */
-          camera(x12, drift);
-          floor.style.opacity = (1 - x12).toFixed(3);
-          glow.style.opacity = "1";
-          glow.style.transform = "scale(" + mix(.9, 1.15, x12).toFixed(3) + ")";
-          set(poses[0], seg(x12, .3, 1) * (1 - x23), "translateX(" + (-3 * x23) + "%) scale(" + (mix(.82, 1, x12) + .03 * x23) + ")", "50% 30%");
-          set(poses[1], x23, "translateX(" + mix(3, 0, x23) + "%) scale(" + (mix(.97, 1, x23) + .05 * lean) + ")", "27% 58%");
+          var drift = .04 * seg(t, T.x12[1], T.hold + 800);
+          /* Escena 1: sentado en la silla gamer; el cuarto de fondo, sin su silla. */
+          backdrop(e0, x12, mix(.05, 0, e0) + .02 * x01 + drift);
+          set(poses[0], e0 * (1 - x01), "translateY(" + (mix(6, 0, e0) - 3 * x01) + "%) scale(" + (mix(.96, 1, e0) + .02 * x01) + ")", "50% 100%");
+          /* 0 → 1: se levanta y ceba; en el fondo vuelve la silla vacía. */
+          patch.style.opacity = (1 - seg(x01, .15, .9)).toFixed(3);
+          set(poses[1], x01 * (1 - seg(x12, 0, .8)), "translateY(" + mix(4, 0, x01) + "%) scale(" + (mix(.94, 1, x01) * mix(1, 1.9, x12)) + ")", "52% 12%");
+          /* 1 → 2: la cámara se acerca; 2 → 3: te ofrece el mate. */
+          set(poses[2], seg(x12, .2, 1) * (1 - x23), "translateX(" + (-3 * x23) + "%) scale(" + (mix(.78, 1, x12) + .03 * x23) + ")", "50% 30%");
+          set(poses[3], x23, "translateX(" + mix(3, 0, x23) + "%) scale(" + (mix(.97, 1, x23) + .05 * lean) + ")", "27% 58%");
+          floor.style.opacity = (e0 * (1 - x12)).toFixed(3);
+          floor.style.transform = "scaleX(" + mix(1.15, .8, x01) + ")";
+          glow.style.opacity = e0.toFixed(3);
+          glow.style.transform = "scale(" + mix(.9, 1.2, x12) + ")";
           showPhrases(t);
         }
         /* Revelación: un círculo se abre desde el mate y deja ver la web. */
         function reveal(r) {
-          var box = poses[1].getBoundingClientRect();
+          var box = poses[3].getBoundingClientRect();
           var cx = box.left + box.width * .27, cy = box.top + box.height * .56;
           var max = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
           var k = inOut(r), rad = mix(0, max, k), w = mix(10, 3, k);
@@ -281,14 +284,13 @@
           root.style.webkitMaskImage = m; root.style.maskImage = m;
           ring.style.opacity = r > 0 && r < 1 ? 1 : 0;
           ring.style.webkitMaskImage = band; ring.style.maskImage = band;
-          poses[1].style.transform = "scale(" + (1.05 + .2 * k) + ")";
+          poses[3].style.transform = "scale(" + (1.05 + .2 * k) + ")";
         }
 
         if (reduce) {
-          /* Un solo cuadro: el cuarto de fondo, desenfocado, y él ofreciendo el mate. */
-          stage.style.opacity = 1; floor.style.opacity = 0; patch.style.opacity = 0;
-          room.style.transformOrigin = "41.5% 38%"; camera(1, 0);
-          poses[1].style.opacity = 1;
+          /* Un solo cuadro: el cuarto de fondo y él ofreciendo el mate. */
+          patch.style.opacity = 0; backdrop(1, 1, 0);
+          poses[3].style.opacity = 1; glow.style.opacity = 1;
           phrases[3].style.opacity = 1;
           bars.forEach(function (bar) { bar.style.transform = "none"; });
           setTimeout(function () { finish(true); }, 2600);
@@ -297,8 +299,7 @@
 
         /* El reloj arranca cuando la primera escena (cuarto + él sentado) está
            decodificada, con un tope de 1,5 s. */
-        room.style.transformOrigin = "41.5% 38%";
-        var firstImgs = [q(".mpl-base"), patch, q('.mpl-actor[data-pose="0"] img')];
+        var firstImgs = [q(".mpl-base"), patch, q('.mpl-pose[data-pose="0"] img')];
         var first = Promise.all(firstImgs.map(function (img) { return img.decode ? img.decode().catch(function () {}) : null; }));
         Promise.race([first, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
           if (done) return;
