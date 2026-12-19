@@ -5,7 +5,7 @@ import { BRAND, whatsappLink } from "../../config/brand";
 import { trackWhatsApp } from "../../lib/analytics";
 import { scrollToSection } from "../../utils/scrollToSection";
 import sportfolioLogo from "../../assets/sportfolio_web_logo.webp";
-import ledLogo from "../../assets/led_horizontal.png";
+import ledLogo from "../../assets/led_horizontal.webp";
 
 /**
  * Piezas de marca del hero de Sportfolio: logo "Sportfolio Web", la firma

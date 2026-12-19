@@ -12,6 +12,10 @@
  * - Al terminar el build, copia dist/index.html a dist/sportfolio.html con las
  *   etiquetas de /sportfolio (mismo bundle, solo cambia el <head>).
  * - Genera dist/sitemap.xml con la fecha del build.
+ * - Rendimiento: cada página es un chunk aparte (lazy en App.jsx). En el HTML
+ *   de cada ruta agrega <link rel="modulepreload"> a su chunk, para que se
+ *   descargue en paralelo con el bundle principal y no después, y precarga la
+ *   imagen que suele ser el LCP del hero.
  *
  * Los textos salen de src/config/seo.js, igual que en SeoHead.
  */
@@ -67,6 +71,29 @@ const noscriptHtml = (route) => {
     ${NS_END}`;
 };
 
+const PERF_START = "<!-- perf:start -->";
+const PERF_END = "<!-- perf:end -->";
+
+/**
+ * Qué precargar por ruta. `page` es el módulo de la página (el import lazy de
+ * App.jsx) e `image` la imagen principal del hero, si la hay. Si cambia el
+ * hero, actualizá `image` (o sacala): una precarga de algo que no se usa
+ * gasta ancho de banda en el peor momento.
+ */
+const PRELOAD = {
+  "/": { page: "src/pages/Home.jsx", image: "src/assets/mati_avatar3.webp" },
+  "/sportfolio": { page: "src/pages/Sportfolio.jsx", image: "src/assets/fondo_portfolio.webp" },
+};
+
+const perfHtml = (route, preloads) => {
+  const { chunks = [], image } = preloads[route] || {};
+  const lines = [
+    ...(image ? [`<link rel="preload" as="image" href="${esc(image)}" fetchpriority="high" />`] : []),
+    ...chunks.map((file) => `<link rel="modulepreload" crossorigin href="${esc(file)}" />`),
+  ];
+  return `${PERF_START}\n    ${lines.join("\n    ")}\n    ${PERF_END}`;
+};
+
 const replaceBlock = (html, start, end, replacement) => {
   const from = html.indexOf(start);
   const to = html.indexOf(end);
@@ -99,19 +126,60 @@ ${urls}
 
 export default function seoPages() {
   let outDir = "dist";
+  let base = "/";
+  let root = "";
+  // route → { chunks: [urls], image: url }, se llena en generateBundle.
+  let preloads = {};
 
   return {
     name: "seo-pages",
 
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
+      base = config.base;
+      root = config.root;
+    },
+
+    generateBundle(_options, bundle) {
+      const files = Object.values(bundle);
+      const rel = (id) => (id ? path.relative(root, id).split(path.sep).join("/") : "");
+      const entry = files.find((f) => f.type === "chunk" && f.isEntry);
+      // Lo que el entry ya trae (él y sus imports estáticos) Vite lo enlaza solo.
+      const already = new Set([entry?.fileName, ...(entry?.imports || [])]);
+      const byName = Object.fromEntries(files.map((f) => [f.fileName, f]));
+
+      // El chunk de la página y todos sus imports estáticos, sin repetir.
+      const chunkTree = (fileName, out = new Set()) => {
+        if (!fileName || already.has(fileName) || out.has(fileName)) return out;
+        out.add(fileName);
+        for (const dep of byName[fileName]?.imports || []) chunkTree(dep, out);
+        return out;
+      };
+
+      preloads = {};
+      for (const [route, { page, image }] of Object.entries(PRELOAD)) {
+        // Por lo general es el chunk cuya fachada es la página; si Rollup la
+        // fusionó con otro módulo, es el chunk que la contiene.
+        const chunk =
+          files.find((f) => f.type === "chunk" && rel(f.facadeModuleId) === page) ||
+          files.find((f) => f.type === "chunk" && (f.moduleIds || []).some((id) => rel(id) === page));
+        const asset = image && files.find(
+          (f) => f.type === "asset" && (f.originalFileNames || []).some((n) => rel(path.resolve(root, n)) === image),
+        );
+        if (!chunk) this.warn(`[seo] No encontré el chunk de ${page}: ${route} queda sin modulepreload`);
+        if (image && !asset) this.warn(`[seo] No encontré ${image} en el bundle: ${route} queda sin precarga de imagen`);
+        preloads[route] = {
+          chunks: [...chunkTree(chunk?.fileName)].map((f) => base + f),
+          image: asset ? base + asset.fileName : undefined,
+        };
+      }
     },
 
     transformIndexHtml: {
       order: "pre",
       handler: (html) =>
         html
-          .replace("<!-- seo:head -->", headHtml("/"))
+          .replace("<!-- seo:head -->", `${headHtml("/")}\n    ${PERF_START}${PERF_END}`)
           .replace("<!-- seo:noscript -->", noscriptHtml("/")),
     },
 
@@ -119,11 +187,13 @@ export default function seoPages() {
       const indexPath = path.join(outDir, "index.html");
       if (!fs.existsSync(indexPath)) return; // dev o build fallido
 
-      const home = fs.readFileSync(indexPath, "utf8");
+      const home = replaceBlock(fs.readFileSync(indexPath, "utf8"), PERF_START, PERF_END, perfHtml("/", preloads));
+      fs.writeFileSync(indexPath, home);
       for (const route of Object.keys(PAGES)) {
         if (route === "/") continue;
         let html = replaceBlock(home, START, END, headHtml(route));
         html = replaceBlock(html, NS_START, NS_END, noscriptHtml(route));
+        html = replaceBlock(html, PERF_START, PERF_END, perfHtml(route, preloads));
         fs.writeFileSync(path.join(outDir, `${route.slice(1)}.html`), html);
       }
 

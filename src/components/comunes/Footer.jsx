@@ -9,12 +9,12 @@ import {
     ListItem,
     Image,
 } from "@chakra-ui/react";
-import logoOscuro from "../../assets/logo-oscuro.png";
-import logoClaro3 from "../../assets/logo-claro3.png";
+import logoOscuro from "../../assets/logo-oscuro.webp";
+import logoClaro3 from "../../assets/logo-claro3.webp";
 import { FaInstagram, FaThreads, FaGithub } from "react-icons/fa6";
 import { Link as RouterLink } from "react-router-dom";
 import { BRAND, displayName } from "../../config/brand";
-import ledHorizontal from "../../assets/led_horizontal.png";
+import ledHorizontal from "../../assets/led_horizontal.webp";
 import matiAvatar5 from "../../assets/mati_avatar5.webp";
 import { useSiteNav } from "../../hooks/useSiteNav";
 import { scrollToSection } from "../../utils/scrollToSection";

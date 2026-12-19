@@ -7,7 +7,7 @@ import { BRAND } from "../../../config/brand";
 import { paginaActual } from "../../../lib/analytics";
 import { useVisibilidad } from "../../../hooks/useVisibilidad";
 import { useLpTokens } from "../landing-preview/useLpTokens";
-import ledHorizontal from "../../../assets/led_horizontal.png";
+import ledHorizontal from "../../../assets/led_horizontal.webp";
 import { FIRST_TALK, PARTNER_NOTE, PLANES_SUBTITLE } from "./plans";
 
 /**

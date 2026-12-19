@@ -253,7 +253,7 @@ const ProyectosB = ({ number = "03" }) => {
                               h="100%"
                               objectFit="cover"
                               objectPosition="top center"
-                              loading="eager"
+                              loading="lazy"
                               decoding="async"
                             />
                           </Box>

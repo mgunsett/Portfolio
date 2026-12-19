@@ -60,7 +60,7 @@ const Phone = ({ y, focusLabel, ...props }) => {
         >
           <Box position="absolute" top={0} left={0} style={{ transform: `scale(${w / FULL.mobile.w || 0})`, transformOrigin: "0 0" }}>
             <MotionBox style={{ y: negY }}>
-              <Box as="img" src={IMAGES.fullMobile} alt="" w={`${FULL.mobile.w}px`} h={`${FULL.mobile.h}px`} maxW="none" display="block" draggable={false} />
+              <Box as="img" src={IMAGES.fullMobile} alt="" w={`${FULL.mobile.w}px`} h={`${FULL.mobile.h}px`} maxW="none" display="block" loading="lazy" decoding="async" draggable={false} />
             </MotionBox>
           </Box>
           <Box position="absolute" top="1.6%" left="50%" transform="translateX(-50%)" w="30%" h="3.4%" bg="black" borderRadius="full" />
