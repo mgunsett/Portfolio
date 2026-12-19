@@ -8,6 +8,7 @@ import HomeHabilidades from "../components/home/habilidades/HabilidadesD.jsx";
 import HomeProyectos from "../components/home/proyectos-variantes/ProyectosB.jsx";
 import HomeContacto from "../components/home/contacto-variantes/ContactoB.jsx";
 import Footer from "../components/comunes/Footer";
+import DeferRender from "../components/ui/DeferRender";
 
 /**
  * Página principal: el portfolio personal de Matías como Front-End Developer.
@@ -24,11 +25,14 @@ const Home = () => (
   <PageWrapper h1="Matías Gunsett — Desarrollador Front-End React: landing pages y aplicaciones web a medida">
     <SeoHead path="/" />
     <HomeHero />
-    <HomeProfile number="01" />
-    <HomeHabilidades number="02" />
-    <HomeProyectos number="03" />
-    <HomeContacto number="04" />
-    <Footer />
+    {/* Lo que está debajo del hero se monta después del primer pintado. */}
+    <DeferRender>
+      <HomeProfile number="01" />
+      <HomeHabilidades number="02" />
+      <HomeProyectos number="03" />
+      <HomeContacto number="04" />
+      <Footer />
+    </DeferRender>
   </PageWrapper>
 );
 

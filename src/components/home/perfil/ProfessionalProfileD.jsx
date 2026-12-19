@@ -2,7 +2,7 @@ import { useId, useRef, useState } from "react";
 import { Box, Flex, Grid, Heading, Image, Link, Text, VisuallyHidden, chakra, useColorModeValue } from "@chakra-ui/react";
 import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import { MotionBox } from "../../ui/Motion";
-import ledLogo from "../../../assets/led_horizontal.png";
+import ledLogo from "../../../assets/led_horizontal.webp";
 import avatarBust from "../../../assets/mati_avatar3.webp";
 import {
   ALLIANCE_SPLIT, ALLIANCE_TAGLINE, AUDIENCE, EASE, INTRO, PARTNER, ROLE, SPECIALTY, SPECIALTY_BRAND, TITLE,

@@ -13,6 +13,7 @@ import MasProyectos from "../components/sportfolio/mas-proyectos/OptionB";
 import Planes from "../components/sportfolio/planes/OptionC";
 import Contacto from "../components/sportfolio/contacto/OptionB";
 import Footer from "../components/comunes/Footer";
+import DeferRender from "../components/ui/DeferRender";
 
 const Sportfolio = () => {
   // Hero oficial: Sello. Con ?hero=<id> se ven las plantillas guardadas.
@@ -22,14 +23,17 @@ const Sportfolio = () => {
       <SeoHead path="/sportfolio" />
       {esPlantillaHero(heroVariant) ? <HeroPlantilla variant={heroVariant} /> : <Hero />}
       <HeroSwitcher current={heroVariant} />
-      <LandingPreview />
-      <Destacados />
-      <Partners />
-      <Servicio />
-      <MasProyectos number="04" />
-      <Planes number="05" />
-      <Contacto number="06" />
-      <Footer />
+      {/* Lo que está debajo del hero se monta después del primer pintado. */}
+      <DeferRender>
+        <LandingPreview />
+        <Destacados />
+        <Partners />
+        <Servicio />
+        <MasProyectos number="04" />
+        <Planes number="05" />
+        <Contacto number="06" />
+        <Footer />
+      </DeferRender>
     </PageWrapper>
   );
 };

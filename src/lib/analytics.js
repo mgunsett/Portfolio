@@ -50,10 +50,22 @@ export const initAnalytics = () => {
 
   if (!enabled || ready) return;
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
+  // gtag.js (~150 KB) se descarga recién con la página cargada y el
+  // navegador libre: compite con el bundle y el hero si va antes. No se pierde
+  // nada: todo lo que se registre mientras tanto queda en `dataLayer` y gtag lo
+  // procesa al llegar.
+  const loadScript = () => {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
+  };
+  const whenIdle = () =>
+    window.requestIdleCallback
+      ? window.requestIdleCallback(loadScript, { timeout: 4000 })
+      : setTimeout(loadScript, 1500);
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
 
   window.dataLayer = window.dataLayer || [];
   // gtag empuja su lista de argumentos tal cual: tiene que ser una función

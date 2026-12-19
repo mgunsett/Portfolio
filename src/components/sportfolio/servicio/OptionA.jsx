@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import matiDesk from "../../../assets/mati_avatar4.png";
+import matiDesk from "../../../assets/mati_avatar4.webp";
 import { MotionBox, MotionImage } from "../../ui/Motion";
 import SectionHeader from "../../ui/SectionHeader";
 import PhoneFrame, { ISLAND_SAFE_TOP } from "../../mockups/PhoneFrame";
