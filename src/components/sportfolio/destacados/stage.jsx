@@ -15,7 +15,8 @@ import { useLpTokens } from "../landing-preview/useLpTokens";
 import { CoverPhone, DestacadosShell } from "./shared";
 import { useCaseModal } from "./useCaseModal";
 import { CASES, IDX, N, ease, pad2 } from "./cases";
-import { CaseInfoA, CaseInfoB, getFichaVariant, podiumSkin } from "./fichas";
+import { CaseInfo } from "./fichas";
+import { podiumSkin } from "./fichaSkin";
 
 /*
  * Escenario común de la sección Destacados (opción E · Vitrina): pin con scroll,
@@ -154,54 +155,11 @@ export const StageLayer = ({ c, index, a, deal }) => {
   );
 };
 
-/** Ficha del caso al frente (va sobre el mostrador donde se acoda el avatar). */
-export const CaseInfo = ({ c, index, onOpen, compact }) => (
-  <Flex direction="column" h="100%" justify="flex-end" gap={compact ? 1.5 : 4}>
-    <Text fontFamily="space" fontSize="xs" letterSpacing="0.15em" textTransform="uppercase" color="whiteAlpha.700" noOfLines={1}>
-      {compact ? `${c.info.club} · #${c.info.number}` : `${c.info.position} #${c.info.number}`}
-    </Text>
-    <Box>
-      <Text fontWeight="bold" fontSize={{ base: "sm", lg: "md" }} textTransform="uppercase" color="whiteAlpha.800" lineHeight="1">
-        {c.first}
-      </Text>
-      <Text fontWeight="800" fontSize={{ base: "22px", md: "26px", lg: "32px" }} textTransform="uppercase" color="beige" lineHeight="1" whiteSpace="nowrap">
-        {c.last}
-      </Text>
-    </Box>
-    {!compact && (
-      <Text alignSelf="flex-start" fontFamily="space" fontSize="11px" px={2.5} py={1} borderRadius="full" bg="rgba(232,213,163,0.14)" color="yellow">
-        ★ {c.tag}
-      </Text>
-    )}
-    <Flex align="center" gap={4} mt={compact ? 1 : 16}>
-      <Button
-        onClick={() => onOpen(c)}
-        minH="44px"
-        px={6}
-        borderRadius="full"
-        bg="yellow"
-        color="background"
-        fontFamily="space"
-        fontWeight="bold"
-        _hover={{ bg: "beige" }}
-        _focusVisible={{ outline: "3px solid", outlineColor: "beige", outlineOffset: "3px" }}
-        aria-label={`Ver el caso de ${c.info.name}`}
-      >
-        Ver caso
-      </Button>
-      <Text fontFamily="space" fontSize="xs" color="whiteAlpha.600" display={{ base: "none", lg: "block" }}>
-        {c.domain}
-      </Text>
-    </Flex>
-    <Text srOnly>{`Caso ${index + 1} de ${N}`}</Text>
-  </Flex>
-);
-
 /**
  * El avatar acodado sobre el mostrador. `--av-h` fija el alto del avatar y de
  * ahí sale todo: el mostrador empieza debajo del codo y termina en sus pies.
  */
-export const Podium = ({ children, bubble, avatarStyle, badge, skin }) => (
+export const Podium = ({ children, bubble, avatarStyle, skin = podiumSkin() }) => (
   <Box
     position="relative"
     flexShrink={0}
@@ -235,22 +193,9 @@ export const Podium = ({ children, bubble, avatarStyle, badge, skin }) => (
       position="relative"
       mt={`calc(var(--av-h) * ${ELBOW_Y})`}
       h={`calc(var(--av-h) * ${1 - ELBOW_Y})`}
-      borderRadius="2xl"
-      bg="surface"
-      border="1px solid"
-      borderColor="whiteAlpha.200"
-      boxShadow="0 30px 60px rgba(0,0,0,0.35)"
       overflow="hidden"
-      pl={{ base: 6, lg: 10 }}
-      pr={{ base: 4, lg: 6 }}
-      py={{ base: 4, lg: 6 }}
       {...skin}
     >
-      {badge && (
-        <Box position="absolute" top={{ base: 3, lg: 5 }} right={{ base: 4, lg: 6 }} zIndex={1}>
-          {badge}
-        </Box>
-      )}
       {children}
     </Box>
   </Box>
@@ -290,7 +235,11 @@ export const StaticVersion = ({ onOpen, phone }) => {
   const t = useLpTokens();
   return (
     <Flex mt={{ base: 10, md: 14 }} direction={{ base: "column", lg: "row" }} gap={{ base: 10, lg: 12 }} align={{ base: "stretch", lg: "flex-end" }}>
-      <Podium bubble={<Bubble text="Estas son algunas de las mías." />}>
+      <Podium
+        bubble={<Bubble text="Estas son algunas de las mías." />}
+        // La lista de casos necesita todo el ancho: menos padding que la ficha.
+        skin={{ ...podiumSkin(), pl: { base: 6, lg: 8 }, pr: { base: 4, lg: 6 } }}
+      >
         <Flex direction="column" h="100%" justify="flex-end" gap={2}>
           {CASES.map((c, i) => (
             <PlainButton
@@ -305,7 +254,7 @@ export const StaticVersion = ({ onOpen, phone }) => {
               borderColor="whiteAlpha.200"
               _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "2px" }}
             >
-              <Text fontWeight="800" textTransform="uppercase" color="beige" fontSize={{ base: "sm", lg: "md" }} whiteSpace="nowrap">
+              <Text fontWeight="800" textTransform="uppercase" color="beige" fontSize="sm" whiteSpace="nowrap">
                 <Box as="span" fontFamily="space" fontSize="xs" color="yellow" mr={3}>{pad2(i + 1)}</Box>
                 {c.first} {c.last}
               </Text>
@@ -363,9 +312,6 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
   const [active, setActive] = useState(0);
   const compact = useBreakpointValue({ base: true, lg: false }) ?? true;
   const { slot, aIn, aOut } = useMemo(() => timeline(p0), [p0]);
-  // Propuestas de ficha (?ficha=a | ?ficha=b). Sin parámetro: la ficha actual.
-  const [ficha] = useState(getFichaVariant);
-  const Info = ficha === "a" ? CaseInfoA : ficha === "b" ? CaseInfoB : CaseInfo;
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   // En mobile el progreso sigue al scroll nativo tal cual: el resorte suma cuadros de
@@ -412,25 +358,7 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
           gap={{ base: 3, lg: 10 }}
         >
           <Podium
-            skin={podiumSkin(ficha, c.glow)}
-            badge={
-              ficha ? null : <AnimatePresence mode="popLayout" initial={false}>
-                <MotionImage
-                  key={c.slug}
-                  src={c.crest}
-                  alt={`Escudo de ${c.info.club}`}
-                  h={{ base: "44px", md: "60px", lg: "calc(var(--av-h) * 0.19)" }}
-                  w="auto"
-                  maxW="none"
-                  filter="drop-shadow(0 8px 18px rgba(0,0,0,0.45))"
-                  initial={{ opacity: 0, scale: 0.7, rotate: -12 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.85, rotate: 8 }}
-                  transition={{ duration: 0.38, ease }}
-                  draggable={false}
-                />
-              </AnimatePresence>
-            }
+            skin={podiumSkin(c.glow)}
             bubble={
               // Sin AnimatePresence: con scroll rápido (0 → 1 → 2) el modo "wait"
               // dejaba trabado el globo del caso anterior. Remontar por key alcanza.
@@ -455,7 +383,7 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease }}
                 >
-                  <Info c={c} index={active} onOpen={open} compact={compact} />
+                  <CaseInfo c={c} index={active} onOpen={open} compact={compact} />
                 </MotionBox>
               </AnimatePresence>
             </Box>
