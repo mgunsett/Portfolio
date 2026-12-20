@@ -15,6 +15,7 @@ import { useLpTokens } from "../landing-preview/useLpTokens";
 import { CoverPhone, DestacadosShell } from "./shared";
 import { useCaseModal } from "./useCaseModal";
 import { CASES, IDX, N, ease, pad2 } from "./cases";
+import { CaseInfoA, CaseInfoB, getFichaVariant, podiumSkin } from "./fichas";
 
 /*
  * Escenario común de la sección Destacados (opción E · Vitrina): pin con scroll,
@@ -200,7 +201,7 @@ export const CaseInfo = ({ c, index, onOpen, compact }) => (
  * El avatar acodado sobre el mostrador. `--av-h` fija el alto del avatar y de
  * ahí sale todo: el mostrador empieza debajo del codo y termina en sus pies.
  */
-export const Podium = ({ children, bubble, avatarStyle, badge }) => (
+export const Podium = ({ children, bubble, avatarStyle, badge, skin }) => (
   <Box
     position="relative"
     flexShrink={0}
@@ -243,10 +244,13 @@ export const Podium = ({ children, bubble, avatarStyle, badge }) => (
       pl={{ base: 6, lg: 10 }}
       pr={{ base: 4, lg: 6 }}
       py={{ base: 4, lg: 6 }}
+      {...skin}
     >
-      <Box position="absolute" top={{ base: 3, lg: 5 }} right={{ base: 4, lg: 6 }} zIndex={1}>
-        {badge}
-      </Box>
+      {badge && (
+        <Box position="absolute" top={{ base: 3, lg: 5 }} right={{ base: 4, lg: 6 }} zIndex={1}>
+          {badge}
+        </Box>
+      )}
       {children}
     </Box>
   </Box>
@@ -359,6 +363,9 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
   const [active, setActive] = useState(0);
   const compact = useBreakpointValue({ base: true, lg: false }) ?? true;
   const { slot, aIn, aOut } = useMemo(() => timeline(p0), [p0]);
+  // Propuestas de ficha (?ficha=a | ?ficha=b). Sin parámetro: la ficha actual.
+  const [ficha] = useState(getFichaVariant);
+  const Info = ficha === "a" ? CaseInfoA : ficha === "b" ? CaseInfoB : CaseInfo;
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   // En mobile el progreso sigue al scroll nativo tal cual: el resorte suma cuadros de
@@ -405,8 +412,9 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
           gap={{ base: 3, lg: 10 }}
         >
           <Podium
+            skin={podiumSkin(ficha, c.glow)}
             badge={
-              <AnimatePresence mode="popLayout" initial={false}>
+              ficha ? null : <AnimatePresence mode="popLayout" initial={false}>
                 <MotionImage
                   key={c.slug}
                   src={c.crest}
@@ -447,7 +455,7 @@ export const DestacadosScroller = ({ p0 = 0.16, phones, stageVars, staticPhone }
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease }}
                 >
-                  <CaseInfo c={c} index={active} onOpen={open} compact={compact} />
+                  <Info c={c} index={active} onOpen={open} compact={compact} />
                 </MotionBox>
               </AnimatePresence>
             </Box>

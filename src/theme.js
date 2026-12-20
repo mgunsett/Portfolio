@@ -23,6 +23,8 @@ const theme = extendTheme({
     background: "#0B0B0B",
     surface: "#111111",
     grey: "#686666",
+    // Bronce cálido: final del degradé dorado (títulos y bordes premium).
+    bronze: "#C9A27A",
     modalbg: "#faf4e5d8",
     // Naranja de marca de LED Sports (isotipo del logo). Solo para su presencia.
     ledOrange: "#F5A00F",
