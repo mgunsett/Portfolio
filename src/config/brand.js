@@ -9,6 +9,7 @@
  */
 export const BRAND = {
   person: "Matías Gunsett",
+  name_first: "Matías",
 
   // ← Nombre de la sub-marca. Ej: "Player Page", "Dorsal", "Ficha 10".
   // Mientras sea null, el sitio se presenta solo con el nombre personal.

@@ -12,20 +12,6 @@ import ProyectosHeader from "./ProyectosHeader";
 import { EASE, LEAD, PROJECTS, TOTAL, YEAR_RANGE } from "./proyectosContent";
 import { useProjectModal } from "./useProjectModal";
 
-/**
- * Opción B · "Índice".
- *
- * Editorial y tipográfica: los proyectos como un índice de revista, con el
- * nombre en Syne a gran escala. La interacción es la protagonista: al pasar
- * el mouse, la fila se llena de verde de abajo hacia arriba y la captura del
- * sitio aparece flotando junto al cursor (lo sigue con resorte y se inclina
- * con la velocidad). Las demás filas se apagan para dejar un solo foco.
- *
- * - Teclado: el foco hace lo mismo que el hover y la captura se ancla a la fila.
- * - Touch (sin hover): cada fila muestra su miniatura; el tap abre el modal.
- * - prefers-reduced-motion: sin seguimiento ni inclinación; fundidos simples.
- */
-
 const PREVIEW_W = { lg: 360, xl: 400 };
 
 const ProyectosB = ({ number = "03" }) => {
@@ -104,7 +90,7 @@ const ProyectosB = ({ number = "03" }) => {
             templateColumns={{ base: "1fr", lg: "1fr 1fr" }}
             gap={{ base: 6, lg: 12 }}
             alignItems="end"
-            mb={{ base: 10, md: 14 }}
+            mb={{ base: 10, md: 20 }}
             px={{ base: 2, md: 0 }}
           >
             <ProyectosHeader number={number} />
@@ -112,9 +98,7 @@ const ProyectosB = ({ number = "03" }) => {
               <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={muted} maxW="52ch">
                 {LEAD}
               </Text>
-              <Text fontFamily="mono" fontSize="xs" letterSpacing="0.08em" color={accent} mt={4}>
-                {String(TOTAL).padStart(2, "0")} proyectos · {YEAR_RANGE}
-              </Text>
+             
             </Box>
           </Grid>
 
@@ -178,13 +162,13 @@ const ProyectosB = ({ number = "03" }) => {
                       >
                         {/* Mobile: índice, categoría y año en una línea */}
                         <Flex gridArea="meta" display={{ base: "flex", lg: "none" }} gap={2} fontFamily="mono" fontSize="11px" color={on ? "yellow" : accent} minW={0}>
-                          <Text as="span">{p.index}</Text>
+                          <Text as="span">›</Text>
                           <Text as="span" noOfLines={1}>· {p.category}</Text>
                           <Text as="span" flexShrink={0}>· {p.year}</Text>
                         </Flex>
 
                         <Text gridArea="idx" display={{ base: "none", lg: "block" }} fontFamily="mono" fontSize="sm" color={on ? "yellow" : accent}>
-                          {p.index}
+                          ›
                         </Text>
 
                         <Text

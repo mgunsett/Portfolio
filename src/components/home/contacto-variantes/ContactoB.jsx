@@ -87,8 +87,8 @@ const BigMail = ({ canHover, reduce, colors }) => {
   return (
     <Box>
       <Flex justify="space-between" align="baseline" gap={4} mb={3} px={{ base: 2, md: 0 }} fontFamily="mono" fontSize={{ base: "xs", md: "sm" }} color={colors.accent}>
-        <Text as="span">01 · Mail</Text>
-        <Text as="span" color={colors.muted} display={{ base: "none", sm: "inline" }}>la vía más directa</Text>
+        <Text as="span">· Mail</Text>
+        <Text as="span" color={colors.muted} display={{ base: "none", sm: "inline" }}>Primera charla sin costo</Text>
       </Flex>
       <chakra.button
         ref={ref}
@@ -165,7 +165,7 @@ const BigMail = ({ canHover, reduce, colors }) => {
       <VisuallyHidden id="contacto-b-mail-hint">Copia el mail al portapapeles</VisuallyHidden>
       <VisuallyHidden aria-live="polite">{copied ? "Mail copiado al portapapeles" : failed ? "No se pudo copiar el mail" : ""}</VisuallyHidden>
 
-      <Flex mt={3} px={{ base: 2, md: 0 }} justify="space-between" align="center" wrap="wrap" columnGap={4}>
+      <Flex mt={3} px={{ base: 2, md: 0 }} justify="flex-end" align="center" wrap="wrap" columnGap={4}>
         <chakra.a
           href={mailtoLink(MAIL_SUBJECT, MAIL_BODY)}
           onClick={() => trackEmail("contacto")}
@@ -185,7 +185,7 @@ const BigMail = ({ canHover, reduce, colors }) => {
           O abrilo en tu app de mail
           <FiArrowUpRight aria-hidden="true" />
         </chakra.a>
-        <Text fontFamily="mono" fontSize="xs" color={colors.muted}>{FIRST_TALK.toLowerCase()}</Text>
+        
       </Flex>
     </Box>
   );
@@ -380,9 +380,7 @@ const ContactoB = ({ number = "04" }) => {
             px={{ base: 2, md: 0 }}
           >
             <ContactoHeader number={number} />
-            <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={colors.muted} maxW="52ch">
-              {LEAD}
-            </Text>
+            
           </Grid>
 
           <MotionBox {...reveal()}>
@@ -391,8 +389,8 @@ const ContactoB = ({ number = "04" }) => {
 
           <MotionBox {...reveal(0.1)} mt={{ base: 14, md: 20 }}>
             <Flex justify="space-between" align="baseline" gap={4} mb={3} px={{ base: 2, md: 0 }} fontFamily="mono" fontSize={{ base: "xs", md: "sm" }} color={colors.accent}>
-              <Text as="h3" fontFamily="mono" fontSize="inherit" fontWeight="400">02 · Otras vías</Text>
-              <Text as="span" color={colors.muted} display={{ base: "none", sm: "inline" }}>{String(CHANNELS.length).padStart(2, "0")} canales</Text>
+              <Text as="h3" fontFamily="mono" fontSize="inherit" fontWeight="400">· Otras vías</Text>
+
             </Flex>
             <Box as="ul" listStyleType="none" m={0} p={0} borderBottom="1px solid" borderColor={colors.line} onPointerLeave={() => setActive(null)}>
               {CHANNELS.map((ch) => (

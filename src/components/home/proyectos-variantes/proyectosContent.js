@@ -5,7 +5,7 @@ export const TITLE = ["Proyectos", "en producción"];
 
 /** Bajada original de la sección (sin cambios). */
 export const LEAD =
-  "Landing pages, E-commerce, plataformas y sitios corporativos. El respaldo técnico detrás de cada web: bases de datos, autenticación, pasarelas de pago y paneles de administración.";
+  "Landing pages, E-commerce, plataformas, sitios corporativos y paneles de administración.";
 
 export const EASE = [0.22, 1, 0.36, 1];
 

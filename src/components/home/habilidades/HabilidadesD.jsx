@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Box, Flex, Grid, Image, Text, VisuallyHidden, useBreakpointValue, useColorModeValue } from "@chakra-ui/react";
+import { Box, Flex, Grid, Image, Text, VisuallyHidden, chakra, useBreakpointValue, useColorModeValue } from "@chakra-ui/react";
 import {
   AnimatePresence, MotionConfig, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform,
 } from "framer-motion";
@@ -7,25 +7,8 @@ import { MotionBox } from "../../ui/Motion";
 import HabilidadesHeader from "./HabilidadesHeader";
 import { ALL_ITEMS, EASE, GROUPS, LEAD, TOTAL } from "./habilidadesContent";
 
-/**
- * Opción D · "Import".
- *
- * Sigue la línea del hero C (escena fijada con scroll) y de la terminal del
- * Perfil, pero con otro objeto de código: un editor con `stack.js`. Al bajar,
- * la escena queda fija y cada herramienta se "importa" en su línea, una por
- * una. A la derecha, la tarjeta verde de marca es el render de ese archivo:
- * la herramienta recién importada aparece en grande y su baldosa se enciende
- * en la grilla de su área. La barra de estado del editor y la barra lateral
- * acompañan el progreso (como el `pnpm add` de un proyecto).
- *
- * - Desktop (lg+): escena fijada (sticky) durante el recorrido.
- * - Mobile/tablet: sin fijar; el mismo progreso avanza con el scroll de la
- *   sección mientras el editor y la tarjeta pasan por la pantalla.
- * - prefers-reduced-motion: todo importado de entrada, sin animaciones.
- *
- * El editor y la tarjeta son decorativos (aria-hidden): el stack completo está
- * en una lista para lectores de pantalla.
- */
+
+const ChakraButton = chakra.button;
 
 /** Nombre de cada herramienta como identificador de JS. */
 const IDENT = { node: "Node", js: "JavaScript", react: "React", chakra: "ChakraUI", api: "ApiRest" };
@@ -38,6 +21,9 @@ const MODULE = { frontend: "front-end", backend: "backend", herramientas: "herra
 const START = 0.05;
 const END = 0.88;
 const DONE = 0.93;
+
+// Alto que tapa la barra de navegación flotante (px, se compara con getBoundingClientRect).
+const NAV_CLEARANCE = 80;
 
 const countFrom = (p) => {
   if (p < START) return 0;
@@ -256,10 +242,31 @@ const Editor = ({ count, done, animate }) => {
   );
 };
 
-/** Baldosa de una herramienta en la tarjeta verde: apagada hasta importarse. */
-const Tile = ({ item, on, latest }) => (
-  <Flex direction="column" align="center" gap={1.5} minW={0}>
+/**
+ * Baldosa de una herramienta en la tarjeta verde: apagada hasta importarse.
+ * Con el stack completo (`ready`) es un botón que muestra su detalle arriba.
+ */
+const Tile = ({ item, on, current, ready, onSelect }) => (
+  <ChakraButton
+    type="button"
+    disabled={!ready}
+    aria-pressed={ready ? current : undefined}
+    onClick={() => onSelect(item.id)}
+    display="flex"
+    flexDirection="column"
+    alignItems="center"
+    gap={1.5}
+    minW={0}
+    borderRadius="xl"
+    cursor={ready ? "pointer" : "default"}
+    sx={{ touchAction: "manipulation" }}
+    _hover={ready ? { "& > [data-tile]": { transform: "translateY(-3px)" } } : undefined}
+    _active={ready ? { "& > [data-tile]": { transform: "scale(0.95)" } } : undefined}
+    _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "4px" }}
+  >
     <Flex
+      as="span"
+      data-tile=""
       align="center"
       justify="center"
       w="100%"
@@ -269,8 +276,8 @@ const Tile = ({ item, on, latest }) => (
       bg={on ? "rgba(248,246,241,0.94)" : "rgba(248,246,241,0.06)"}
       border="1px dashed"
       borderColor={on ? "transparent" : "rgba(248,246,241,0.28)"}
-      boxShadow={latest ? "0 0 0 2px #E8D5A3, 0 10px 24px -8px rgba(0,0,0,0.5)" : "none"}
-      transform={latest ? "translateY(-3px)" : "none"}
+      boxShadow={current ? "0 0 0 2px #E8D5A3, 0 10px 24px -8px rgba(0,0,0,0.5)" : "none"}
+      transform={current ? "translateY(-3px)" : "none"}
       transition="all 0.35s cubic-bezier(0.22,1,0.36,1)"
       p="18%"
     >
@@ -288,6 +295,7 @@ const Tile = ({ item, on, latest }) => (
       />
     </Flex>
     <Text
+      as="span"
       fontFamily="space"
       fontSize={{ base: "10px", md: "11px" }}
       lineHeight="1.15"
@@ -298,15 +306,32 @@ const Tile = ({ item, on, latest }) => (
     >
       {item.name}
     </Text>
-  </Flex>
+  </ChakraButton>
 );
 
-/** Tarjeta verde: el "render" del archivo. */
-const RenderCard = ({ count, done, animate }) => {
-  const latest = count > 0 ? ALL_ITEMS[count - 1] : null;
+/**
+ * Tarjeta verde: el "render" del archivo. Arriba muestra la última herramienta
+ * importada o, con el stack completo, la que se elige en la grilla.
+ */
+const RenderCard = ({ count, done, animate, selectedId, onSelect }) => {
+  const detailRef = useRef(null);
+  const ready = count === TOTAL;
+  const picked = ready ? ALL_ITEMS.findIndex((it) => it.id === selectedId) : -1;
+  const index = picked >= 0 ? picked : count - 1;
+  const latest = index >= 0 ? ALL_ITEMS[index] : null;
+
+  const select = (id) => {
+    onSelect(id);
+    // En el celular la tarjeta puede ser más alta que la pantalla: se sube hasta el detalle.
+    const el = detailRef.current;
+    if (el && el.getBoundingClientRect().top < NAV_CLEARANCE) {
+      el.scrollIntoView({ block: "start", behavior: animate ? "smooth" : "auto" });
+    }
+  };
 
   return (
     <Flex
+      aria-hidden={ready ? undefined : true}
       direction="column"
       h="100%"
       borderRadius={{ base: "2xl", md: "3xl" }}
@@ -319,11 +344,11 @@ const RenderCard = ({ count, done, animate }) => {
       {/* Cabecera */}
       <Flex position="relative" justify="space-between" align="center" fontFamily="mono" fontSize="xs" mb={{ base: 4, lg: "2.2vh" }}>
         <Text as="span" color="yellow">{"<Stack />"}</Text>
-        <Text as="span" color="rgba(248,246,241,0.8)">{done ? "render ✓" : "render"}</Text>
+        <Text as="span" color="rgba(248,246,241,0.8)">{done ? "✓ tocá una herramienta" : "render"}</Text>
       </Flex>
 
-      {/* Última herramienta importada */}
-      <Box position="relative" minH={{ base: "84px", lg: "min(96px, 11vh)" }} mb={{ base: 4, lg: "2.4vh" }}>
+      {/* Detalle: última importada o elegida */}
+      <Box ref={detailRef} scrollMarginTop={24} aria-live={selectedId ? "polite" : "off"} position="relative" minH={{ base: "84px", lg: "min(96px, 11vh)" }} mb={{ base: 4, lg: "2.4vh" }}>
         <AnimatePresence mode="wait" initial={false}>
           {latest ? (
             <MotionBox
@@ -350,7 +375,7 @@ const RenderCard = ({ count, done, animate }) => {
               </Flex>
               <Box minW={0}>
                 <Text fontFamily="mono" fontSize="xs" color="yellow" mb={1}>
-                  {String(count).padStart(2, "0")} · {latest.groupTitle}
+                  {String(index + 1).padStart(2, "0")} · {latest.groupTitle}
                 </Text>
                 <Text fontFamily="heading" fontWeight="700" fontSize={{ base: "2xl", md: "3xl" }} lineHeight="1" letterSpacing="-0.01em">
                   {latest.name}
@@ -407,7 +432,14 @@ const RenderCard = ({ count, done, animate }) => {
               </Flex>
               <Grid templateColumns="repeat(5, 1fr)" gap={{ base: 2, md: 3 }}>
                 {g.items.map((it, i) => (
-                  <Tile key={it.id} item={it} on={i < shown} latest={!done && latest?.id === it.id} />
+                  <Tile
+                    key={it.id}
+                    item={it}
+                    on={i < shown}
+                    current={latest?.id === it.id}
+                    ready={ready}
+                    onSelect={select}
+                  />
                 ))}
               </Grid>
             </Box>
@@ -423,7 +455,7 @@ const CARD_REVEAL = {
   show: { clipPath: "inset(0% 0% 0% 0% round 24px)" },
 };
 
-/** Lista completa para lectores de pantalla (la escena es decorativa). */
+/** Lista completa para lectores de pantalla (el editor es decorativo). */
 const A11yList = () => (
   <VisuallyHidden as="div">
     {GROUPS.map((g) => (
@@ -457,14 +489,24 @@ const HabilidadesD = ({ number = "02" }) => {
 
   const [step, setStep] = useState(0);
   const [doneState, setDoneState] = useState(false);
+  const [latched, setLatched] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
   useMotionValueEvent(progress, "change", (v) => {
     const c = countFrom(v);
     setStep((prev) => (prev === c ? prev : c));
     setDoneState(v >= DONE);
+    if (pinned) {
+      // Al volver hacia atrás el scroll retoma el control del detalle.
+      if (c < TOTAL) setSelectedId(null);
+    } else if (v >= DONE) {
+      setLatched(true);
+    }
   });
 
-  const count = reduce ? TOTAL : step;
-  const done = reduce ? true : doneState && count === TOTAL;
+  // Sin escena fijada, una vez completo queda completo: si no, subir a ver el detalle lo desarmaría.
+  const complete = reduce || (!pinned && latched);
+  const count = complete ? TOTAL : step;
+  const done = complete || (doneState && count === TOTAL);
   const animate = !reduce;
 
   // Tarjeta verde: se "abre" de abajo hacia arriba mientras la escena llega a fijarse (como la del hero C).
@@ -499,8 +541,9 @@ const HabilidadesD = ({ number = "02" }) => {
           <Box maxW="3xl" mx="auto">
             <Box px={{ base: 2, md: 0 }} mb={{ base: 8, md: 10 }}>{intro}</Box>
             <A11yList />
-            <Flex ref={flowRef} direction="column" gap={{ base: 4, md: 5 }} aria-hidden="true">
+            <Flex ref={flowRef} direction="column" gap={{ base: 4, md: 5 }}>
               <MotionBox
+                aria-hidden="true"
                 initial={animate ? { opacity: 0, y: 30 } : false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
@@ -511,7 +554,7 @@ const HabilidadesD = ({ number = "02" }) => {
               {/* El observer va en el contenedor: con clip-path el propio elemento no "intersecta". */}
               <MotionBox initial={animate ? "hidden" : false} whileInView="show" viewport={{ once: true, amount: 0.1 }}>
                 <MotionBox variants={CARD_REVEAL} transition={{ duration: 0.9, ease: EASE }}>
-                  <RenderCard count={count} done={done} animate={animate} />
+                  <RenderCard count={count} done={done} animate={animate} selectedId={selectedId} onSelect={setSelectedId} />
                 </MotionBox>
               </MotionBox>
             </Flex>
@@ -540,8 +583,8 @@ const HabilidadesD = ({ number = "02" }) => {
                   <Editor count={count} done={done} animate={animate} />
                 </Box>
               </Flex>
-              <MotionBox h="100%" minH={0} aria-hidden="true" style={{ clipPath, WebkitClipPath: clipPath }}>
-                <RenderCard count={count} done={done} animate={animate} />
+              <MotionBox h="100%" minH={0} style={{ clipPath, WebkitClipPath: clipPath }}>
+                <RenderCard count={count} done={done} animate={animate} selectedId={selectedId} onSelect={setSelectedId} />
               </MotionBox>
             </Grid>
 

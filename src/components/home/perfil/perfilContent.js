@@ -64,9 +64,9 @@ export const PILLARS = [
 
 /** Alianza (textos de sportfolio/partners/alliance.js). */
 export const PARTNER = BRAND.partner;
-export const ALLIANCE_TAGLINE = `${BRAND.partner.name} pone el contenido; yo construyo la web.`; // adaptado de TAGLINE
+export const ALLIANCE_TAGLINE = `Creando para ${BRAND.partner.name} la web de cada profesional, agencia ó club.`; // adaptado de TAGLINE
 export const ALLIANCE_SPLIT = [
-  { who: BRAND.person, role: "Diseño y web" },
+  { who: BRAND.name_first, role: "Diseño y web" },
   { who: BRAND.partner.name, role: "Marca y contenido" },
 ];
 

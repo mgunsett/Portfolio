@@ -10,6 +10,10 @@ import {
 import { BRAND, mailtoLink } from "../../../config/brand";
 import { STEPS } from "../../sportfolio/servicio/steps";
 import { scrollToSection } from "../../../utils/scrollToSection";
+import { J, Out, Row } from "./TerminalParts";
+import { T } from "./terminalTheme";
+import { ColonOut, DiosOut } from "./SecretOutputs";
+import { findSecret } from "./secretCommands";
 
 const ChakraButton = chakra.button;
 
@@ -36,17 +40,6 @@ const ALIASES = {
 
 const TYPE_SPEED = 0.03;
 
-/* Colores de la terminal (siempre oscura). */
-const T = {
-  bg: "surface",
-  bar: "#161616",
-  text: "beige",
-  dim: "whiteAlpha.700",
-  key: "greenSoft",
-  str: "yellow",
-  line: "whiteAlpha.200",
-};
-
 /** El comando se tipea letra por letra (solo visual; el lector oye el texto entero). */
 const TypedCommand = ({ text, reduce }) => (
   <Flex fontFamily="mono" fontSize={{ base: "sm", md: "md" }} align="center" wrap="wrap" mb={4}>
@@ -72,25 +65,6 @@ const TypedCommand = ({ text, reduce }) => (
           ))}
     </Box>
   </Flex>
-);
-
-/** Bloque de salida que aparece cuando termina de tipearse el comando. */
-const Out = ({ delay = 0, children, ...props }) => (
-  <MotionBox
-    initial={{ opacity: 0, y: 6 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.35, ease: EASE, delay }}
-    {...props}
-  >
-    {children}
-  </MotionBox>
-);
-
-const Row = ({ k, children }) => (
-  <Grid templateColumns={{ base: "1fr", sm: "8.5rem 1fr" }} columnGap={4} rowGap={0.5} py={1.5} borderTop="1px dashed" borderColor={T.line}>
-    <Text fontFamily="mono" fontSize="sm" color={T.key}>{k}</Text>
-    <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={T.text} fontWeight="500">{children}</Text>
-  </Grid>
 );
 
 const WhoamiOut = ({ d }) => (
@@ -188,8 +162,6 @@ const StackOut = ({ d }) => (
     </ChakraButton>
   </Out>
 );
-
-const J = ({ children, c = T.text }) => <Text as="span" color={c}>{children}</Text>;
 
 const AllianceOut = ({ d }) => (
   <Box>
@@ -307,8 +279,10 @@ const ProfessionalProfileD = ({ number = "01" }) => {
     const raw = draft.trim();
     if (!raw) return;
     const key = raw.toLowerCase();
+    const secret = findSecret(raw);
     if (key === "clear") run("whoami", "whoami");
     else if (ALIASES[key]) run(ALIASES[key], raw);
+    else if (secret) run(secret, raw);
     else setView((v) => ({ id: "error", cmd: raw, n: v.n + 1 }));
     setDraft("");
   };
@@ -478,6 +452,8 @@ const ProfessionalProfileD = ({ number = "01" }) => {
                   {view.id === "stack" && <StackOut d={d} />}
                   {view.id === "alianza" && <AllianceOut d={d} />}
                   {view.id === "help" && <HelpOut d={d} onRun={(id) => run(id)} />}
+                  {view.id === "colon" && <ColonOut d={d} />}
+                  {view.id === "dios" && <DiosOut d={d} />}
                   {view.id === "error" && <ErrorOut d={d} cmd={view.cmd} />}
                 </MotionBox>
               </AnimatePresence>
