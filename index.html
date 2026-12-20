@@ -47,9 +47,9 @@
       .mpl-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       .mpl-skip kbd { font-family: inherit; font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
       /* Terminal: el command, una barra de carga y, al final, la bienvenida. */
-      .mpl-term { position: absolute; z-index: 3; left: 5vw; right: 5vw; top: 8svh; border-radius: 14px; overflow: hidden;
+      .mpl-term { position: absolute; z-index: 3; left: 5vw; right: 5vw; top: max(6svh, 52px); border-radius: 14px; overflow: hidden;
         border: 1px solid var(--line); background: var(--term); box-shadow: 0 24px 60px rgba(0,0,0,.35);
-        font: 14px/1.6 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--muted); opacity: 0; }
+        font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--muted); opacity: 0; }
       #mg-pl { --term: #121212; --termbar: #1a1a1a; }
       #mg-pl[data-theme="light"] { --term: #FFFDF8; --termbar: #EEE8DC; }
       .mpl-term-top { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--termbar); border-bottom: 1px solid var(--line); }
@@ -57,7 +57,7 @@
       .mpl-term-top i:nth-child(2) { background: #febc2e; }
       .mpl-term-top i:nth-child(3) { background: #28c840; }
       .mpl-term-top span { flex: 1; text-align: center; font-size: 12px; margin-right: 44px; opacity: .8; }
-      .mpl-term-body { padding: 16px 18px 20px; }
+      .mpl-term-body { padding: 12px 14px 16px; }
       .mpl-term-body p { margin: 0; white-space: nowrap; }
       .mpl-pr { color: var(--accent); margin-right: .6ch; }
       .mpl-cur { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.18em; margin-left: 2px; background: var(--accent);
@@ -67,12 +67,11 @@
       .mpl-spin { color: var(--accent); width: 1ch; }
       .mpl-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
       .mpl-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
-      .mpl-welcome { margin-top: 18px !important; min-height: 1.15em; white-space: normal !important; color: var(--fg);
-        font: 700 clamp(24px, 6.6vw, 34px)/1.15 "Syne", system-ui, sans-serif; letter-spacing: -.01em; }
+      .mpl-welcome { margin-top: 12px !important; min-height: 1.15em; white-space: normal !important; color: var(--fg);
+        font: 700 clamp(22px, 6vw, 30px)/1.15 "Syne", system-ui, sans-serif; letter-spacing: -.01em; }
       .mpl-welcome em { font-style: normal; color: var(--accent); }
       .mpl-sub { margin-top: 8px !important; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); opacity: 0; }
-      .mpl-ring { position: absolute; inset: 0; z-index: 4; background: var(--accent); opacity: 0; pointer-events: none; }
-      .mpl-glow { position: absolute; left: var(--cx); bottom: 6vh; width: min(92vh, 120vw); aspect-ratio: 1; translate: -50% 20%;
+            .mpl-glow { position: absolute; left: var(--cx); bottom: 6vh; width: min(92vh, 120vw); aspect-ratio: 1; translate: -50% 20%;
         border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 62%); pointer-events: none; opacity: 0; }
       .mpl-floor { position: absolute; left: var(--cx); bottom: 7vh; width: min(46vh, 70vw); height: 4.5vh; translate: -50% 50%;
         border-radius: 50%; background: radial-gradient(closest-side, var(--shadow), transparent); pointer-events: none; opacity: 0; }
@@ -83,10 +82,10 @@
       .mpl-pose[data-pose="0"] img { animation-duration: 3.2s; }
       .mpl-pose.is-bust img { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
       @keyframes mpl-breathe { 50% { transform: scale(1.012, 1.018); } }
-      .mpl-pose[data-pose="0"] { --mx: 45.3%; --my: 32.3%; --ar: 520/823; --h: min(58svh, 140vw); --b: 6svh; }
-      .mpl-pose[data-pose="1"] { --mx: 62%; --my: 35%; --ar: 282/680; --h: min(64svh, 200vw); --b: 6svh; }
-      .mpl-pose[data-pose="2"] { --mx: 26%; --my: 47%; --ar: 578/680; --h: min(66svh, 136vw); --b: 0px; }
-      .mpl-pose[data-pose="3"] { --mx: 29%; --my: 47%; --ar: 577/680; --h: min(66svh, 136vw); --b: 0px; }
+      .mpl-pose[data-pose="0"] { --mx: 45.3%; --my: 32.3%; --ar: 520/823; --h: min(52svh, 140vw); --b: 5svh; }
+      .mpl-pose[data-pose="1"] { --mx: 62%; --my: 35%; --ar: 282/680; --h: min(56svh, 200vw); --b: 5svh; }
+      .mpl-pose[data-pose="2"] { --mx: 26%; --my: 47%; --ar: 578/680; --h: min(56svh, 124vw); --b: 0px; }
+      .mpl-pose[data-pose="3"] { --mx: 29%; --my: 47%; --ar: 577/680; --h: min(56svh, 124vw); --b: 0px; }
       .mpl-steam { position: absolute; left: var(--mx); top: var(--my); width: 13%; aspect-ratio: 1 / 1.6; translate: -50% -100%; }
       .mpl-pose[data-pose="0"] .mpl-steam { width: 12%; }
       .mpl-pose[data-pose="0"] .mpl-steam path { stroke: rgba(150,146,138,.7); } /* se lee sobre la remera blanca */
@@ -96,10 +95,16 @@
       .mpl-steam path:nth-child(3) { animation-delay: 1.1s; }
       @keyframes mpl-steam { 0% { opacity: 0; transform: translateY(18%) scaleX(.7); } 30% { opacity: 1; }
         100% { opacity: 0; transform: translateY(-38%) scaleX(1.25); } }
+      @media (max-width: 47.99em) and (max-height: 720px) {
+        .mpl-pose[data-pose="0"] { --h: 46svh; } .mpl-pose[data-pose="1"] { --h: 50svh; }
+        .mpl-pose[data-pose="2"], .mpl-pose[data-pose="3"] { --h: 48svh; }
+      }
       @media (min-width: 48em) {
         #mg-pl { --cx: 66%; }
         .mpl-term { left: 6vw; right: auto; top: 50%; translate: 0 -50%; width: min(38vw, 560px); }
+        .mpl-term { font-size: 14px; }
         .mpl-term-body { padding: 22px 26px 28px; }
+        .mpl-welcome { margin-top: 18px !important; }
         .mpl-welcome { font-size: clamp(30px, 2.8vw, 44px); }
         .mpl-pose[data-pose="0"] { --h: 68vh; --b: 8vh; }
         .mpl-pose[data-pose="1"] { --h: 76vh; --b: 8vh; }
@@ -119,7 +124,6 @@
     <div id="mg-pl" hidden role="status" aria-label="Cargando el sitio">
       <div class="mpl-glow" aria-hidden="true"></div>
       <div class="mpl-floor" aria-hidden="true"></div>
-      <div class="mpl-ring" aria-hidden="true"></div>
       <div class="mpl-pose" data-pose="0"><img data-src="/preloader/sentado-gamer.webp" alt="" draggable="false" width="520" height="823" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
       <div class="mpl-pose" data-pose="1"><img data-src="/preloader/cebando.webp" alt="" draggable="false" width="282" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
       <div class="mpl-pose is-bust" data-pose="2"><img data-src="/preloader/tomando.webp" alt="" draggable="false" width="578" height="680" /><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/></svg></div>
@@ -159,10 +163,10 @@
         /* Tiempos (ms). Escenas: 0 sentado en la silla gamer → 1 se levanta y ceba
            → 2 la cámara se acerca y toma
            → 3 te ofrece el mate. */
-        var T = { in0: [0, 600], x01: [1620, 2220], x12: [3320, 3920], x23: [5020, 5490], hold: 6550, reveal: 720 };
+        var T = { in0: [0, 540], x01: [1460, 2000], x12: [2990, 3530], x23: [4520, 4940], hold: 5900, reveal: 1300 };
         /* Terminal (ms): tipea el comando, carga, y escribe la bienvenida. */
-        var TT = { box: [0, 400], cmd: [350, 1000], load: [1100, 5000], hello: [5150, 5900], sub: [5900, 6250] };
-        var MOUNT_BEFORE = 800; // React monta un poco antes de la revelación
+        var TT = { box: [0, 360], cmd: [300, 900], load: [1000, 4500], hello: [4600, 5250], sub: [5250, 5550] };
+        var MOUNT_BEFORE = 900; // React monta un poco antes de la revelación
 
         var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
         var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
@@ -174,7 +178,7 @@
         var qa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
 
         var floor = q(".mpl-floor"), glow = q(".mpl-glow");
-        var poses = qa(".mpl-pose"), ring = q(".mpl-ring");
+        var poses = qa(".mpl-pose"), skip = q(".mpl-skip");
         var imgs = qa("img[data-src]");
         var term = q(".mpl-term"), cmd = q(".mpl-cmd"), cur = q(".mpl-cur"), spin = q(".mpl-spin");
         var bar = q(".mpl-bar i"), hello = q(".mpl-welcome"), subEl = q(".mpl-sub");
@@ -208,6 +212,8 @@
           done = true;
           cancelAnimationFrame(raf);
           mountResolve();
+          var appEl = document.getElementById("root");
+          if (appEl) { appEl.style.transform = ""; appEl.style.transformOrigin = ""; }
           window.removeEventListener("keydown", onKey);
           document.documentElement.style.overflow = "";
           if (fade) { root.classList.add("is-leaving"); setTimeout(function () { root.remove(); }, 340); }
@@ -256,19 +262,50 @@
           glow.style.transform = "scale(" + mix(.9, 1.2, x12) + ")";
           terminal(t);
         }
-        /* Revelación: un círculo se abre desde el mate y deja ver la web. */
-        function reveal(r) {
-          var box = poses[3].getBoundingClientRect();
-          var cx = box.left + box.width * .27, cy = box.top + box.height * .56;
-          var max = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
-          var k = inOut(r), rad = mix(0, max, k), w = mix(10, 3, k);
-          var at = "circle at " + cx + "px " + cy + "px, transparent " + rad + "px, ";
-          var m = "radial-gradient(" + at + "#000 " + (rad + 1.5) + "px)";
-          var band = "radial-gradient(" + at + "#000 " + (rad + 1) + "px, #000 " + (rad + w) + "px, transparent " + (rad + w + 1) + "px)";
+        /* Revelación: la terminal "abre el navegador". Su ventana se vuelve un
+           monitor con la web real (ya montada detrás), que se enciende y después
+           crece hasta ocupar toda la pantalla. El hueco es una máscara de dos
+           capas (todo menos un rectángulo) sobre la pantalla de carga. */
+        var body = q(".mpl-term-body"), app = document.getElementById("root"), from = null, BAR = 0;
+        function hole(x, y, w, h) {
+          var m = "linear-gradient(#000, #000), linear-gradient(#000, #000)";
+          var sz = "100% 100%, " + w.toFixed(1) + "px " + h.toFixed(1) + "px";
+          var pos = "0 0, " + x.toFixed(1) + "px " + y.toFixed(1) + "px";
           root.style.webkitMaskImage = m; root.style.maskImage = m;
-          ring.style.opacity = r > 0 && r < 1 ? 1 : 0;
-          ring.style.webkitMaskImage = band; ring.style.maskImage = band;
-          poses[3].style.transform = "scale(" + (1.05 + .2 * k) + ")";
+          root.style.webkitMaskSize = sz; root.style.maskSize = sz;
+          root.style.webkitMaskPosition = pos; root.style.maskPosition = pos;
+          root.style.webkitMaskRepeat = "no-repeat"; root.style.maskRepeat = "no-repeat";
+          root.style.webkitMaskComposite = "xor"; root.style.maskComposite = "exclude";
+        }
+        function reveal(r) {
+          if (!from) {
+            var tb = term.getBoundingClientRect(), bb = body.getBoundingClientRect();
+            BAR = bb.top - tb.top;
+            from = { x: bb.left, y: bb.top, w: bb.width, h: bb.height };
+            /* Desde acá la ventana se mueve en px: se suelta del layout. */
+            term.style.cssText += ";translate:none;right:auto;margin:0;border-radius:12px;left:" + tb.left + "px;top:" + tb.top + "px;width:" + tb.width + "px;height:" + tb.height + "px";
+            q(".mpl-term-title").textContent = sport ? "matiasgunsett.com/sportfolio" : "matiasgunsett.com";
+          }
+          /* 1 · se apaga el texto y el monitor "se enciende" desde una línea. */
+          var off = seg(r, 0, .14), on = outCubic(seg(r, .1, .38));
+          body.style.opacity = (1 - off).toFixed(3);
+          var hh = Math.max(2, from.h * on);
+          /* 2 · la ventana crece hasta la pantalla completa. */
+          var g = inOut(seg(r, .44, 1));
+          var x = mix(from.x, 0, g), y = mix(from.y + (from.h - hh) / 2, 0, g);
+          var w = mix(from.w, innerWidth, g), h = mix(hh, innerHeight, g);
+          if (on > 0) hole(x, y, w, h);
+          /* La web real se ve en miniatura dentro del monitor y crece con él. */
+          if (app) {
+            var k = w / innerWidth;
+            app.style.transformOrigin = "0 0";
+            app.style.transform = g >= 1 ? "" : "translate(" + x.toFixed(1) + "px," + (mix(from.y, 0, g)).toFixed(1) + "px) scale(" + k.toFixed(4) + ")";
+          }
+          term.style.left = (x - 1) + "px"; term.style.width = (w + 2) + "px";
+          term.style.top = (mix(from.y, 0, g) - BAR - 1) + "px"; term.style.height = (mix(from.h, innerHeight, g) + BAR + 2) + "px";
+          var fade = (1 - seg(r, .4, .8)).toFixed(3);
+          poses[3].style.opacity = fade; glow.style.opacity = fade; skip.style.opacity = fade;
+          poses[3].style.transform = "scale(" + mix(1.05, .98, seg(r, .4, .8)) + ")";
         }
 
         if (reduce) {
