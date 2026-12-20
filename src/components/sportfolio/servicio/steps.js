@@ -15,6 +15,7 @@ export const STEPS = [
     say: "Primera charla: ¿qué quieres lograr con tu web?",
     ask: "Quiero mi web. ¿Por dónde arrancamos?",
     checklist: ["Objetivo", "Material disponible", "A quién le habla"],
+    perfil: "Charla"
   },
   {
     n: "2",
@@ -23,6 +24,7 @@ export const STEPS = [
     text: "Propuesta visual alineada a la identidad del jugador: colores, tipografías y estructura de la historia.",
     say: "Le pongo tu identidad: colores, letras e historia.",
     ask: "¿Y cómo se va a ver?",
+    perfil: "Mockup y prototipo"
   },
   {
     n: "3",
@@ -31,6 +33,7 @@ export const STEPS = [
     text: "Construcción a medida, con foco en velocidad de carga y experiencia en el celular.",
     say: "La construyo a medida, pensada para cualquuier dispositivo.",
     ask: "¿Va a andar bien en el celular?",
+    perfil: "Desarrollo"
   },
   {
     n: "4",
@@ -39,6 +42,7 @@ export const STEPS = [
     text: "Salida en vivo, materiales listos para redes y seguimiento de las métricas de las primeras semanas.",
     say: "¡Sale a la cancha! Y con todo listo para tus redes.",
     ask: "¿Y cuándo la vemos en vivo?",
+    perfil: "A producción"
   },
 ];
 

@@ -2,22 +2,6 @@ import { Box, Flex, Image, Link, Spinner, Text } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
 import { trackLandingExterna } from "../../lib/analytics";
 
-/**
- * Sitio en vivo embebido.
- *
- * `viewportWidth` hace que el sitio se renderice a ese ancho de CSS y se
- * escale para entrar en el contenedor. Es lo que permite mostrar la landing a
- * un viewport de teléfono real (390px) en vez de al ancho que quede: sin esto,
- * un marco de 300px le da al sitio un viewport de 300px, más angosto que
- * cualquier celular, y muchos layouts se rompen ahí abajo. Sin `viewportWidth`
- * se conserva el comportamiento viejo de `zoom`.
- *
- * El overlay es un estado de carga, no un detector de errores: si el sitio
- * bloquea el embebido con X-Frame-Options o CSP frame-ancestors, el iframe
- * igual dispara `load` y no hay forma desde JS de distinguirlo de una carga
- * buena. Por eso la salida no es automática sino el link a abrirlo en una
- * pestaña, siempre visible mientras carga.
- */
 const LiveSiteFrame = ({ item, zoom, viewportWidth, caso, tipo, ...boxProps }) => {
   const containerRef = useRef(null);
   const iframeRef = useRef(null);

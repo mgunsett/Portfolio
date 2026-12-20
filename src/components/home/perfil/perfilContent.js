@@ -16,9 +16,9 @@ export const TITLE = ["Perfil", "Profesional"];
 /** Párrafo del perfil original, sin cambios. */
 export const INTRO =
   `Desarrollador front-end especializado en presencia digital para el deporte ` +
-  `profesional. Trabajo junto a ${BRAND.partner.name} y de forma directa con ` +
-  `jugadores y representantes, construyendo sitios que no son solo una tarjeta ` +
-  `de presentación: son una herramienta de difusión, negociación y marca personal.`;
+  `profesional. Trabajo para ${BRAND.partner.name} ,   de forma directa con ` +
+  `jugadores y agentes, construyendo sitios que no son solo una tarjeta ` +
+  `de presentación: sino una herramienta de difusión, negociación y marca personal.`;
 
 /**
  * Frase-manifiesto (opción A): recorte del párrafo original. `hl` marca las
@@ -33,7 +33,7 @@ export const MANIFESTO = [
 ];
 
 /** A quién ayuda (mismos actores que nombra Contacto). */
-export const AUDIENCE = ["Jugadores", "Representantes", "Clubes"];
+export const AUDIENCE = ["Jugadores", "Agentes", "Clubes"];
 
 /**
  * Cómo trabaja. Los textos salen de claimDev y de los pasos de /sportfolio

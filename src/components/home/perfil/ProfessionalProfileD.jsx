@@ -16,19 +16,6 @@ const ChakraButton = chakra.button;
 const ChakraLabel = chakra.label;
 const ChakraInput = chakra.input;
 
-/**
- * Opción D · "Terminal".
- *
- * El perfil como un objeto de código: una terminal con pestañas (whoami,
- * bio, proceso, alianza). El stack no va acá: vive en "02 · Habilidades", y el
- * comando `stack` lleva a esa sección. Cada pestaña "tipea" su comando y después
- * imprime la salida. Además se puede escribir el comando a mano en el prompt
- * (help, whoami, stack…): es la interacción protagonista.
- *
- * La terminal es siempre oscura (también en modo claro: es un objeto, y el
- * logo de LED Sports tiene texto blanco). Con prefers-reduced-motion el
- * comando aparece completo y sin cascada.
- */
 
 const TABS = [
   { id: "whoami", label: "whoami", cmd: "whoami" },
@@ -122,9 +109,9 @@ const WhoamiOut = ({ d }) => (
       </Flex>
     </Out>
     {[
-      ["especialidad", `${SPECIALTY} · ${SPECIALTY_BRAND}`],
+      ["especialidad", `${SPECIALTY} · Webs Agencias`],
       ["trabaja con", AUDIENCE.join(" · ")],
-      ["junto a", PARTNER.name],
+      ["para", PARTNER.name],
       ["contacto", <Link key="m" href={mailtoLink()} color={T.str} textDecoration="underline" textUnderlineOffset="3px" _focusVisible={{ outline: "2px solid", outlineColor: "yellow", outlineOffset: "2px" }}>{BRAND.email}</Link>],
       ["redes", SOCIALS.map(([label, href], j) => (
         <Box as="span" key={label}>
@@ -167,9 +154,10 @@ const ProcessOut = ({ d }) => (
           <Text as="span" color={T.dim} aria-hidden="true">## </Text>
           0{p.n} {p.title}
         </Text>
-        <Text fontFamily="space" fontSize={{ base: "sm", md: "md" }} color={T.dim} lineHeight="1.6" mt={1}>
-          {p.text}
+        <Text fontFamily="space" fontSize={{ base: "md", md: "lg" }} color={T.text} mt={2} maxW="60ch">
+          {p.perfil}
         </Text>
+        
       </Out>
     ))}
   </Box>
