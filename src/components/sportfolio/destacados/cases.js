@@ -27,7 +27,7 @@ const EXTRAS = {
     crest: crestCruzAzul,
     color: "#0E3F8C",
     glow: "#3D8BFF",
-    tag: "Equipo ideal Liga MX 2024",
+    tag: "Bicampeón LigaMX 2026",
     firstShort: "Gonza",
     first: "Gonzalo",
     last: "Piovi",

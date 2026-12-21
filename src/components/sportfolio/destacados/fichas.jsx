@@ -3,16 +3,6 @@ import { ArrowForwardIcon } from "@chakra-ui/icons";
 import { N, pad2 } from "./cases";
 import { BRONZE, GOLD, goldA, tint } from "./fichaSkin";
 
-/*
- * Ficha del jugador (el mostrador donde se acoda el avatar), estilo cromo
- * premium: cabecera con escudo, grilla de datos, medalla de logro y el dorsal
- * como marca de agua.
- */
-
-/**
- * Tamaño del apellido según su largo, para que entre en el ancho útil de la
- * ficha sin cortarse (Syne 800 en mayúsculas mide ~1.15em por letra).
- */
 const lastSize = (last, width, max) => `${Math.min(max, Math.floor(width / (last.length * 1.15)))}px`;
 
 const focusRing = { outline: "3px solid", outlineColor: "beige", outlineOffset: "3px" };
@@ -147,9 +137,7 @@ export const CaseInfo = ({ c, index, onOpen, compact }) => {
       <Box position="relative">
         <Flex align="center" justify="space-between" gap={4} pb={4}>
           <Box>
-            <Text fontFamily="space" fontSize="11px" letterSpacing="0.22em" textTransform="uppercase" color="yellow">
-              Caso {pad2(index + 1)} / {pad2(N)}
-            </Text>
+            
             <Text fontFamily="space" fontSize="xs" letterSpacing="0.12em" textTransform="uppercase" color="whiteAlpha.700" mt={1}>
               Landing oficial
             </Text>

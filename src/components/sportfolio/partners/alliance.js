@@ -1,14 +1,6 @@
 import { players } from "../../../data/players";
 import { BRAND } from "../../../config/brand";
 
-/**
- * Contenido compartido de las opciones de "Partners".
- *
- * Nada de esto es inventado: el reparto de tareas y la frase de cierre salen de
- * la propia web de LED Sports (repo LedSports → Pages/Sportfolio.jsx y la pieza
- * "¿Qué hace cada uno?"), y la nota del plan sale de Plans.jsx.
- */
-
 export const PARTNER = BRAND.partner;
 
 /** Qué pone cada parte. Mismas palabras que usa LED Sports en su sitio. */
