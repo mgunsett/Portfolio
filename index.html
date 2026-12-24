@@ -47,17 +47,23 @@
       .mpl-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
       .mpl-skip kbd { font-family: inherit; font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
       /* Terminal: el command, una barra de carga y, al final, la bienvenida. */
-      .mpl-term { position: absolute; z-index: 3; left: 5vw; right: 5vw; top: max(6svh, 52px); border-radius: 14px; overflow: hidden;
+      .mpl-term { position: absolute; z-index: 3; left: 5vw; right: 5vw; top: max(6svh, 52px); border-radius: 14px;
         border: 1px solid var(--line); background: var(--term); box-shadow: 0 24px 60px rgba(0,0,0,.35);
         font: 13px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--muted); opacity: 0; }
       #mg-pl { --term: #121212; --termbar: #1a1a1a; }
       #mg-pl[data-theme="light"] { --term: #FFFDF8; --termbar: #EEE8DC; }
-      .mpl-term-top { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--termbar); border-bottom: 1px solid var(--line); }
+      .mpl-term-top { border-radius: 13px 13px 0 0; display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--termbar); border-bottom: 1px solid var(--line); }
       .mpl-term-top i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
       .mpl-term-top i:nth-child(2) { background: #febc2e; }
       .mpl-term-top i:nth-child(3) { background: #28c840; }
       .mpl-term-top span { flex: 1; text-align: center; font-size: 12px; margin-right: 44px; opacity: .8; }
-      .mpl-term-body { padding: 12px 14px 16px; }
+      .mpl-term-body { padding: 12px 14px 16px; overflow: hidden; }
+      /* Adorno navideño (1 dic – 6 ene): una ramita con bolitas colgando de la punta de la terminal. */
+      .mpl-orn { position: absolute; right: -14px; top: 100%; width: 132px; height: 0; display: none; pointer-events: none; }
+      .is-xmas .mpl-orn { display: block; }
+      .mpl-sprig { position: absolute; right: 0; top: -26px; width: 132px; height: auto; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+      .mpl-ball { position: absolute; top: 2px; display: block; line-height: 0; transform-origin: 50% 0; animation: mpl-swing var(--d) ease-in-out var(--dl) infinite alternate; filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
+      @keyframes mpl-swing { from { rotate: -7deg; } to { rotate: 7deg; } }
       .mpl-term-body p { margin: 0; white-space: nowrap; }
       .mpl-pr { color: var(--accent); margin-right: .6ch; }
       .mpl-cur { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.18em; margin-left: 2px; background: var(--accent);
@@ -80,18 +86,13 @@
       .mpl-fig { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; animation: mpl-breathe 2.6s ease-in-out infinite; }
       .mpl-pose img { display: block; width: 100%; height: 100%; }
       .mpl-pose[data-pose="0"] .mpl-fig { animation-duration: 3.2s; }
-      /* Gorrito navideño (1 dic – 6 ene): tapa la gorra de cada pose. */
-      .mpl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-      .mpl-hat { position: absolute; display: none; left: var(--hl); top: var(--ht); width: var(--hw); height: auto; aspect-ratio: 300 / 230; rotate: var(--hr); transform-origin: 50% 70%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
-      .is-xmas .mpl-hat { display: block; }
-      .mpl-pose[data-pose="0"] { --hl: 35%; --ht: -6.5%; --hw: 37%; --hr: -6deg; }
-      .mpl-pose[data-pose="1"] { --hl: 36%; --ht: -3.8%; --hw: 42%; --hr: -2deg; }
-      .mpl-pose[data-pose="2"] { --hl: 24%; --ht: -15%; --hw: 62%; --hr: 6deg; }
       .mpl-pose.is-bust img { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
       @keyframes mpl-breathe { 50% { transform: scale(1.012, 1.018); } }
       .mpl-pose[data-pose="0"] { --mx: 45.3%; --my: 32.3%; --ar: 520/823; --h: min(52svh, 140vw); --b: 5svh; }
       .mpl-pose[data-pose="1"] { --mx: 62%; --my: 35%; --ar: 282/680; --h: min(56svh, 200vw); --b: 5svh; }
       .mpl-pose[data-pose="2"] { --mx: 26%; --my: 47%; --ar: 578/680; --h: min(56svh, 124vw); --b: 0px; }
+      .is-xmas .mpl-pose[data-pose="0"] { --mx: 43.3%; --my: 34.3%; } /* poses navideñas: el mate queda apenas corrido */
+      .is-xmas .mpl-pose[data-pose="1"] { --mx: 61%; --my: 36%; }
       .mpl-steam { position: absolute; left: var(--mx); top: var(--my); width: 13%; aspect-ratio: 1 / 1.6; translate: -50% -100%; }
       .mpl-pose[data-pose="0"] .mpl-steam { width: 12%; }
       .mpl-pose[data-pose="0"] .mpl-steam path { stroke: rgba(150,146,138,.7); } /* se lee sobre la remera blanca */
@@ -118,7 +119,7 @@
         .mpl-floor { bottom: 9vh; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .mpl-fig, .mpl-steam path, .mpl-cur { animation: none; }
+        .mpl-fig, .mpl-steam path, .mpl-cur, .mpl-ball { animation: none; }
         .mpl-steam path { opacity: .6; }
       }
     </style>
@@ -130,10 +131,9 @@
     <div id="mg-pl" hidden role="status" aria-label="Cargando el sitio">
       <div class="mpl-glow" aria-hidden="true"></div>
       <div class="mpl-floor" aria-hidden="true"></div>
-      <svg class="mpl-defs" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="mplHat" viewBox="0 0 300 230"><defs><linearGradient id="mplHR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b3b"/><stop offset=".55" stop-color="#c8161d"/><stop offset="1" stop-color="#8a0d12"/></linearGradient><radialGradient id="mplHW" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1ede6"/><stop offset="1" stop-color="#cfc8bd"/></radialGradient><filter id="mplHF" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs><path d="M18 182 C34 112 104 40 196 22 C240 14 276 40 286 96 C270 92 262 104 262 124 C262 150 272 168 282 182 Z" fill="url(#mplHR)"/><path d="M58 130 C82 84 126 50 182 36" fill="none" stroke="#ff8a80" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/><rect x="6" y="160" width="288" height="62" rx="31" fill="url(#mplHW)" filter="url(#mplHF)"/><circle cx="284" cy="100" r="23" fill="url(#mplHW)" filter="url(#mplHF)"/></symbol></svg>
-      <div class="mpl-pose" data-pose="0"><div class="mpl-fig"><img data-src="/preloader/sentado-gamer.webp" alt="" draggable="false" width="520" height="823" /><svg class="mpl-hat" viewBox="0 0 300 230" aria-hidden="true"><use href="#mplHat"/></svg></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
-      <div class="mpl-pose" data-pose="1"><div class="mpl-fig"><img data-src="/preloader/cebando.webp" alt="" draggable="false" width="282" height="680" /><svg class="mpl-hat" viewBox="0 0 300 230" aria-hidden="true"><use href="#mplHat"/></svg></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
-      <div class="mpl-pose is-bust" data-pose="2"><div class="mpl-fig"><img data-src="/preloader/tomando.webp" alt="" draggable="false" width="578" height="680" /><svg class="mpl-hat" viewBox="0 0 300 230" aria-hidden="true"><use href="#mplHat"/></svg></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/></svg></div>
+      <div class="mpl-pose" data-pose="0"><div class="mpl-fig"><img data-src="/preloader/sentado-gamer.webp" alt="" draggable="false" width="520" height="823" /></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
+      <div class="mpl-pose" data-pose="1"><div class="mpl-fig"><img data-src="/preloader/cebando.webp" alt="" draggable="false" width="282" height="680" /></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/><path d="M31 62c-5-9 5-14 0-25"/></svg></div>
+      <div class="mpl-pose is-bust" data-pose="2"><div class="mpl-fig"><img data-src="/preloader/tomando.webp" alt="" draggable="false" width="578" height="680" /></div><svg class="mpl-steam" viewBox="0 0 40 64" aria-hidden="true"><path d="M12 62c-6-10 6-16 0-28S8 12 12 4"/><path d="M22 62c-6-10 6-16 0-28s-4-22 0-30"/></svg></div>
       <div class="mpl-term" aria-hidden="true">
         <div class="mpl-term-top"><i></i><i></i><i></i><span class="mpl-term-title">~/portfolio</span></div>
         <div class="mpl-term-body">
@@ -141,6 +141,7 @@
           <p class="mpl-load"><span class="mpl-spin"></span><span class="mpl-bar"><i></i></span></p>
           <p class="mpl-welcome"></p>
         </div>
+        <div class="mpl-orn" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="mplBallSh" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs></svg><span class="mpl-ball" style="right:92px;--d:2.6s;--dl:0s"><svg width="24" height="40" viewBox="0 0 24 40"><path d="M12 0V14" stroke="#c9b27a" stroke-width="1.2"/><rect x="8" y="14" width="8" height="5" rx="1.5" fill="#d8c07a"/><circle cx="12" cy="28" r="10" fill="#d42a2a"/><circle cx="12" cy="28" r="10" fill="url(#mplBallSh)"/><ellipse cx="8.5" cy="21.0" rx="3.2" ry="2.2" fill="#fff" opacity=".7" transform="rotate(-30 8.5 21.0)"/></svg></span><span class="mpl-ball" style="right:64px;--d:3.1s;--dl:-0.8s"><svg width="22" height="54" viewBox="0 0 22 54"><path d="M11 0V30" stroke="#c9b27a" stroke-width="1.2"/><rect x="7" y="30" width="8" height="5" rx="1.5" fill="#d8c07a"/><circle cx="11" cy="43" r="9" fill="#e0b23c"/><circle cx="11" cy="43" r="9" fill="url(#mplBallSh)"/><ellipse cx="7.5" cy="36.4" rx="2.9" ry="2.0" fill="#fff" opacity=".7" transform="rotate(-30 7.5 36.4)"/></svg></span><span class="mpl-ball" style="right:36px;--d:2.8s;--dl:-1.6s"><svg width="26" height="46" viewBox="0 0 26 46"><path d="M13 0V18" stroke="#c9b27a" stroke-width="1.2"/><rect x="9" y="18" width="8" height="5" rx="1.5" fill="#d8c07a"/><circle cx="13" cy="33" r="11" fill="#1f7a4a"/><circle cx="13" cy="33" r="11" fill="url(#mplBallSh)"/><ellipse cx="9.5" cy="25.6" rx="3.5" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-30 9.5 25.6)"/></svg></span><span class="mpl-ball" style="right:14px;--d:3.4s;--dl:-0.4s"><svg width="20" height="60" viewBox="0 0 20 60"><path d="M10 0V38" stroke="#c9b27a" stroke-width="1.2"/><rect x="6" y="38" width="8" height="5" rx="1.5" fill="#d8c07a"/><circle cx="10" cy="50" r="8" fill="#c41f2e"/><circle cx="10" cy="50" r="8" fill="url(#mplBallSh)"/><ellipse cx="6.5" cy="43.8" rx="2.6" ry="1.8" fill="#fff" opacity=".7" transform="rotate(-30 6.5 43.8)"/></svg></span><svg class="mpl-sprig" viewBox="0 0 124 44" aria-hidden="true"><g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M4 23C40 22 80 18 120 12" stroke="#5b3a22" stroke-width="3"/><path d="M6.0 22.0l-3.6 7.3" stroke="#18502c"/><path d="M6.0 22.0l-4.1 -6.8" stroke="#1d5e34"/><path d="M9.4 22.2l-5.3 9.5" stroke="#1d5e34"/><path d="M9.4 22.2l-4.2 -8.8" stroke="#3a9156"/><path d="M12.8 22.3l-6.0 8.5" stroke="#3a9156"/><path d="M12.8 22.3l-4.8 -10.1" stroke="#3a9156"/><path d="M16.2 22.5l-4.9 6.9" stroke="#3a9156"/><path d="M16.2 22.5l-4.8 -10.0" stroke="#3a9156"/><path d="M19.6 22.6l-3.9 9.7" stroke="#18502c"/><path d="M19.6 22.6l-4.2 -7.6" stroke="#18502c"/><path d="M23.0 22.7l-4.8 10.5" stroke="#3a9156"/><path d="M23.0 22.7l-3.3 -8.9" stroke="#3a9156"/><path d="M26.4 22.7l-5.5 8.1" stroke="#18502c"/><path d="M26.4 22.7l-4.2 -8.4" stroke="#18502c"/><path d="M29.8 22.6l-3.6 9.0" stroke="#1d5e34"/><path d="M29.8 22.6l-3.6 -9.7" stroke="#3a9156"/><path d="M33.2 22.5l-4.9 9.6" stroke="#3a9156"/><path d="M33.2 22.5l-4.0 -10.4" stroke="#1d5e34"/><path d="M36.5 22.4l-4.0 8.6" stroke="#18502c"/><path d="M36.5 22.4l-3.9 -9.3" stroke="#3a9156"/><path d="M39.9 22.1l-4.5 8.3" stroke="#3a9156"/><path d="M39.9 22.1l-3.0 -8.8" stroke="#2a7a45"/><path d="M43.3 21.8l-4.1 10.3" stroke="#2a7a45"/><path d="M43.3 21.8l-4.0 -11.8" stroke="#3a9156"/><path d="M46.7 21.5l-3.8 8.4" stroke="#1d5e34"/><path d="M46.7 21.5l-6.3 -10.2" stroke="#3a9156"/><path d="M50.1 21.0l-2.9 10.1" stroke="#2a7a45"/><path d="M50.1 21.0l-5.1 -9.1" stroke="#1d5e34"/><path d="M53.5 20.6l-3.5 9.5" stroke="#18502c"/><path d="M53.5 20.6l-3.6 -9.7" stroke="#2a7a45"/><path d="M56.9 20.1l-3.3 8.9" stroke="#1d5e34"/><path d="M56.9 20.1l-4.1 -9.9" stroke="#3a9156"/><path d="M60.3 19.6l-5.7 9.3" stroke="#18502c"/><path d="M60.3 19.6l-5.4 -8.9" stroke="#2a7a45"/><path d="M63.7 19.0l-2.6 9.3" stroke="#2a7a45"/><path d="M63.7 19.0l-5.1 -11.4" stroke="#1d5e34"/><path d="M67.1 18.5l-4.3 10.3" stroke="#3a9156"/><path d="M67.1 18.5l-4.7 -8.0" stroke="#3a9156"/><path d="M70.5 17.9l-4.5 9.3" stroke="#2a7a45"/><path d="M70.5 17.9l-3.5 -9.3" stroke="#18502c"/><path d="M73.9 17.4l-3.4 9.1" stroke="#18502c"/><path d="M73.9 17.4l-3.5 -11.7" stroke="#2a7a45"/><path d="M77.3 16.9l-3.1 8.5" stroke="#3a9156"/><path d="M77.3 16.9l-3.0 -10.4" stroke="#2a7a45"/><path d="M80.7 16.5l-3.1 9.3" stroke="#3a9156"/><path d="M80.7 16.5l-2.6 -12.0" stroke="#1d5e34"/><path d="M84.1 16.1l-4.5 8.7" stroke="#1d5e34"/><path d="M84.1 16.1l-3.0 -8.5" stroke="#2a7a45"/><path d="M87.5 15.8l-4.5 9.3" stroke="#2a7a45"/><path d="M87.5 15.8l-3.0 -10.6" stroke="#3a9156"/><path d="M90.8 15.5l-4.1 9.3" stroke="#3a9156"/><path d="M90.8 15.5l-2.7 -9.6" stroke="#18502c"/><path d="M94.2 15.3l-2.2 11.8" stroke="#2a7a45"/><path d="M94.2 15.3l-2.1 -11.6" stroke="#2a7a45"/><path d="M97.6 15.1l-3.4 8.5" stroke="#1d5e34"/><path d="M97.6 15.1l-4.2 -9.7" stroke="#18502c"/><path d="M101.0 15.1l-3.3 10.3" stroke="#18502c"/><path d="M101.0 15.1l-1.8 -8.2" stroke="#2a7a45"/><path d="M104.4 15.0l-1.7 11.3" stroke="#1d5e34"/><path d="M104.4 15.0l-2.7 -10.6" stroke="#18502c"/><path d="M107.8 15.1l-3.7 9.1" stroke="#2a7a45"/><path d="M107.8 15.1l-1.8 -10.2" stroke="#18502c"/><path d="M111.2 15.2l-3.5 8.6" stroke="#1d5e34"/><path d="M111.2 15.2l-1.4 -10.1" stroke="#18502c"/><path d="M114.6 15.3l-2.4 8.4" stroke="#2a7a45"/><path d="M114.6 15.3l-1.1 -8.2" stroke="#1d5e34"/><path d="M118.0 15.4l-1.7 8.9" stroke="#1d5e34"/><path d="M118.0 15.4l-1.3 -9.7" stroke="#18502c"/></g><circle cx="34" cy="24" r="3.2" fill="#d6262b"/><circle cx="39" cy="27" r="2.8" fill="#b81d22"/><circle cx="37" cy="20" r="2.6" fill="#e33a3a"/></svg></div>
       </div>
       <button class="mpl-skip" type="button">Saltar <kbd>Esc</kbd></button>
     </div>
@@ -154,7 +155,7 @@
         var KEY = "mg-preloader-seen";
         var root = document.getElementById("mg-pl");
         var now = new Date();
-        if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) root.classList.add("is-xmas"); // gorrito de Papá Noel
+        if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) root.classList.add("is-xmas"); // gorrito y adornos navideños
         try {
           if (sessionStorage.getItem(KEY)) { root.remove(); return; }
           sessionStorage.setItem(KEY, "1");
@@ -168,10 +169,10 @@
         var WELCOME = sport ? ["Bienvenido a ", "Sportfolio"] : ["Bienvenido a mi ", "portfolio"];
         /* Tiempos (ms). Escenas: 0 sentado en la silla gamer → 1 se levanta y ceba
            → 2 la cámara se acerca y toma */
-        var T = { in0: [0, 400], x01: [1280, 1680], x12: [2740, 3140], hold: 4420, reveal: 1050 }; // cada pose ~1,47 s en pantalla
+        var T = { in0: [0, 320], x01: [1040, 1360], x12: [2200, 2520], hold: 3560, reveal: 900 }; // cada pose ~1,18 s en pantalla
         /* Terminal (ms): tipea el comando, carga, y escribe la bienvenida. */
-        var TT = { box: [0, 280], cmd: [220, 680], load: [750, 3380], hello: [3450, 3950] };
-        var MOUNT_BEFORE = 700; // React monta un poco antes de la revelación
+        var TT = { box: [0, 240], cmd: [180, 540], load: [600, 2700], hello: [2760, 3180] };
+        var MOUNT_BEFORE = 600; // React monta un poco antes de la revelación
 
         var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
         var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
@@ -200,7 +201,8 @@
             hello.appendChild(em);
           }
         }
-        imgs.forEach(function (img) { img.src = img.dataset.src; });
+        var xmas = root.classList.contains("is-xmas");
+        imgs.forEach(function (img) { img.src = xmas ? img.dataset.src.replace("preloader/", "preloader/navidad/") : img.dataset.src; });
         root.hidden = false;
         document.documentElement.style.overflow = "hidden";
 
@@ -267,7 +269,7 @@
            monitor con la web real (ya montada detrás), que se enciende y después
            crece hasta ocupar toda la pantalla. El hueco es una máscara de dos
            capas (todo menos un rectángulo) sobre la pantalla de carga. */
-        var body = q(".mpl-term-body"), app = document.getElementById("root"), from = null, BAR = 0;
+        var orn = q(".mpl-orn"), body = q(".mpl-term-body"), app = document.getElementById("root"), from = null, BAR = 0;
         function hole(x, y, w, h) {
           var m = "linear-gradient(#000, #000), linear-gradient(#000, #000)";
           var sz = "100% 100%, " + w.toFixed(1) + "px " + h.toFixed(1) + "px";
@@ -290,6 +292,7 @@
           /* 1 · se apaga el texto y el monitor "se enciende" desde una línea. */
           var off = seg(r, 0, .14), on = outCubic(seg(r, .1, .38));
           body.style.opacity = (1 - off).toFixed(3);
+          if (orn) orn.style.opacity = (1 - off).toFixed(3);
           var hh = Math.max(2, from.h * on);
           /* 2 · la ventana crece hasta la pantalla completa. */
           var g = inOut(seg(r, .44, 1));
@@ -313,7 +316,7 @@
           /* Un solo cuadro: él tomando mate. */
           poses[2].style.opacity = 1; glow.style.opacity = 1;
           terminal(1e5);
-          setTimeout(function () { finish(true); }, 2200);
+          setTimeout(function () { finish(true); }, 1900);
           return;
         }
 
