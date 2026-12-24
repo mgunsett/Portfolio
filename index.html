@@ -174,10 +174,10 @@
         var WELCOME = sport ? ["Bienvenido a ", "Sportfolio"] : ["Bienvenido a mi ", "portfolio"];
         /* Tiempos (ms). Escenas: 0 sentado en la silla gamer → 1 se levanta y ceba
            → 2 la cámara se acerca y toma */
-        var T = { in0: [0, 320], x01: [1040, 1360], x12: [2200, 2520], hold: 3560, reveal: 900 }; // cada pose ~1,18 s en pantalla
+        var T = { in0: [0, 240], x01: [700, 940], x12: [1480, 1720], hold: 2440, reveal: 760 }; // cada pose ~0,8 s en pantalla
         /* Terminal (ms): tipea el comando, carga, y escribe la bienvenida. */
-        var TT = { box: [0, 240], cmd: [180, 540], load: [600, 2700], hello: [2760, 3180] };
-        var MOUNT_BEFORE = 600; // React monta un poco antes de la revelación
+        var TT = { box: [0, 180], cmd: [120, 380], load: [420, 1800], hello: [1840, 2200] };
+        var MOUNT_BEFORE = 500; // React monta un poco antes de la revelación
 
         var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
         var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
@@ -321,7 +321,7 @@
           /* Un solo cuadro: él tomando mate. */
           poses[2].style.opacity = 1; glow.style.opacity = 1;
           terminal(1e5);
-          setTimeout(function () { finish(true); }, 1900);
+          setTimeout(function () { finish(true); }, 1600);
           return;
         }
 
